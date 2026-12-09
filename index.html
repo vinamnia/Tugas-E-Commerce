@@ -44,7 +44,6 @@
     html { scroll-behavior: smooth; }
     body { background: #fbf6f1; }
 
-    /* Animasi & efek */
     .fade-in { animation: fadeIn .35s ease; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
@@ -153,7 +152,7 @@
     /* ===================== DOODLE BANNER ===================== */
     .dcb { position: relative; }
     .dcb-world {
-      position: relative; width: 100%; height: 260px;
+      position: relative; width: 100%; height: 250px;
       border-radius: 2rem; overflow: hidden;
       background: radial-gradient(circle at 72% 24%, #fbd9de 0%, transparent 45%),
                   radial-gradient(circle at 18% 82%, #f3e9e1 0%, transparent 50%),
@@ -162,7 +161,7 @@
       box-shadow: 0 10px 30px rgba(122, 16, 20, .06);
       user-select: none; -webkit-tap-highlight-color: transparent;
     }
-    @media (max-width: 767px) { .dcb-world { height: 205px; border-radius: 1.5rem; } }
+    @media (max-width: 767px) { .dcb-world { height: 195px; border-radius: 1.5rem; } }
 
     .dcb-doodles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
     .dcb-doodle {
@@ -175,7 +174,7 @@
       100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
     }
 
-    .dcb-svg { position: relative; z-index: 2; width: 100%; height: 100%; display: block; overflow: visible; }
+    .dcb-svg { position: relative; z-index: 2; width: 100%; height: 100%; display: block; }
     .dcb-ink { fill: #7a1014; }
     .dcb-art .k { fill: #2b1719; }
     .dcb-art .a { fill: #b5121b; }
@@ -183,7 +182,6 @@
     .dcb-art .r { fill: #d9485f; }
     .dcb-art .gl { fill: #fffdf9; }
     .dcb-art .n { fill: none; stroke: #2b1719; stroke-width: 2.6; stroke-linecap: round; }
-    .dcb-art .thick { fill: none; stroke: #2b1719; stroke-width: 4; stroke-linecap: round; }
 
     .dcb-letter {
       opacity: 0; transform-box: fill-box; transform-origin: center bottom;
@@ -191,26 +189,17 @@
       animation-delay: var(--d, 0ms);
     }
     @keyframes dcbDrop {
-      0%   { opacity: 0; transform: translateY(-36px) scale(.84) rotate(-4deg); }
-      70%  { opacity: 1; transform: translateY(4px) scale(1.03, .96) rotate(1deg); }
+      0%   { opacity: 0; transform: translateY(-32px) scale(.86) rotate(-3deg); }
+      70%  { opacity: 1; transform: translateY(3px) scale(1.02, .97) rotate(1deg); }
       100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-    }
-    .dcb-arrive {
-      opacity: 0; transform-box: fill-box; transform-origin: center;
-      animation: dcbArrive .55s cubic-bezier(.34, 1.56, .64, 1) forwards;
-      animation-delay: var(--d, .5s);
-    }
-    @keyframes dcbArrive {
-      0%   { opacity: 0; transform: scale(.3) rotate(-18deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
     .dcb-hop { transform-box: fill-box; transform-origin: center bottom; }
     .dcb-hop.is-hop { animation: dcbHop .5s cubic-bezier(.34, 1.56, .64, 1); }
     @keyframes dcbHop {
       0%   { transform: translateY(0) scale(1, 1); }
-      30%  { transform: translateY(-14px) scale(.95, 1.06); }
-      65%  { transform: translateY(2px) scale(1.05, .94); }
+      30%  { transform: translateY(-12px) scale(.96, 1.05); }
+      65%  { transform: translateY(2px) scale(1.04, .95); }
       100% { transform: translateY(0) scale(1, 1); }
     }
 
@@ -238,65 +227,6 @@
     }
     .dcb-tag { font-size: 13px; font-weight: 600; color: #7a1014; margin: 0; }
     .dcb-tag small { display: block; font-size: 11px; font-weight: 400; color: rgba(43, 23, 25, .6); margin-top: 2px; }
-
-    /* ===================== SHOWCASE SCROLL ===================== */
-    .sc-wrap { position: relative; height: 220vh; }
-    .sc-stage {
-      position: sticky; top: 80px; height: calc(100vh - 96px); min-height: 520px;
-      border-radius: 2rem; overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #fbd9de 0%, transparent 52%),
-                  linear-gradient(155deg, #fffdf9 0%, #f7ece4 60%, #efe0d6 100%);
-      border: 1px solid rgba(122, 16, 20, .14);
-      box-shadow: 0 14px 36px rgba(122, 16, 20, .07);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px; user-select: none;
-    }
-    .sc-kicker {
-      position: absolute; top: 24px; left: 28px;
-      font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-      color: #7a1014; background: rgba(255, 255, 255, .75); backdrop-filter: blur(6px);
-      padding: 6px 14px; border-radius: 9999px; border: 1px solid rgba(122, 16, 20, .12);
-    }
-    .sc-track { position: relative; width: 100%; height: 340px; max-width: 900px; }
-    @media (max-width: 767px) { .sc-track { height: 270px; } }
-    .sc-card {
-      position: absolute; left: 50%; top: 50%;
-      width: 270px; height: 270px; border-radius: 1.5rem; overflow: hidden;
-      background: #f5ece6; border: 2px solid #fff;
-      box-shadow: 0 18px 38px rgba(43, 23, 25, .16);
-      transform: translate3d(-50%, -50%, 0);
-      will-change: transform, opacity;
-    }
-    @media (max-width: 767px) { .sc-card { width: 205px; height: 205px; } }
-    .sc-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-
-    .sc-slash {
-      position: absolute; left: 50%; top: 50%; width: 70%; max-width: 640px; height: 4px;
-      background: linear-gradient(90deg, transparent, #b5121b, #e7a24a, transparent);
-      transform: translate3d(-50%, -50%, 0) rotate(-12deg) scaleX(0);
-      opacity: 0; pointer-events: none; border-radius: 9999px;
-    }
-
-    .sc-meta {
-      position: relative; z-index: 20; margin-top: 12px; text-align: center;
-      display: flex; align-items: center; gap: 12px;
-      background: rgba(255, 255, 255, .86); backdrop-filter: blur(8px);
-      padding: 10px 22px; border-radius: 9999px;
-      border: 1px solid rgba(122, 16, 20, .14); box-shadow: 0 6px 18px rgba(122, 16, 20, .08);
-    }
-    .sc-num { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 20px; color: #b5121b; }
-    .sc-title { font-weight: 700; font-size: 14px; color: #2b1719; line-height: 1.2; }
-    .sc-artist { font-size: 11px; font-weight: 600; color: #7a1014; letter-spacing: .08em; }
-
-    .sc-progress {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
-      background: rgba(122, 16, 20, .1);
-    }
-    .sc-progress > span {
-      display: block; height: 100%; width: 100%;
-      background: linear-gradient(90deg, #7a1014, #b5121b, #e7a24a);
-      transform-origin: left center; transform: scaleX(0); will-change: transform;
-    }
 
     /* ===================== SLIT TYPE FAQ ===================== */
     .stf {
@@ -342,7 +272,6 @@
       flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
       border: 1px solid var(--stf-line); background: transparent; color: var(--stf-ink);
       font-size: 11px; cursor: pointer; display: grid; place-items: center;
-      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
     }
     .stf-ticker-toggle:hover { background: var(--stf-accent); border-color: var(--stf-accent); color: #fff; }
 
@@ -359,12 +288,8 @@
     .stf-field input {
       width: 100%; height: 40px; padding: 0 64px 0 14px;
       border-radius: 12px; border: 1px solid var(--stf-line);
-      background: var(--stf-surface); color: var(--stf-ink);
-      font-family: inherit; font-size: 13.5px;
-      transition: border-color .2s ease, box-shadow .2s ease;
+      background: var(--stf-surface); color: var(--stf-ink); font-family: inherit; font-size: 13.5px;
     }
-    .stf-field input::placeholder { color: rgba(43, 23, 25, .42); }
-    .stf-field input:focus { outline: none; border-color: var(--stf-accent-2); box-shadow: 0 0 0 3px rgba(181, 18, 27, .14); }
     .stf-clear {
       position: absolute; right: 6px; height: 28px; padding: 0 10px;
       border-radius: 8px; border: 0; background: var(--stf-track); color: var(--stf-ink);
@@ -379,20 +304,17 @@
       border-radius: 999px; border: 1px solid var(--stf-line);
       background: var(--stf-surface); color: var(--stf-ink);
       font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
-      transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s var(--stf-ease);
     }
     .stf-chip small { font-size: 11px; font-weight: 500; opacity: .65; }
     .stf-chip:hover { border-color: var(--stf-accent); transform: translateY(-1px); }
     .stf-chip[aria-pressed="true"] { background: var(--stf-accent); border-color: var(--stf-accent); color: #fff; }
-    .stf-chip[aria-pressed="true"] small { opacity: .85; }
 
     .stf-list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--stf-line); }
     .stf-item { position: relative; border-bottom: 1px solid var(--stf-line); overflow: hidden; }
     .stf-fill {
       position: absolute; inset: 0; background: var(--stf-accent);
       transform: scaleY(0); transform-origin: 50% 0;
-      transition: transform var(--stf-t-panel) var(--stf-ease);
-      pointer-events: none; z-index: 0;
+      transition: transform var(--stf-t-panel) var(--stf-ease); pointer-events: none; z-index: 0;
     }
     .stf-item[data-state="open"] .stf-fill, .stf-item[data-state="closing"] .stf-fill { transform: scaleY(1); }
     .stf-item[data-state="closing"] .stf-fill { transform-origin: 50% 100%; }
@@ -403,12 +325,10 @@
       padding: 0; border: 0; background: transparent;
       text-align: left; font-family: inherit; cursor: pointer; color: var(--stf-ink);
     }
-    .stf-btn:focus-visible { outline: 2px solid var(--stf-accent-2); outline-offset: -2px; }
-
     .stf-row {
       grid-area: 1 / 1; display: flex; align-items: center; justify-content: space-between; gap: 20px;
       padding: clamp(18px, 2.4vw, 24px) 6px;
-      font-size: clamp(16px, 2.1vw, 21px); font-weight: 600; line-height: 1.32; letter-spacing: -.01em;
+      font-size: clamp(16px, 2.1vw, 21px); font-weight: 600; line-height: 1.32;
     }
     .stf-row > span:first-child { flex: 1 1 auto; min-width: 0; }
     .stf-row--inv {
@@ -430,8 +350,7 @@
     .stf-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
     .stf-tag {
       font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 255, 255, .14); color: #fff;
+      padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff;
     }
 
     .stf-mark { background: rgba(231, 162, 74, .28); color: inherit; border-radius: 3px; padding: 0 2px; }
@@ -441,7 +360,6 @@
       margin-top: 22px; padding: 40px 24px; text-align: center;
       border: 1px dashed var(--stf-line); border-radius: 16px; background: var(--stf-surface);
     }
-    .stf-empty p { margin: 0 0 14px; color: var(--stf-muted); font-size: 14px; }
     .stf-reset {
       height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--stf-line);
       background: var(--stf-bg); color: var(--stf-ink); font-family: inherit;
@@ -458,11 +376,9 @@
       display: inline-flex; align-items: center; height: 38px; padding: 0 18px;
       border-radius: 999px; background: var(--stf-accent-2); color: #fff;
       text-decoration: none; font-size: 12.5px; font-weight: 600;
-      transition: background-color .2s ease, transform .2s var(--stf-ease);
     }
-    .stf-cta:hover { background: var(--stf-accent); transform: translateY(-1px); }
+    .stf-cta:hover { background: var(--stf-accent); }
 
-    /* ===================== SCROLL REVEAL ===================== */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1); }
     .reveal.is-in { opacity: 1; transform: none; }
 
@@ -481,7 +397,7 @@
     .rv-mobile a { display: flex; align-items: baseline; gap: 14px; padding: 12px 4px; border-bottom: 1px solid rgba(43, 23, 25, .08); font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 22px; color: #2b1719; }
     .rv-mobile a span { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; color: #b5121b; }
 
-    /* ===================== BERANDA: KEUNGGULAN, GALERI & EDITORIAL ===================== */
+    /* ===================== BERANDA, TENTANG, BANTUAN & FOOTER ===================== */
     .rv-eyebrow { font: 700 11px/1 'Poppins', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #b5121b; }
     .rv-eyebrow-light { color: #e7a24a; }
     .rv-h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.04; color: #2b1719; margin-top: 6px; }
@@ -489,15 +405,14 @@
     .rv-h2-light { color: #fbf6f1; }
     .rv-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
     .rv-note { font-size: 13px; color: rgba(43, 23, 25, .62); }
-    .rv-link { font: 600 13px/1 'Poppins', sans-serif; color: #7a1014; border-bottom: 1.5px solid #7a1014; padding-bottom: 4px; transition: color .2s, border-color .2s; }
+    .rv-link { font: 600 13px/1 'Poppins', sans-serif; color: #7a1014; border-bottom: 1.5px solid #7a1014; padding-bottom: 4px; }
     .rv-link:hover { color: #b5121b; border-color: #b5121b; }
 
     .ft-feats { display: grid; gap: 20px; }
     @media (min-width: 768px) { .ft-feats { grid-template-columns: repeat(3, 1fr); } }
     .ft-feat { background: #fff; border: 1.5px solid rgba(43, 23, 25, .14); border-radius: 4px; padding: 28px 24px; transition: transform .4s cubic-bezier(.2, .7, .2, 1), border-color .3s, box-shadow .4s; }
     .ft-feat:hover { transform: translateY(-4px); border-color: #7a1014; box-shadow: 0 14px 28px rgba(43, 23, 25, .08); }
-    .ft-feat-ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 4px; background: #f3e9e1; color: #7a1014; margin-bottom: 18px; transition: background-color .3s, color .3s, transform .4s cubic-bezier(.2, .7, .2, 1); }
-    .ft-feat:hover .ft-feat-ico { background: #7a1014; color: #fbf6f1; transform: rotate(-4deg) scale(1.05); }
+    .ft-feat-ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 4px; background: #f3e9e1; color: #7a1014; margin-bottom: 18px; }
     .ft-feat-ico svg { width: 22px; height: 22px; }
     .ft-feat h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 20px; line-height: 1.25; color: #2b1719; }
     .ft-feat p { margin-top: 10px; font-size: 14px; line-height: 1.7; color: rgba(43, 23, 25, .74); }
@@ -532,7 +447,7 @@
     .ft-ed-side small { display: block; margin-top: 4px; font-size: 11px; color: #b5121b; font-weight: 600; }
     .ft-ed-lead { margin-top: 14px; font-size: 15px; line-height: 1.75; color: rgba(43, 23, 25, .78); max-width: 44ch; }
     .ft-ed-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .ft-btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px; border-radius: 4px; font: 600 13px/1 'Poppins', sans-serif; transition: background-color .25s, color .25s, border-color .25s, transform .25s; }
+    .ft-btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px; border-radius: 4px; font: 600 13px/1 'Poppins', sans-serif; }
     .ft-btn:hover { transform: translateY(-2px); }
     .ft-btn-solid { background: #7a1014; color: #fbf6f1; }
     .ft-btn-solid:hover { background: #b5121b; }
@@ -542,54 +457,41 @@
     .ft-trust li { display: flex; align-items: baseline; gap: 12px; font-size: 13px; color: rgba(43, 23, 25, .78); }
     .ft-trust span { font: 700 11px/1 'Poppins', sans-serif; color: #b5121b; letter-spacing: .08em; }
 
-    /* ===================== KENAPA KAMI & TESTIMONI ===================== */
     .rv-band { width: 100vw; margin-left: calc(50% - 50vw); background: #7a1014; color: #fbf6f1; padding: 80px 16px; }
     .rv-band-in { max-width: 1152px; margin: 0 auto; }
     .rv-cols { display: grid; gap: 28px; margin-top: 36px; }
     @media (min-width: 768px) { .rv-cols { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
-    .rv-col { border-top: 1px solid rgba(251, 246, 241, .28); padding-top: 20px; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
-    .rv-col:hover { transform: translateY(-4px); }
+    .rv-col { border-top: 1px solid rgba(251, 246, 241, .28); padding-top: 20px; }
     .rv-col-no { display: block; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 28px; color: #e7a24a; }
     .rv-col h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 22px; margin-top: 8px; }
     .rv-col p { margin-top: 10px; font-size: 14px; line-height: 1.7; color: rgba(251, 246, 241, .78); }
 
     .tm-stage { position: relative; width: 100vw; margin-left: calc(50% - 50vw); min-height: 480px; padding: 28px 0 88px; overflow: hidden; }
-    .tm-stage::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(760px, 92vw); height: 220px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(122, 16, 20, .06), transparent 70%); pointer-events: none; }
-    .tm-card { position: absolute; left: 50%; top: 46%; width: min(540px, 84vw); padding: 32px 32px 86px; border: 1.5px solid #2b1719; border-radius: 0; background: #fff; color: #2b1719; text-align: left; cursor: pointer; box-shadow: 0 12px 28px rgba(43, 23, 25, .07); transition: transform .65s cubic-bezier(.2, .7, .2, 1), opacity .6s ease, background-color .5s, color .5s, border-color .5s, box-shadow .5s; clip-path: polygon(50px 0%, calc(100% - 50px) 0%, 100% 50px, 100% 100%, calc(100% - 50px) 100%, 50px 100%, 0 100%, 0 0); }
-    @media (max-width: 639px) { .tm-card { padding: 24px 24px 78px; clip-path: polygon(36px 0%, calc(100% - 36px) 0%, 100% 36px, 100% 100%, calc(100% - 36px) 100%, 36px 100%, 0 100%, 0 0); } }
-    .tm-card:not(.is-center):hover { border-color: #7a1014; }
+    .tm-card { position: absolute; left: 50%; top: 46%; width: min(540px, 84vw); padding: 32px 32px 86px; border: 1.5px solid #2b1719; background: #fff; color: #2b1719; text-align: left; cursor: pointer; box-shadow: 0 12px 28px rgba(43, 23, 25, .07); transition: transform .65s cubic-bezier(.2, .7, .2, 1), opacity .6s ease, background-color .5s, color .5s, border-color .5s; clip-path: polygon(50px 0%, calc(100% - 50px) 0%, 100% 50px, 100% 100%, 0 100%, 0 0); }
     .tm-card.is-center { background: #7a1014; color: #fbf6f1; border-color: #7a1014; }
-    .tm-card:focus-visible { outline: 2px solid #b5121b; outline-offset: 4px; }
-    .tm-diag { position: absolute; right: -2px; top: 48px; width: 70.71px; height: 2px; background: rgba(43, 23, 25, .2); transform-origin: top right; transform: rotate(45deg); }
-    .tm-card.is-center .tm-diag { background: rgba(251, 217, 222, .45); }
-    .tm-avatar { display: flex; align-items: center; justify-content: center; width: 56px; height: 48px; margin-bottom: 16px; background: #fbd9de; color: #7a1014; font: 900 18px/1 'Playfair Display', Georgia, serif; box-shadow: 3px 3px 0 #fbf6f1; }
-    .tm-card:not(.is-center) .tm-avatar { box-shadow: 3px 3px 0 #f3e9e1; }
-    .tm-quote { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1.35; }
-    @media (min-width: 640px) { .tm-quote { font-size: 1.3rem; } }
+    .tm-avatar { display: flex; align-items: center; justify-content: center; width: 56px; height: 48px; margin-bottom: 16px; background: #fbd9de; color: #7a1014; font: 900 18px/1 'Playfair Display', Georgia, serif; }
+    .tm-quote { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.0625rem; line-height: 1.45; }
     .tm-by { position: absolute; left: 32px; right: 32px; bottom: 30px; font: italic 500 13px/1.4 'Poppins', sans-serif; color: rgba(43, 23, 25, .7); }
-    @media (max-width: 639px) { .tm-by { left: 24px; right: 24px; } }
     .tm-card.is-center .tm-by { color: rgba(251, 246, 241, .88); }
     .tm-nav { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 20; }
-    .tm-btn { display: grid; place-items: center; width: 52px; height: 52px; background: #fff; color: #2b1719; border: 1.5px solid #2b1719; border-radius: 4px; transition: background-color .25s, color .25s; }
+    .tm-btn { display: grid; place-items: center; width: 52px; height: 52px; background: #fff; color: #2b1719; border: 1.5px solid #2b1719; border-radius: 4px; }
     .tm-btn:hover { background: #2b1719; color: #fbf6f1; }
-    .tm-btn:focus-visible { outline: 2px solid #b5121b; outline-offset: 2px; }
     .tm-btn svg { width: 22px; height: 22px; }
 
-    /* ===================== HALAMAN TENTANG ===================== */
     .ab { overflow-x: clip; }
     .ab-hero { padding: clamp(24px, 5vw, 64px) 0 24px; border-bottom: 1px solid rgba(43, 23, 25, .18); }
     .ab-kicker { font: 700 11px/1 'Poppins', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #b5121b; }
-    .ab-h1 { margin-top: 20px; font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2.8rem, 9.2vw, 7.6rem); line-height: .94; letter-spacing: -.03em; color: #2b1719; }
+    .ab-h1 { margin-top: 20px; font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 1.02; color: #2b1719; }
     .ab-mask { display: block; overflow: hidden; padding-bottom: .08em; }
     .ab-line { display: block; transform: translateY(110%); animation: abUp .9s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms) forwards; }
     .ab-line--ind { padding-left: clamp(24px, 9vw, 120px); color: #7a1014; font-style: italic; }
     @keyframes abUp { to { transform: none; } }
-    .ab-ch { display: inline-block; transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .3s; will-change: transform; }
+    .ab-ch { display: inline-block; transition: transform .45s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
     .ab-sp { display: inline-block; width: .28em; }
     .ab-hero-foot { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
-    .ab-lead { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.15rem, 2.2vw, 1.65rem); line-height: 1.4; color: rgba(43, 23, 25, .82); max-width: 34ch; }
-    .ab-cta-pill { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 999px; background: #7a1014; color: #fbf6f1; font: 600 13px/1 'Poppins', sans-serif; transition: background-color .25s, transform .3s cubic-bezier(.2, .7, .2, 1); }
-    .ab-cta-pill:hover { background: #b5121b; transform: translateY(-2px); }
+    .ab-lead { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.5; color: rgba(43, 23, 25, .82); max-width: 34ch; }
+    .ab-cta-pill { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 999px; background: #7a1014; color: #fbf6f1; font: 600 13px/1 'Poppins', sans-serif; }
+    .ab-cta-pill:hover { background: #b5121b; }
     .ab-cta-pill.is-line { background: transparent; color: #2b1719; border: 1.5px solid #2b1719; }
     .ab-cta-pill.is-line:hover { background: #2b1719; color: #fbf6f1; }
 
@@ -602,16 +504,16 @@
     @keyframes abLoopL { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
     @keyframes abLoopR { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
     .ab-helix-group { display: flex; align-items: center; }
-    .ab-helix-group span { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: clamp(1.25rem, 2.8vw, 2.1rem); text-transform: uppercase; letter-spacing: -.01em; color: #2b1719; padding: 0 22px; }
+    .ab-helix-group span { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: clamp(1rem, 1.8vw, 1.25rem); text-transform: uppercase; color: #2b1719; padding: 0 22px; }
     .ab-helix-group span.ab-o { color: transparent; -webkit-text-stroke: 1.2px #7a1014; font-style: italic; }
     .ab-helix-group span::after { content: "✦"; margin-left: 44px; font-size: .55em; color: #b5121b; -webkit-text-stroke: 0; font-style: normal; vertical-align: middle; }
     .ab-helix--big { border-top: 1px solid rgba(43, 23, 25, .14); border-bottom: 0; padding: 18px 0; }
-    .ab-helix--big .ab-helix-group span { font-size: clamp(1.8rem, 4.5vw, 3.4rem); }
+    .ab-helix--big .ab-helix-group span { font-size: clamp(1.125rem, 2.2vw, 1.5rem); }
 
     .ab-intro { display: grid; gap: 24px; padding: clamp(48px, 8vw, 96px) 0; border-bottom: 1px solid rgba(43, 23, 25, .14); }
     @media (min-width: 768px) { .ab-intro { grid-template-columns: 220px 1fr; gap: 48px; } }
     .ab-label { font: 700 11px/1.4 'Poppins', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #b5121b; }
-    .ab-manifesto { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.8rem); line-height: 1.18; letter-spacing: -.015em; color: #2b1719; max-width: 24ch; }
+    .ab-manifesto { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.3; color: #2b1719; max-width: 24ch; }
     .ab-manifesto em { font-style: italic; color: #7a1014; }
     .ab-body { margin-top: 20px; font-size: 15px; line-height: 1.8; color: rgba(43, 23, 25, .78); max-width: 58ch; }
 
@@ -620,14 +522,14 @@
     .ab-stat { padding: 28px 20px; border-right: 1px solid rgba(43, 23, 25, .14); border-bottom: 1px solid rgba(43, 23, 25, .14); }
     .ab-stat:nth-child(2n) { border-right: 0; }
     @media (min-width: 768px) { .ab-stat { border-bottom: 0; } .ab-stat:nth-child(2n) { border-right: 1px solid rgba(43, 23, 25, .14); } .ab-stat:last-child { border-right: 0; } }
-    .ab-num { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1; color: #7a1014; }
+    .ab-num { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; color: #7a1014; }
     .ab-stat-l { display: block; margin-top: 10px; font-size: 12px; color: rgba(43, 23, 25, .66); }
 
     .ab-sec-head { padding: clamp(56px, 8vw, 96px) 0 28px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid rgba(43, 23, 25, .18); }
-    .ab-h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; color: #2b1719; }
+    .ab-h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.2; color: #2b1719; }
 
     .ab-work { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px 20px; padding-top: 32px; }
-    .ab-w { grid-column: span 6; transition-delay: var(--d, 0ms); }
+    .ab-w { grid-column: span 6; }
     @media (min-width: 768px) {
       .ab-w--4 { grid-column: span 4; }
       .ab-w--5 { grid-column: span 5; }
@@ -637,42 +539,38 @@
       .ab-w--12 { grid-column: span 12; }
     }
     @media (max-width: 639px) { .ab-w { grid-column: span 12; } }
-    .ab-w-btn { display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: 184px; padding: 20px 22px; background: #fff; border: 1.5px solid #2b1719; border-radius: 4px; text-align: left; color: #2b1719; cursor: pointer; transition: transform .55s cubic-bezier(.2, .7, .2, 1), background-color .4s, color .4s, border-color .4s, box-shadow .55s cubic-bezier(.2, .7, .2, 1); }
-    .ab-w-btn:hover { transform: translateY(-6px); background: #7a1014; border-color: #7a1014; color: #fbf6f1; box-shadow: 0 20px 36px rgba(43, 23, 25, .16); }
-    .ab-w-no { font: 700 11px/1 'Poppins', sans-serif; letter-spacing: .16em; color: #b5121b; transition: color .4s; }
+    .ab-w-btn { display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: 184px; padding: 20px 22px; background: #fff; border: 1.5px solid #2b1719; border-radius: 8px; text-align: left; color: #2b1719; cursor: pointer; transition: transform .55s cubic-bezier(.2, .7, .2, 1), background-color .4s, color .4s, border-color .4s; }
+    .ab-w-btn:hover { transform: translateY(-6px); background: #7a1014; border-color: #7a1014; color: #fbf6f1; }
+    .ab-w-no { font: 700 11px/1 'Poppins', sans-serif; letter-spacing: .16em; color: #b5121b; }
     .ab-w-btn:hover .ab-w-no { color: #e7a24a; }
-    .ab-w-code { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 900; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; color: rgba(43, 23, 25, .16); align-self: flex-end; transition: color .4s, transform .55s cubic-bezier(.2, .7, .2, 1); }
-    .ab-w-btn:hover .ab-w-code { color: rgba(251, 246, 241, .28); transform: translateX(-4px); }
-    .ab-w-name { display: block; margin-top: 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.05; letter-spacing: -.015em; text-transform: uppercase; }
-    .ab-w-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(43, 23, 25, .14); font-size: 12px; color: rgba(43, 23, 25, .68); transition: border-color .4s, color .4s; }
+    .ab-w-code { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 900; font-size: 2rem; line-height: 1; color: rgba(43, 23, 25, .16); align-self: flex-end; }
+    .ab-w-btn:hover .ab-w-code { color: rgba(251, 246, 241, .28); }
+    .ab-w-name { display: block; margin-top: 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.05; text-transform: uppercase; }
+    .ab-w-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(43, 23, 25, .14); font-size: 12px; color: rgba(43, 23, 25, .68); }
     .ab-w-btn:hover .ab-w-foot { border-top-color: rgba(251, 246, 241, .24); color: rgba(251, 246, 241, .84); }
-    .ab-w-go { font: 600 11px/1 'Poppins', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #7a1014; transition: color .4s, transform .4s cubic-bezier(.2, .7, .2, 1); }
-    .ab-w-btn:hover .ab-w-go { color: #e7a24a; transform: translateX(4px); }
+    .ab-w-go { font: 600 11px/1 'Poppins', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #7a1014; }
+    .ab-w-btn:hover .ab-w-go { color: #e7a24a; }
 
     .ab-band { width: 100vw; margin: 96px 0 0 calc(50% - 50vw); background: #7a1014; color: #fbf6f1; overflow: hidden; padding: 20px 0; }
     .ab-band-track { display: inline-flex; white-space: nowrap; animation: abLoopL 26s linear infinite; }
     .ab-band:hover .ab-band-track { animation-play-state: paused; }
     .ab-band-group { display: inline-flex; align-items: center; flex: none; }
-    .ab-band-group span { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-style: italic; font-size: clamp(1.4rem, 3.4vw, 2.4rem); padding: 0 26px; }
+    .ab-band-group span { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-style: italic; font-size: clamp(.9375rem, 1.6vw, 1.125rem); padding: 0 26px; }
     .ab-band-group span::after { content: "✳"; color: #e7a24a; font-style: normal; font-size: .7em; margin-left: 28px; vertical-align: middle; }
 
-    .ab-svcs { margin-top: 0; }
     .ab-svc { position: relative; display: grid; gap: 20px; padding: 36px 0; border-bottom: 1px solid rgba(43, 23, 25, .18); }
-    .ab-svc:first-child { border-top: 0; }
     @media (min-width: 900px) { .ab-svc { grid-template-columns: 90px 1fr 300px; align-items: center; gap: 40px; } }
     .ab-svc-no { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.1rem; color: #b5121b; }
-    .ab-svc-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2rem, 4.6vw, 3.8rem); line-height: 1; text-transform: uppercase; color: #2b1719; transition: color .35s, transform .5s cubic-bezier(.2, .7, .2, 1); }
-    .ab-svc:hover .ab-svc-title { color: #b5121b; transform: translate3d(10px, 0, 0); }
+    .ab-svc-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1; text-transform: uppercase; color: #2b1719; }
     .ab-svc-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; grid-template-columns: 1fr 1fr; max-width: 640px; }
     .ab-svc-list li { font-size: 14px; color: rgba(43, 23, 25, .8); padding-left: 18px; position: relative; }
     .ab-svc-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 9px; height: 1.5px; background: #b5121b; }
-    .ab-svc-img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: #f5ece6; }
-    .ab-svc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
-    .ab-svc:hover .ab-svc-img img { transform: scale(1.06) rotate(-1deg); }
+    .ab-svc-img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: #f5ece6; }
+    .ab-svc-img img { width: 100%; height: 100%; object-fit: cover; }
 
     .ab-notes { list-style: none; margin: 0; padding: 0; }
-    .ab-note { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: baseline; padding: 20px 8px; border-bottom: 1px solid rgba(43, 23, 25, .16); transition: background-color .35s, color .35s, padding .4s cubic-bezier(.2, .7, .2, 1); }
-    .ab-note:hover { background: #7a1014; color: #fbf6f1; padding-left: 18px; padding-right: 18px; }
+    .ab-note { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: baseline; padding: 20px 8px; border-bottom: 1px solid rgba(43, 23, 25, .16); }
+    .ab-note:hover { background: #7a1014; color: #fbf6f1; }
     .ab-note-no { font: 600 12px 'Poppins', sans-serif; letter-spacing: .1em; color: #b5121b; }
     .ab-note:hover .ab-note-no { color: #e7a24a; }
     .ab-note-k { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.2rem, 2.6vw, 1.8rem); text-transform: uppercase; }
@@ -682,93 +580,41 @@
     .ab-end { margin-top: 96px; }
     .ab-end-body { margin-top: 36px; display: grid; gap: 22px; }
     @media (min-width: 768px) { .ab-end-body { grid-template-columns: 1fr auto; align-items: center; } }
-    .ab-end-t { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.15; color: #2b1719; }
+    .ab-end-t { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.2; color: #2b1719; }
     .ab-end-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .ab-mail { font: 600 14px 'Poppins', sans-serif; color: #7a1014; border-bottom: 1.5px solid #7a1014; padding-bottom: 2px; transition: color .25s, border-color .25s; }
-    .ab-mail:hover { color: #b5121b; border-color: #b5121b; }
+    .ab-mail { font: 600 14px 'Poppins', sans-serif; color: #7a1014; border-bottom: 1.5px solid #7a1014; padding-bottom: 2px; }
 
-    /* Bantuan */
     .rv-help-head { border-bottom: 1.5px solid #2b1719; padding-bottom: 20px; margin-bottom: 24px; }
-    .rv-callout { border: 1.5px solid #2b1719; border-radius: 4px; background: #fff; padding: 20px 22px; display: grid; gap: 6px; }
+    .rv-callout { border: 1.5px solid #2b1719; border-radius: 8px; background: #fff; padding: 20px 22px; display: grid; gap: 6px; }
     .rv-callout-k { font: 600 11px 'Poppins', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #b5121b; }
     .rv-callout p { font-size: 14px; line-height: 1.7; color: rgba(43, 23, 25, .8); }
     #stf.stf { background: #fff; border: 1.5px solid #2b1719; border-radius: 4px; margin-top: 32px; }
-    .stf-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.75rem); letter-spacing: .02em; line-height: 1.05; }
-    .stf-row { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: clamp(15px, 1.5vw, 17px); }
-    .stf-answer { font-size: 15px; line-height: 1.7; }
-    .stf-chip { border-radius: 4px; }
-    .stf-cta { background: #2b1719; border-radius: 4px; }
-    .stf-cta:hover { background: #b5121b; }
 
-    /* Footer */
     .rv-footer { background: #fff; border-top: 1.5px solid #2b1719; color: #2b1719; }
     .rv-foot-lead { margin-top: 16px; font-size: 14px; line-height: 1.7; color: rgba(43, 23, 25, .72); max-width: 34ch; }
     .rv-foot-h { font: 700 11px 'Poppins', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #7a1014; }
-    .rv-foot-links a { font-size: 14px; color: #2b1719; transition: color .2s; }
+    .rv-foot-links a { font-size: 14px; color: #2b1719; }
     .rv-foot-links a:hover { color: #b5121b; }
-    .rv-wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 16px; border-radius: 4px; background: #2b1719; color: #fbf6f1; font: 600 13px 'Poppins', sans-serif; transition: background-color .25s; }
+    .rv-wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 16px; border-radius: 4px; background: #2b1719; color: #fbf6f1; font: 600 13px 'Poppins', sans-serif; }
     .rv-wa:hover { background: #b5121b; }
-    .rv-bigname { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(3rem, 15vw, 10rem); line-height: .9; text-align: center; white-space: nowrap; color: #7a1014; opacity: .1; margin-top: 48px; user-select: none; }
+    .rv-bigname { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2.5rem, 9vw, 6rem); line-height: .9; text-align: center; white-space: nowrap; color: #7a1014; opacity: .1; margin-top: 48px; user-select: none; }
     .rv-copy { border-top: 1px solid rgba(43, 23, 25, .15); text-align: center; font-size: 12px; color: rgba(43, 23, 25, .6); padding: 16px; }
 
-    /* ===================== SISTEM TIPOGRAFI & KOMPONEN ===================== */
-    :root {
-      --fs-h1: clamp(1.5rem, 2.5vw, 2.125rem);
-      --fs-h2: clamp(1.375rem, 2.2vw, 1.75rem);
-      --fs-h3: 1.0625rem;
-      --fs-body: .9375rem;
-      --fs-small: .875rem;
-      --fs-label: .6875rem;
-      --r-sm: 4px;
-      --r-md: 8px;
-      --btn-h: 44px;
-    }
-
-    .t-h1, .ab-h1, .rv-h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: var(--fs-h1); line-height: 1.12; letter-spacing: .02em; text-transform: uppercase; }
-    .t-h2, .rv-h2, .ab-h2, .stf-title, .ab-end-t { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: var(--fs-h2); line-height: 1.2; letter-spacing: .01em; }
-    .t-h3, .ab-svc-title, .ab-note-k, .rv-col h3, .ft-feat h3, .help-note-title, .rv-pr h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: var(--fs-h3); line-height: 1.3; }
-    .ab-svc-title { font-size: clamp(1.25rem, 2.2vw, 1.625rem); text-transform: uppercase; }
-    .ab-note-k { text-transform: uppercase; }
-    .ab-h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 1.02; }
-
-    .rv-eyebrow, .ab-label, .ab-kicker, .sec-kicker, .rv-foot-h, .rv-callout-k, .rv-pr-k { font-size: var(--fs-label); font-weight: 600; letter-spacing: .16em; line-height: 1.2; }
-
-    .ab-body, .ab-svc-text, .rv-lead, .ft-ed-lead { font-size: var(--fs-body); line-height: 1.7; }
-    .ft-feat p, .rv-col p, .value-text, .why-text, .ab-svc-list li, .ab-note-n, .help-note-text, .rv-callout p { font-size: var(--fs-small); line-height: 1.7; }
-    .stf-row { font-size: var(--fs-small); font-weight: 600; }
-    .stf-answer { font-size: var(--fs-small); }
-    .tm-quote { font-size: 1.0625rem; }
-    @media (min-width: 640px) { .tm-quote { font-size: 1.0625rem; } }
-
-    .ab-manifesto { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.3; }
-    .ab-lead { font-size: clamp(1rem, 1.5vw, 1.25rem); max-width: 960px; margin: 0 auto; line-height: 1.5; }
-    .ab-num { font-size: clamp(2rem, 3.4vw, 2.75rem); }
-    .ab-w-code { font-size: 2rem; }
-    .ab-helix-group span { font-size: clamp(1rem, 1.8vw, 1.25rem); }
-    .ab-helix--big .ab-helix-group span { font-size: clamp(1.125rem, 2.2vw, 1.5rem); }
-    .ab-band-group span { font-size: clamp(.9375rem, 1.6vw, 1.125rem); }
-    .rv-col-no { font-size: 2rem; }
-    .rv-bigname { font-size: clamp(2.5rem, 9vw, 6rem); }
-    .rv-mobile a { font-size: 1.125rem; }
-
-    .btn-primary, .btn-ghost, .btn-success, .ft-btn, .ab-cta-pill, .rv-wa, .stf-cta {
-      min-height: var(--btn-h); padding: 0 20px; font-size: var(--fs-small); font-weight: 600; line-height: 1; border-radius: var(--r-sm);
-    }
+    .t-h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.12; letter-spacing: .02em; text-transform: uppercase; }
+    .t-h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; }
+    .btn-primary, .btn-ghost, .btn-success { min-height: 44px; padding: 0 20px; font-size: .875rem; font-weight: 600; line-height: 1; border-radius: 4px; }
     .product-card .btn-primary, .product-card .btn-ghost { min-height: 38px; padding: 0 12px; font-size: .8125rem; }
-
-    .card, .product-card, .ab-w-btn, .ab-w-img, .ab-svc-img, .rv-tile, .ft-card, .ft-ed-main, .ft-ed-side, .help-note, .rv-callout, .stat-grid { border-radius: var(--r-md); }
-
-    input.rounded-xl, select.rounded-xl, textarea.rounded-xl { border-radius: var(--r-sm); }
-    input.rounded-xl, select.rounded-xl { min-height: var(--btn-h); }
+    input.rounded-xl, select.rounded-xl, textarea.rounded-xl { border-radius: 4px; }
+    input.rounded-xl, select.rounded-xl { min-height: 44px; }
   </style>
-  </head>
+</head>
 
 <body class="font-sans text-ink min-h-screen flex flex-col">
 
   <!-- ================= HEADER / NAVIGASI ================= -->
   <header class="rv-header sticky top-0 z-40 no-print">
     <nav class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-6">
-      <a href="#/beranda" class="logo-frame h-16 w-48 md:w-60 shrink-0">
+      <a href="#/beranda" class="logo-frame h-14 w-32 md:h-16 md:w-40 shrink-0">
         <img src="assets/funstuff.png" alt="Funstuff Logo" class="logo-img" />
       </a>
 
@@ -811,7 +657,7 @@
     <div class="max-w-6xl mx-auto px-4 pt-14">
       <div class="grid gap-10 md:grid-cols-12">
         <div class="md:col-span-5">
-          <div class="logo-frame h-20 w-56">
+          <div class="logo-frame h-16 w-44">
             <img src="assets/funstuff.png" alt="Funstuff Logo" class="logo-img" />
           </div>
           <p class="rv-foot-lead">Toko merch dan album resmi untuk penggemar musik di Indonesia, dengan stok siap kirim.</p>
@@ -861,15 +707,50 @@
     </div>
   </div>
 
+  <!-- ================= MODAL PEMBAYARAN QRIS (KODE UNIK 3 DIGIT) ================= -->
+  <div id="qris-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-ink/55 p-4">
+    <div data-lenis-prevent class="fade-in w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between bg-maroon px-6 py-4 text-white">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-blush">Pembayaran QRIS · Funstuff</p>
+          <h3 id="qris-order-code" class="font-display text-lg font-bold">FS-20260000</h3>
+        </div>
+        <button type="button" id="close-qris-modal" class="rounded-full bg-white/15 px-3 py-1 text-xs font-bold hover:bg-white/25">✕</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wide text-amber-900">Transfer Persis Hingga 3 Digit Terakhir</p>
+            <p id="qris-exact-amount" class="mt-1 text-2xl font-extrabold text-maroon">Rp0</p>
+            <p id="qris-breakdown" class="mt-1 text-xs text-ink/70"></p>
+          </div>
+          <button type="button" id="copy-qris-amount" class="shrink-0 rounded-xl border border-maroon/20 bg-white px-3 py-2 text-xs font-bold text-maroon hover:bg-sand">
+            Salin Nominal
+          </button>
+        </div>
+
+        <div class="flex flex-col items-center rounded-2xl border border-maroon/15 bg-cream p-4">
+          <img src="assets/qris.png" alt="Kode QRIS Funstuff" class="h-56 w-56 rounded-xl bg-white p-2 object-contain shadow-sm" onerror="this.onerror=null;this.src='assets/qris-bayar.png';" />
+          <p id="qris-instruction" class="mt-3 text-center text-xs text-ink/70 leading-relaxed"></p>
+        </div>
+
+        <button type="button" id="confirm-qris-paid" class="btn-primary w-full py-3 rounded-full text-sm font-semibold">
+          Saya Sudah Bayar QRIS → Lihat Invoice
+        </button>
+        <button type="button" id="close-qris-text" class="w-full text-center text-xs font-medium text-ink/50 hover:text-maroon">
+          Tutup & Lihat Nanti
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= TOAST ================= -->
   <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-ink text-white text-sm px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 
 <script>
-/* ==========================================================
-   KONSTANTA & SUPABASE CONFIG
-   ========================================================== */
 const WA_NUMBER = '6288210343432';
 const WA_MESSAGE = 'Halo Funstuff, saya ingin bertanya mengenai produk merchandise k-pop.';
 const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`;
@@ -883,9 +764,6 @@ const STATUS_PENDING_ADMIN = 'Menunggu Konfirmasi Admin';
 const STATUS_PAID = 'LUNAS / DIPROSES';
 const STATUS_CANCELLED = 'DIBATALKAN';
 
-/* ==========================================================
-   DATA ARTIS
-   ========================================================== */
 const ARTISTS = [
   { name: 'AESPA',     short: 'AE' },
   { name: 'ATEEZ',     short: 'AT' },
@@ -899,9 +777,6 @@ const ARTISTS = [
   { name: 'TXT',       short: 'TX' }
 ];
 
-/* ==========================================================
-   DATA PRODUK
-   ========================================================== */
 const RAW_PRODUCTS = [
   ['AESPA',     'AESPA BAG CHARM',                  'AESPA Bag Charm',                    75000, 'Siap Kirim'],
   ['AESPA',     'AESPA KEYCHAIN LEMONADE',          'AESPA Keychain Lemonade',            55000, 'Siap Kirim'],
@@ -974,8 +849,6 @@ const HERO_SLIDES = [
   { tag: 'Holiday Edition', title: 'HOLIDAY',  sub: 'SEVENTEEN Keychain Shaker Holiday', detail: 'Edisi terbatas · Stok siap kirim',                pid: 'p24' }
 ];
 
-const SHOWCASE = ['p10', 'p3', 'p24', 'p22', 'p30'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-
 const COUPONS = {
   COERFUN10:   { type: 'percent', value: 10,    label: 'Diskon 10%' },
   FUNSTUFF15K: { type: 'fixed',   value: 15000, label: 'Potongan Rp15.000' }
@@ -987,11 +860,6 @@ const COURIERS = {
   SiCepat: { fee: 15000, eta: '1–3 hari kerja' }
 };
 
-/* Pembayaran 100% QRIS */
-const PAYMENTS = {
-  qris: { label: 'QRIS', type: 'qris' }
-};
-
 const PROVINCES = ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Jawa Timur', 'DI Yogyakarta', 'Bali', 'Sumatera Utara', 'Sulawesi Selatan'];
 
 const FAQ_CATEGORIES = ['Produk & Stok', 'Pengiriman', 'Pembayaran & Promo', 'Pesanan'];
@@ -1001,15 +869,12 @@ const FAQ_ITEMS = [
   { id: 'ongkir-kurir', category: 'Pengiriman', question: 'Berapa ongkir dan kurir apa saja yang tersedia?', answer: 'Gratis ongkir untuk pengiriman ke DKI Jakarta. Untuk luar DKI Jakarta tersedia JNE (Rp18.000), J&T (Rp16.000), dan SiCepat (Rp15.000) yang bisa dipilih saat checkout.' },
   { id: 'barang-kurang-salah', category: 'Pengiriman', question: 'Bagaimana kalau barang kurang atau salah?', answer: 'Segera hubungi CS WhatsApp kami maksimal 2x24 jam setelah paket diterima dengan melampirkan foto produk serta kemasan agar tim kami bisa bantu proses pengecekan.' },
   { id: 'kode-kupon', category: 'Pembayaran & Promo', question: 'Bagaimana cara pakai kode kupon diskon?', answer: 'Di halaman Keranjang, masukkan kode kupon seperti COERFUN10 (diskon 10%) atau FUNSTUFF15K (potongan Rp15.000), lalu klik Terapkan Kupon sebelum lanjut ke Checkout.' },
-  { id: 'metode-konfirmasi-bayar', category: 'Pembayaran & Promo', question: 'Bagaimana alur pembayaran QRIS dan konfirmasinya?', answer: 'Pembayaran menggunakan QRIS. Setelah checkout, scan QRIS di halaman Invoice sesuai nominal tagihan, lalu tunggu verifikasi admin hingga status pesanan berubah menjadi LUNAS / DIPROSES.' },
-  { id: 'cek-status-pesanan', category: 'Pesanan', question: 'Bagaimana cara cek status pesanan saya?', answer: 'Masuk ke menu Akun setelah login. Di bagian Riwayat Pesanan Saya kamu bisa memantau status setiap pesanan (Menunggu Konfirmasi Admin atau LUNAS / DIPROSES) beserta detail invoicenya.' },
+  { id: 'metode-konfirmasi-bayar', category: 'Pembayaran & Promo', question: 'Bagaimana alur pembayaran QRIS dan kode uniknya?', answer: 'Pembayaran menggunakan QRIS dengan kode unik 3 digit di akhir nominal. Setelah klik Buat Pesanan QRIS, scan QRIS dengan nominal persis lalu tunggu verifikasi admin hingga status LUNAS / DIPROSES.' },
+  { id: 'cek-status-pesanan', category: 'Pesanan', question: 'Bagaimana cara cek status pesanan saya?', answer: 'Masuk ke menu Akun setelah login. Di bagian Riwayat Pesanan Saya kamu bisa memantau status setiap pesanan beserta detail invoicenya.' },
   { id: 'batal-pesanan', category: 'Pesanan', question: 'Apakah pesanan bisa dibatalkan?', answer: 'Pesanan bisa dibatalkan hanya sebelum nomor resi keluar. Hubungi CS WhatsApp dan sertakan nomor pesanan (contoh: FS-2026XXXX) agar dibantu.' }
 ];
-const FAQ_TICKER = ['KUPON COERFUN10 DISKON 10%', 'FUNSTUFF15K POTONGAN RP15.000', 'GRATIS ONGKIR DKI JAKARTA', 'PEMBAYARAN 100% QRIS', '100% IN-HOUSE IP FANMERCH'];
+const FAQ_TICKER = ['KUPON COERFUN10 DISKON 10%', 'FUNSTUFF15K POTONGAN RP15.000', 'GRATIS ONGKIR DKI JAKARTA', 'QRIS KODE UNIK 3 DIGIT', '100% IN-HOUSE IP FANMERCH'];
 
-/* ==========================================================
-   STORAGE & SUPABASE CLIENT
-   ========================================================== */
 const CART_KEY = 'funstuff_cart';
 const USERS_KEY = 'funstuff_users';
 const ORDERS_KEY = 'funstuff_orders';
@@ -1057,6 +922,7 @@ function normalizeOrder(row) {
     discount: Number(row.discount || 0),
     couponCode: row.coupon_code ?? row.couponCode ?? null,
     shipping: Number(row.shipping || 0),
+    uniqueCode: Number(row.unique_code ?? row.uniqueCode ?? 0),
     total: Number(row.total || 0),
     status: row.status || STATUS_PENDING_ADMIN,
     purchaseTracked: Boolean(row.purchase_tracked ?? row.purchaseTracked)
@@ -1078,6 +944,7 @@ async function sbInsertOrder(order) {
     discount: order.discount,
     coupon_code: order.couponCode,
     shipping: order.shipping,
+    unique_code: order.uniqueCode,
     total: order.total,
     status: STATUS_PENDING_ADMIN,
     paid_at: null,
@@ -1147,35 +1014,26 @@ const setUsers = u => LS.set(USERS_KEY, u);
 const getOrders = () => LS.get(ORDERS_KEY, []).map(normalizeOrder);
 const setOrders = o => LS.set(ORDERS_KEY, o);
 
-function isAdminAuthed() {
-  return sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
-}
-
+function isAdminAuthed() { return sessionStorage.getItem(ADMIN_AUTH_KEY) === '1'; }
 function setAdminAuthed(val) {
   if (val) sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
   else sessionStorage.removeItem(ADMIN_AUTH_KEY);
 }
-
 function setSession(username, remember) {
   localStorage.removeItem(SESSION_KEY);
   sessionStorage.removeItem(SESSION_KEY);
   (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, username);
 }
-
 function clearSession() {
   localStorage.removeItem(SESSION_KEY);
   sessionStorage.removeItem(SESSION_KEY);
 }
-
 function currentUser() {
   const username = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
   if (!username) return null;
   return getUsers().find(u => u.username === username) || null;
 }
 
-/* ==========================================================
-   STATE
-   ========================================================== */
 let cart = LS.get(CART_KEY, []);
 let coupon = null;
 let authMode = 'login';
@@ -1186,12 +1044,8 @@ let adminSearch = '';
 let heroIndex = 0;
 let heroPaused = false;
 let lenis = null;
-let showcaseCleanup = null;
 let revealIO = null;
 
-/* ==========================================================
-   HELPER
-   ========================================================== */
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1205,6 +1059,10 @@ const getProduct = id => PRODUCTS.find(p => p.id === id);
 const inputCls = 'w-full rounded-xl border border-maroon/15 bg-white px-4 py-3 text-sm transition';
 const labelCls = 'block text-sm font-semibold text-maroon mb-1';
 const mediaBg = 'bg-[#f5ece6]';
+
+function generateUniqueCode() {
+  return Math.floor(Math.random() * 899) + 100;
+}
 
 function imgFail(el) {
   const span = document.createElement('span');
@@ -1245,20 +1103,13 @@ function firePurchaseEvent(order) {
     shipping: order.shipping,
     coupon: order.couponCode || '',
     items: (order.items || []).map(i => ({
-      item_id: i.id,
-      item_name: i.name,
-      item_category: i.artist,
-      price: i.price,
-      quantity: i.qty
+      item_id: i.id, item_name: i.name, item_category: i.artist, price: i.price, quantity: i.qty
     }))
   });
   order.purchaseTracked = true;
   const all = getOrders();
   const idx = all.findIndex(o => o.id === order.id);
-  if (idx >= 0) {
-    all[idx].purchaseTracked = true;
-    setOrders(all);
-  }
+  if (idx >= 0) { all[idx].purchaseTracked = true; setOrders(all); }
 }
 
 function cartSummary() {
@@ -1302,7 +1153,6 @@ function updateAccountLink() {
     link.innerHTML = `
       <span class="w-8 h-8 rounded-full bg-maroon text-white text-xs font-bold flex items-center justify-center shrink-0">${esc(user.name.charAt(0).toUpperCase())}</span>
       <span class="text-sm font-semibold text-maroon max-w-[100px] truncate">${esc(user.name.split(' ')[0])}</span>`;
-    link.setAttribute('aria-label', 'Akun ' + user.name);
   } else {
     link.innerHTML = `
       <span class="p-1.5 rounded-full flex items-center justify-center">
@@ -1311,7 +1161,6 @@ function updateAccountLink() {
           <path stroke-linecap="round" d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
         </svg>
       </span>`;
-    link.setAttribute('aria-label', 'Akun');
   }
 }
 
@@ -1323,9 +1172,6 @@ function parseRoute() {
   return { page: page || 'beranda', param };
 }
 
-/* ==========================================================
-   CART ACTIONS
-   ========================================================== */
 function addToCart(id) {
   const p = getProduct(id);
   if (!p) return;
@@ -1357,9 +1203,6 @@ function removeItem(id) {
   showToast('Produk dihapus dari keranjang');
 }
 
-/* ==========================================================
-   TEMPLATE KOMPONEN
-   ========================================================== */
 function productStatusBadge(status) {
   const map = {
     'Siap Kirim': 'bg-emerald-50 text-emerald-700 border border-emerald-200',
@@ -1404,9 +1247,6 @@ function emptyCartView() {
   </section>`;
 }
 
-/* ==========================================================
-   DOODLE BANNER
-   ========================================================== */
 function renderDoodleBanner() {
   return `
   <section id="dcb" class="dcb fade-in mb-8" aria-label="FUNSTUFF">
@@ -1417,7 +1257,7 @@ function renderDoodleBanner() {
       <div id="dcb-bubble" class="dcb-bubble" aria-live="polite"></div>
     </div>
     <div class="dcb-foot">
-      <p class="dcb-tag">Merch K-Pop yang bikin hari kamu makin fun ✨<small>Klik karakternya, pasti ada yang nyapa 👀</small></p>
+      <p class="dcb-tag">Merch K-Pop yang bikin hari kamu makin fun ✨<small>Klik hurufnya, pasti ada yang nyapa 👀</small></p>
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[11px] font-semibold text-maroon bg-white border border-maroon/15 rounded-full px-3 py-2">Kupon: COERFUN10</span>
         <a href="#/katalog" class="btn-primary px-5 py-2.5 rounded-full text-xs font-semibold">Belanja Sekarang</a>
@@ -1426,8 +1266,157 @@ function renderDoodleBanner() {
   </section>`;
 }
 
+function initDoodleBanner() {
+  const world = $('#dcb-world');
+  const svg = $('#dcb-svg');
+  const bubble = $('#dcb-bubble');
+  const doodlesLayer = $('#dcb-doodles');
+  if (!world || !svg || !bubble) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, parent) => {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (parent) parent.appendChild(node);
+    return node;
+  };
+  const hEl = (tag, styles = {}, parent) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(styles)) node.style[k] = v;
+    if (parent) parent.appendChild(node);
+    return node;
+  };
+
+  const CHARS = [
+    { id: 'c-f1', x: 130, y: 145, say: 'F buat Funstuff! Udah cek katalog terbaru?' },
+    { id: 'c-u1', x: 255, y: 145, say: 'U itu kamu! Lagi ngincer bias siapa hari ini?' },
+    { id: 'c-n',  x: 380, y: 145, say: 'N buat Nyampe cepet! Stok siap kirim langsung meluncur.' },
+    { id: 'c-s',  x: 500, y: 145, say: 'S buat Shaker—kocok dikit, mood langsung naik!' },
+    { id: 'c-t',  x: 615, y: 145, say: 'T buat Terpercaya. Barang dicek dulu sebelum dikemas.' },
+    { id: 'c-u2', x: 735, y: 145, say: 'Pakai kupon COERFUN10 buat diskon 10% pas checkout!' },
+    { id: 'c-f2', x: 855, y: 145, say: 'F kelima buat Fangirl & Fanboy!' },
+    { id: 'c-f3', x: 965, y: 145, say: 'F keenam buat Fun tiap hari!' }
+  ];
+
+  const DOODLES = [
+    { x: 0.05, y: 0.18, s: 0.9, r: -14, d: 0.4, svg: '<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="none" stroke="#b5121b" stroke-width="2" stroke-linejoin="round"/>' },
+    { x: 0.94, y: 0.18, s: 1.0, r: 16, d: 0.7, svg: '<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#e7a24a" opacity="0.85"/>' },
+    { x: 0.18, y: 0.84, s: 0.75, r: 10, d: 1.1, svg: '<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="none" stroke="#7a1014" stroke-width="1.8" stroke-linejoin="round"/>' },
+    { x: 0.86, y: 0.82, s: 0.8, r: -12, d: 1.4, svg: '<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#b5121b" opacity="0.75"/>' }
+  ];
+
+  const face = (g, cx, cy, opt = {}) => {
+    const s = opt.s || 1, spread = opt.spread || 11;
+    el('circle', { cx: cx - spread, cy, r: 3 * s, class: 'k' }, g);
+    el('circle', { cx: cx + spread, cy, r: 3 * s, class: 'k' }, g);
+    el('circle', { cx: cx - spread - 1 * s, cy: cy - 1 * s, r: 1.1 * s, class: 'gl' }, g);
+    el('circle', { cx: cx + spread - 1 * s, cy: cy - 1 * s, r: 1.1 * s, class: 'gl' }, g);
+    const my = cy + 6 * s;
+    if (opt.mouth === 'o') {
+      el('ellipse', { cx, cy: my + 1 * s, rx: 3.8 * s, ry: 4.5 * s, class: 'k' }, g);
+    } else if (opt.mouth === 'smirk') {
+      el('path', { d: `M ${cx - 4.5 * s} ${my + 1 * s} Q ${cx + 2 * s} ${my + 4.5 * s} ${cx + 6.5 * s} ${my - 1 * s}`, class: 'n' }, g);
+    } else {
+      el('path', { d: `M ${cx - 5.5 * s} ${my} Q ${cx} ${my + 6 * s} ${cx + 5.5 * s} ${my}`, class: 'n' }, g);
+    }
+  };
+
+  const drawF = (g, x, y, delay, flip = false) => {
+    const m = flip ? `translate(${x * 2},0) scale(-1,1)` : '';
+    const b = el('g', { class: 'dcb-letter', style: `--d:${delay}ms`, transform: m }, g);
+    el('path', { d: `M ${x - 32} ${y - 48} L ${x + 30} ${y - 48} L ${x + 30} ${y - 27} L ${x - 9} ${y - 27} L ${x - 9} ${y - 9} L ${x + 22} ${y - 9} L ${x + 22} ${y + 11} L ${x - 9} ${y + 11} L ${x - 9} ${y + 48} L ${x - 32} ${y + 48} Z`, class: 'dcb-ink' }, b);
+    const h = el('g', { class: 'dcb-hop' }, b);
+    face(h, x + 2, y - 14, { spread: 10 });
+  };
+
+  const drawU = (g, x, y, delay, mouth = 'smile') => {
+    const b = el('g', { class: 'dcb-letter', style: `--d:${delay}ms` }, g);
+    el('path', { d: `M ${x - 32} ${y - 48} L ${x - 9} ${y - 48} L ${x - 9} ${y + 14} Q ${x - 9} ${y + 28} ${x} ${y + 28} Q ${x + 9} ${y + 28} ${x + 9} ${y + 14} L ${x + 9} ${y - 48} L ${x + 32} ${y - 48} L ${x + 32} ${y + 16} Q ${x + 32} ${y + 49} ${x} ${y + 49} Q ${x - 32} ${y + 49} ${x - 32} ${y + 16} Z`, class: 'dcb-ink' }, b);
+    const h = el('g', { class: 'dcb-hop' }, b);
+    face(h, x, y + 4, { spread: 11, mouth });
+  };
+
+  const drawN = (g, x, y, delay) => {
+    const b = el('g', { class: 'dcb-letter', style: `--d:${delay}ms` }, g);
+    el('path', { d: `M ${x - 31} ${y + 48} L ${x - 31} ${y - 48} L ${x - 10} ${y - 48} L ${x + 11} ${y + 6} L ${x + 11} ${y - 48} L ${x + 31} ${y - 48} L ${x + 31} ${y + 48} L ${x + 11} ${y + 48} L ${x - 10} ${y - 6} L ${x - 10} ${y + 48} Z`, class: 'dcb-ink' }, b);
+    const h = el('g', { class: 'dcb-hop' }, b);
+    face(h, x, y - 2, { spread: 10 });
+  };
+
+  const drawS = (g, x, y, delay) => {
+    const b = el('g', { class: 'dcb-letter', style: `--d:${delay}ms` }, g);
+    el('path', { d: `M ${x + 25} ${y - 30} Q ${x + 23} ${y - 49} ${x + 2} ${y - 49} Q ${x - 23} ${y - 49} ${x - 23} ${y - 27} Q ${x - 23} ${y - 9} ${x + 2} ${y - 5} Q ${x + 28} ${y - 1} ${x + 28} ${y + 22} Q ${x + 28} ${y + 49} ${x - 2} ${y + 49} Q ${x - 29} ${y + 49} ${x - 30} ${y + 25} L ${x - 9} ${y + 22} Q ${x - 8} ${y + 30} ${x} ${y + 30} Q ${x + 9} ${y + 30} ${x + 9} ${y + 21} Q ${x + 9} ${y + 10} ${x - 10} ${y + 6} Q ${x - 28} ${y + 3} ${x - 28} ${y - 27} Q ${x - 28} ${y - 49} ${x + 2} ${y - 49}`, class: 'dcb-ink' }, b);
+    const h = el('g', { class: 'dcb-hop' }, b);
+    face(h, x + 1, y - 20, { spread: 10, mouth: 'o' });
+  };
+
+  const drawT = (g, x, y, delay) => {
+    const b = el('g', { class: 'dcb-letter', style: `--d:${delay}ms` }, g);
+    el('path', { d: `M ${x - 30} ${y - 48} L ${x + 30} ${y - 48} L ${x + 30} ${y - 27} L ${x + 11} ${y - 27} L ${x + 11} ${y + 48} L ${x - 11} ${y + 48} L ${x - 11} ${y - 27} L ${x - 30} ${y - 27} Z`, class: 'dcb-ink' }, b);
+    const h = el('g', { class: 'dcb-hop' }, b);
+    face(h, x, y - 6, { spread: 10 });
+  };
+
+  const build = () => {
+    const rect = world.getBoundingClientRect();
+    const w = Math.max(320, rect.width);
+    const h = Math.max(195, rect.height);
+    svg.setAttribute('viewBox', '0 0 1040 250');
+    svg.innerHTML = '';
+
+    if (doodlesLayer) {
+      doodlesLayer.innerHTML = '';
+      DOODLES.forEach(d => {
+        const node = hEl('div', {
+          class: 'dcb-doodle',
+          left: (d.x * w) + 'px',
+          top: (d.y * h) + 'px',
+          transform: `translate(-50%,-50%) scale(${d.s}) rotate(${d.r}deg)`
+        }, doodlesLayer);
+        node.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24">${d.svg}</svg>`;
+      });
+    }
+
+    const g = el('g', {}, svg);
+    drawF(g, 130, 145, 80, false);
+    drawU(g, 255, 145, 160, 'smile');
+    drawN(g, 380, 145, 240);
+    drawS(g, 500, 145, 320);
+    drawT(g, 615, 145, 400);
+    drawU(g, 735, 145, 480, 'smirk');
+    drawF(g, 855, 145, 560, false);
+    drawF(g, 965, 145, 640, true);
+
+    CHARS.forEach(c => {
+      const hit = el('circle', { cx: c.x, cy: c.y, r: 34, class: 'dcb-hit', tabindex: '0', role: 'button', 'aria-label': c.say }, svg);
+      const trigger = () => {
+        const hop = g.querySelector('.dcb-hop');
+        if (hop) { hop.classList.remove('is-hop'); void hop.offsetWidth; hop.classList.add('is-hop'); }
+        const pt = svg.createSVGPoint();
+        pt.x = c.x; pt.y = c.y - 45;
+        const ctm = svg.getScreenCTM();
+        const wRect = world.getBoundingClientRect();
+        if (ctm) {
+          const sp = pt.matrixTransform(ctm);
+          bubble.style.left = Math.min(wRect.width - 110, Math.max(110, sp.x - wRect.left)) + 'px';
+          bubble.style.top = Math.max(44, sp.y - wRect.top) + 'px';
+        }
+        bubble.textContent = c.say;
+        bubble.classList.add('on');
+        clearTimeout(trigger._t);
+        trigger._t = setTimeout(() => bubble.classList.remove('on'), 2800);
+      };
+      hit.addEventListener('click', trigger);
+      hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); } });
+    });
+  };
+
+  build();
+  window.addEventListener('resize', build);
+}
+
 /* ==========================================================
-   SLIT TYPE FAQ
+   FAQ SLIT TYPE
    ========================================================== */
 const STF = { openIds: new Set(['stok-ready-po']), closingIds: new Set(), closeTimers: {}, query: '', category: null, tickerPaused: false, introDone: false, io: null };
 
@@ -1477,7 +1466,7 @@ function renderSlitTypeFaq() {
         <button type="button" class="stf-ticker-toggle" data-stf="ticker">${STF.tickerPaused ? '▶' : '❚❚'}</button>
       </div>
       <div class="stf-meta">
-        <p class="stf-intro">Info cepat seputar stok ready vs pre-order, ongkir, kode kupon, pembayaran QRIS, dan konfirmasi admin Funstuff.</p>
+        <p class="stf-intro">Info cepat seputar stok ready vs pre-order, ongkir, kode kupon, QRIS kode unik 3 digit, dan konfirmasi admin Funstuff.</p>
         <div class="stf-search">
           <label for="stf-q">Cari jawaban</label>
           <div class="stf-field">
@@ -1518,7 +1507,7 @@ function drawSlitTypeFaqList() {
   if (countEl) countEl.textContent = (STF.query.trim() || STF.category !== null) ? `${visible.length} dari ${FAQ_ITEMS.length} pertanyaan` : '';
 
   if (!visible.length) {
-    body.innerHTML = `<div class="stf-empty"><p>Belum ada jawaban untuk &ldquo;${esc(STF.query.trim() || STF.category)}&rdquo;.</p><button type="button" class="stf-copy stf-reset" data-stf="reset">Tampilkan semua pertanyaan</button></div>`;
+    body.innerHTML = `<div class="stf-empty"><p>Belum ada jawaban untuk &ldquo;${esc(STF.query.trim() || STF.category)}&rdquo;.</p><button type="button" class="stf-reset" data-stf="reset">Tampilkan semua pertanyaan</button></div>`;
     return;
   }
 
@@ -1577,8 +1566,69 @@ document.addEventListener('click', e => {
 /* ==========================================================
    HALAMAN BERANDA
    ========================================================== */
+function ftRow(list, rev) {
+  const group = `<div class="ft-group">${list.map(p => `
+    <button type="button" class="ft-card" data-action="detail" data-id="${p.id}" aria-label="Lihat detail ${esc(p.name)}">
+      ${productMedia(p)}
+      <span class="ft-cap">${esc(p.artist)} · ${esc(p.name)}</span>
+    </button>`).join('')}</div>`;
+  return `<div class="ft-lane ${rev ? 'ft-lane--rev' : ''}">${group}${group}</div>`;
+}
+
+const TM_ITEMS = [
+  { init: 'NA', quote: 'Shaker CORTIS-nya detail banget, manik-maniknya pas dan tidak berisik berlebihan. Dipasang di tas kuliah langsung jadi pusat perhatian.', by: 'Nadia · Pembeli Cortis Keychain Shaker' },
+  { init: 'RK', quote: 'Pengiriman cepat dan packing aman pakai bubble wrap tebal. PC holder-nya muat sleeve standar tanpa bikin sudut photocard terlipat.', by: 'Raka · Pembeli ATEEZ PC Holder' },
+  { init: 'SY', quote: 'Konfirmasi pembayarannya jelas dan invoice-nya rapi. Suka banget karena desainnya berasa dibuat khusus buat penggemar, bukan asal cetak.', by: 'Syifa · Pembeli AESPA Keychain Shaker' },
+  { init: 'DM', quote: 'Pesan dua pin dan carabiner sekalian buat kado teman. Barangnya sesuai foto katalog dan status pre-order serta siap kirimnya transparan.', by: 'Dimas · Pembeli TXT Carabiner' },
+  { init: 'AL', quote: 'Sudah dua kali belanja di Funstuff. Koleksinya gampang dicari per grup dan harganya masuk akal untuk kualitas akrilik serta cetaknya.', by: 'Aulia · Pembeli SEVENTEEN Miniteen Keychain' }
+];
+let tmIndex = 0;
+
+function renderTestimonials() {
+  const stage = document.getElementById('tm-stage');
+  const track = document.getElementById('tm-track');
+  if (!stage || !track) return;
+  const n = TM_ITEMS.length;
+  const mobile = window.innerWidth < 640;
+  const cardW = mobile ? Math.min(window.innerWidth - 48, 340) : Math.min(window.innerWidth * 0.56, 540);
+  const stepX = mobile ? cardW * 0.92 : Math.min(cardW * 0.78, 410);
+  const shiftY = mobile ? 22 : 34;
+
+  track.innerHTML = TM_ITEMS.map((t, i) => {
+    let d = i - tmIndex;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    const abs = Math.abs(d);
+    const center = d === 0;
+    const visible = abs <= 2;
+    const x = d * stepX;
+    const y = abs * shiftY;
+    const scale = center ? 1 : Math.max(0.78, 1 - abs * 0.11);
+    const opacity = !visible ? 0 : center ? 1 : Math.max(0.32, 0.72 - (abs - 1) * 0.25);
+    const z = 10 - abs;
+    return `<button type="button" class="tm-card${center ? ' is-center' : ''}" data-tm-go="${i}" aria-pressed="${center}" style="width:${cardW}px;transform:translate3d(-50%,-50%,0) translate3d(${x}px,${y}px,0) scale(${scale});opacity:${opacity};z-index:${z};pointer-events:${visible ? 'auto' : 'none'}"><span class="tm-avatar" aria-hidden="true">${t.init}</span><span class="tm-quote">&ldquo;${esc(t.quote)}&rdquo;</span><span class="tm-by">${esc(t.by)}</span></button>`;
+  }).join('');
+
+  const active = track.querySelector('.tm-card.is-center');
+  if (active) stage.style.height = Math.max(mobile ? 460 : 480, active.offsetHeight + 130) + 'px';
+}
+
+function stepTestimonial(delta) {
+  const n = TM_ITEMS.length;
+  tmIndex = (tmIndex + delta + n) % n;
+  renderTestimonials();
+}
+
+document.addEventListener('click', e => {
+  const step = e.target.closest('[data-tm-step]');
+  if (step) { stepTestimonial(Number(step.dataset.tmStep)); return; }
+  const go = e.target.closest('[data-tm-go]');
+  if (go) { tmIndex = Number(go.dataset.tmGo); renderTestimonials(); }
+});
+window.addEventListener('resize', () => { if (document.getElementById('tm-stage')) renderTestimonials(); });
+
 function renderHome() {
-  const marqueeText = '✨ GUNAKAN KODE KUPON COERFUN10 UNTUK DISKON 10% ATAU FUNSTUFF15K UNTUK POTONGAN RP15.000! ✨ &nbsp;•&nbsp; STOK SIAP KIRIM DARI INDONESIA &nbsp;•&nbsp; PEMBAYARAN QRIS &nbsp;•&nbsp; 100% IN-HOUSE IP FANMERCH &nbsp;•&nbsp; ';
+  const marqueeText = '✨ GUNAKAN KODE KUPON COERFUN10 UNTUK DISKON 10% ATAU FUNSTUFF15K UNTUK POTONGAN RP15.000! ✨ &nbsp;•&nbsp; STOK SIAP KIRIM DARI INDONESIA &nbsp;•&nbsp; PEMBAYARAN QRIS KODE UNIK &nbsp;•&nbsp; 100% IN-HOUSE IP FANMERCH &nbsp;•&nbsp; ';
 
   return `
   ${renderDoodleBanner()}
@@ -1832,8 +1882,7 @@ function initAboutMotion() {
   if (!hero) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const letters = [...hero.querySelectorAll('.ab-ch')];
-  let frame = 0;
-  let lx = 0, ly = 0;
+  let frame = 0, lx = 0, ly = 0;
 
   const paint = () => {
     frame = 0;
@@ -1925,22 +1974,10 @@ function renderAbout() {
     </div>
 
     <div class="ab-stats reveal">
-      <div class="ab-stat">
-        <span class="ab-num"><span data-count="${ARTISTS.length}">${ARTISTS.length}</span></span>
-        <span class="ab-stat-l">Artis dalam koleksi</span>
-      </div>
-      <div class="ab-stat">
-        <span class="ab-num"><span data-count="${PRODUCTS.length}">${PRODUCTS.length}</span>+</span>
-        <span class="ab-stat-l">Produk di katalog</span>
-      </div>
-      <div class="ab-stat">
-        <span class="ab-num">QRIS</span>
-        <span class="ab-stat-l">Pembayaran praktis</span>
-      </div>
-      <div class="ab-stat">
-        <span class="ab-num">100%</span>
-        <span class="ab-stat-l">Desain orisinal</span>
-      </div>
+      <div class="ab-stat"><span class="ab-num">${ARTISTS.length}</span><span class="ab-stat-l">Artis dalam koleksi</span></div>
+      <div class="ab-stat"><span class="ab-num">${PRODUCTS.length}+</span><span class="ab-stat-l">Produk di katalog</span></div>
+      <div class="ab-stat"><span class="ab-num">QRIS</span><span class="ab-stat-l">Kode unik 3 digit</span></div>
+      <div class="ab-stat"><span class="ab-num">100%</span><span class="ab-stat-l">Desain orisinal</span></div>
     </div>
   </section>
 
@@ -1951,7 +1988,7 @@ function renderAbout() {
     </div>
     <div class="ab-work">
       ${ARTISTS.map((a, i) => `
-        <article class="ab-w ${spans[i]} reveal" style="--d:${(i % 3) * 110}ms">
+        <article class="ab-w ${spans[i]} reveal">
           <button data-action="artist" data-name="${a.name}" class="ab-w-btn" aria-label="Lihat koleksi ${esc(a.name)}">
             <span class="ab-w-no">${String(i + 1).padStart(2, '0')}</span>
             <span class="ab-w-code" aria-hidden="true">${a.short}</span>
@@ -2026,15 +2063,15 @@ function renderHelp() {
       <h1 class="rv-h1">Bantuan</h1>
     </div>
     <div class="rv-callout">
-      <p class="rv-callout-k">Kebijakan · Pembayaran QRIS & Konfirmasi Admin</p>
-      <p>Semua pesanan dibayar melalui QRIS dan berstatus <strong>Menunggu Konfirmasi Admin</strong> hingga diverifikasi oleh admin. Pesanan bisa dibatalkan sebelum nomor resi keluar melalui CS WhatsApp.</p>
+      <p class="rv-callout-k">Kebijakan · Pembayaran QRIS Kode Unik & Konfirmasi Admin</p>
+      <p>Semua pesanan dibayar melalui QRIS dengan <strong>kode unik 3 digit</strong> di akhir nominal dan berstatus <strong>Menunggu Konfirmasi Admin</strong> hingga diverifikasi admin.</p>
     </div>
     ${renderSlitTypeFaq()}
   </section>`;
 }
 
 /* ==========================================================
-   HALAMAN KERANJANG
+   KERANJANG & CHECKOUT (QRIS KODE UNIK 3 DIGIT)
    ========================================================== */
 function renderCart() {
   const { items, subtotal } = cartSummary();
@@ -2114,9 +2151,6 @@ function renderCart() {
   </section>`;
 }
 
-/* ==========================================================
-   HALAMAN CHECKOUT (100% QRIS)
-   ========================================================== */
 function renderCheckout() {
   const { items } = cartSummary();
   if (!items.length) return emptyCartView();
@@ -2127,11 +2161,10 @@ function renderCheckout() {
   return `
   <section class="fade-in">
     <h1 class="t-h1">Checkout</h1>
-    <p class="text-ink/60 mt-2 mb-8">Lengkapi data pengiriman dan pilih kurir. Pembayaran menggunakan <strong>QRIS</strong> dengan status <strong>${STATUS_PENDING_ADMIN}</strong>.</p>
+    <p class="text-ink/60 mt-2 mb-8">Lengkapi data pengiriman dan pilih kurir. Pembayaran menggunakan <strong>QRIS dengan kode unik 3 digit</strong>.</p>
 
     <form id="checkout-form" class="grid lg:grid-cols-3 gap-8" novalidate>
       <div class="lg:col-span-2 space-y-6">
-
         <div class="card p-6">
           <h2 class="t-h3 mb-5">1. Data Penerima</h2>
           <div class="grid sm:grid-cols-2 gap-4">
@@ -2162,7 +2195,7 @@ function renderCheckout() {
             ${Object.entries(COURIERS).map(([key, c], i) => `
             <label class="cursor-pointer">
               <input type="radio" name="courier" value="${esc(key)}" class="peer sr-only" ${i === 0 ? 'checked' : ''} />
-              <div class="rounded-2xl border-2 border-maroon/10 p-4 transition-colors peer-checked:border-maroon peer-checked:bg-sand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
+              <div class="rounded-2xl border-2 border-maroon/10 p-4 transition-colors peer-checked:border-maroon peer-checked:bg-sand">
                 <p class="font-bold text-maroon">${esc(key)}</p>
                 <p class="text-xs text-ink/60 mt-1">Estimasi ${c.eta}</p>
                 <p class="text-xs mt-2 font-semibold">Luar DKI: ${formatRp(c.fee)}</p>
@@ -2173,16 +2206,13 @@ function renderCheckout() {
 
         <div class="card p-6">
           <h2 class="t-h3 mb-3">3. Metode Pembayaran</h2>
-          <label class="block cursor-pointer">
-            <input type="radio" name="payment" value="qris" class="peer sr-only" checked />
-            <div class="rounded-2xl border-2 border-maroon bg-sand p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <p class="font-bold text-maroon">QRIS (Semua E-Wallet & M-Banking)</p>
-                <p class="text-xs text-ink/70 mt-1">Scan kode QRIS pada halaman invoice setelah pesanan dibuat. Status awal: <strong>${STATUS_PENDING_ADMIN}</strong>.</p>
-              </div>
-              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-maroon text-white self-start sm:self-auto">100% QRIS</span>
+          <div class="rounded-2xl border-2 border-maroon bg-sand p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <p class="font-bold text-maroon">QRIS (Kode Unik 3 Digit)</p>
+              <p class="text-xs text-ink/70 mt-1">Setelah klik buat pesanan, akan muncul QRIS dan nominal unik (+3 digit) untuk ditransfer persis.</p>
             </div>
-          </label>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-maroon text-white self-start sm:self-auto">QRIS UNIK</span>
+          </div>
         </div>
       </div>
 
@@ -2219,13 +2249,53 @@ function drawCheckoutTotals() {
   const discount = calcDiscount(subtotal);
   const courier = fd.get('courier') || 'JNE';
   const shipping = calcShipping(fd.get('province'), courier);
-  const total = Math.max(0, subtotal - discount) + shipping;
+  const baseTotal = Math.max(0, subtotal - discount) + shipping;
 
   box.innerHTML = `
     <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span>${formatRp(subtotal)}</span></div>
     <div class="flex justify-between"><span class="text-ink/60">Diskon${coupon ? ' (' + esc(coupon.code) + ')' : ''}</span><span class="text-emerald-600">${discount ? '-' + formatRp(discount) : 'Rp0'}</span></div>
     <div class="flex justify-between"><span class="text-ink/60">Ongkir (${esc(courier)})</span><span>${shipping === 0 ? '<span class="text-emerald-600 font-semibold">Gratis</span>' : formatRp(shipping)}</span></div>
-    <div class="flex justify-between text-base font-extrabold pt-3 border-t border-maroon/10"><span>Total Tagihan</span><span class="text-maroon">${formatRp(total)}</span></div>`;
+    <div class="flex justify-between text-base font-extrabold pt-3 border-t border-maroon/10"><span>Subtotal + Ongkir</span><span class="text-maroon">${formatRp(baseTotal)}</span></div>
+    <p class="text-[11px] text-ink/55">Kode unik 3 digit ditambahkan otomatis saat QRIS muncul.</p>`;
+}
+
+function openQrisModal(order, onGoInvoice) {
+  const modal = $('#qris-modal');
+  if (!modal) return;
+  const baseAmount = Math.max(0, Number(order.subtotal || 0) - Number(order.discount || 0)) + Number(order.shipping || 0);
+  const uniqueCode = Number(order.uniqueCode || 0);
+
+  $('#qris-order-code').textContent = `#${order.id}`;
+  $('#qris-exact-amount').textContent = formatRp(order.total);
+  $('#qris-breakdown').textContent = `Produk + Ongkir: ${formatRp(baseAmount)} · Kode unik: +${uniqueCode}`;
+  $('#qris-instruction').textContent = `Scan QRIS di atas dengan GoPay, OVO, DANA, ShopeePay, atau Mobile Banking, lalu bayar persis ${formatRp(order.total)}.`;
+
+  $('#copy-qris-amount').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(String(order.total));
+      $('#copy-qris-amount').textContent = 'Tersalin!';
+      setTimeout(() => { if ($('#copy-qris-amount')) $('#copy-qris-amount').textContent = 'Salin Nominal'; }, 1500);
+    } catch (_) {
+      showToast('Nominal: ' + formatRp(order.total));
+    }
+  };
+
+  const closeQris = () => {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    if (lenis) lenis.start();
+  };
+
+  $('#close-qris-modal').onclick = closeQris;
+  $('#close-qris-text').onclick = closeQris;
+  $('#confirm-qris-paid').onclick = () => {
+    closeQris();
+    if (typeof onGoInvoice === 'function') onGoInvoice();
+  };
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  if (lenis) lenis.stop();
 }
 
 async function handleCheckoutSubmit(form) {
@@ -2245,11 +2315,12 @@ async function handleCheckoutSubmit(form) {
   if (!items.length) return showToast('Keranjang kosong');
 
   const btn = $('#checkout-submit-btn');
-  if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan pesanan...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Membuat QRIS...'; }
 
   const discount = calcDiscount(subtotal);
   const shipping = calcShipping(province, courier);
-  const total = Math.max(0, subtotal - discount) + shipping;
+  const uniqueCode = generateUniqueCode();
+  const total = Math.max(0, subtotal - discount) + shipping + uniqueCode;
 
   const orders = getOrders();
   let id;
@@ -2272,7 +2343,7 @@ async function handleCheckoutSubmit(form) {
       price: i.product.price, qty: i.qty, emoji: i.product.emoji
     })),
     subtotal, discount, couponCode: coupon ? coupon.code : null,
-    shipping, total,
+    shipping, uniqueCode, total,
     status: STATUS_PENDING_ADMIN,
     purchaseTracked: false
   };
@@ -2286,17 +2357,19 @@ async function handleCheckoutSubmit(form) {
     coupon = null;
     saveCart();
 
-    showToast('Pesanan dibuat! Menunggu konfirmasi admin');
-    location.hash = '#/invoice/' + order.id;
+    if (btn) { btn.disabled = false; btn.textContent = 'Buat Pesanan QRIS'; }
+    openQrisModal(order, () => {
+      location.hash = '#/invoice/' + order.id;
+    });
   } catch (err) {
     console.error(err);
     if (btn) { btn.disabled = false; btn.textContent = 'Buat Pesanan QRIS'; }
-    showToast('Gagal menyimpan ke database Supabase. Cek tabel orders & policy RLS.');
+    showToast('Gagal menyimpan ke Supabase. Cek policy RLS tabel orders.');
   }
 }
 
 /* ==========================================================
-   HALAMAN INVOICE / E-RECEIPT
+   INVOICE, ADMIN & AKUN
    ========================================================== */
 function renderInvoice(id) {
   const order = getOrders().find(o => o.id === id);
@@ -2310,25 +2383,21 @@ function renderInvoice(id) {
 
   const paid = order.status === STATUS_PAID;
   const cancelled = order.status === STATUS_CANCELLED;
+  const baseAmount = Math.max(0, Number(order.subtotal || 0) - Number(order.discount || 0)) + Number(order.shipping || 0);
 
   const paymentInstruction = `
       <div class="bg-sand rounded-2xl p-6 border border-maroon/10 no-print">
         <p class="font-display text-lg font-bold uppercase tracking-wide text-maroon mb-2">Instruksi Pembayaran QRIS</p>
-        <p class="font-bold text-maroon">Scan QRIS Funstuff</p>
-        <p class="text-sm text-ink/80 mt-1">Scan kode QRIS di bawah menggunakan aplikasi e-wallet atau m-banking. Bayar tepat sebesar <strong>${formatRp(order.total)}</strong>.</p>
-        <div class="mt-5 w-56 mx-auto bg-white border border-maroon/15 rounded-2xl p-4 shadow-sm">
-          <img src="assets/qris bayar" alt="QRIS Funstuff" class="w-full h-auto object-contain" onerror="this.src='assets/qris-bayar.png'" />
+        <p class="text-sm text-ink/80">Transfer persis sebesar <strong>${formatRp(order.total)}</strong> (termasuk kode unik <strong>+${order.uniqueCode || 0}</strong>).</p>
+        <div class="mt-4 w-52 mx-auto bg-white border border-maroon/15 rounded-2xl p-3 shadow-sm">
+          <img src="assets/qris.png" alt="QRIS Funstuff" class="w-full h-auto object-contain" onerror="this.onerror=null;this.src='assets/qris-bayar.png';" />
         </div>
-        <p class="text-xs text-ink/60 text-center mt-3">Setelah membayar, tunggu admin memverifikasi pembayaran hingga status menjadi <strong>${STATUS_PAID}</strong>.</p>
       </div>`;
 
   return `
   <section class="fade-in max-w-2xl mx-auto">
     <div id="print-area" class="card p-8 relative overflow-hidden">
-      ${paid ? `
-        <div class="stamp no-print border-4 border-emerald-600 text-emerald-600 font-extrabold text-xl px-4 py-1 rounded-xl inline-block mb-4">
-          ${STATUS_PAID}
-        </div>` : ''}
+      ${paid ? `<div class="stamp no-print border-4 border-emerald-600 text-emerald-600 font-extrabold text-xl px-4 py-1 rounded-xl inline-block mb-4">${STATUS_PAID}</div>` : ''}
 
       <div class="flex flex-wrap justify-between gap-4 border-b border-maroon/10 pb-6">
         <div>
@@ -2339,7 +2408,7 @@ function renderInvoice(id) {
         </div>
         <div class="text-right">
           <span class="inline-block text-xs font-bold px-3 py-1 rounded-full ${orderStatusBadge(order.status)}">${esc(order.status)}</span>
-          <p class="text-xs text-ink/60 mt-2">Metode: <strong>${esc(order.payment)}</strong></p>
+          <p class="text-xs text-ink/60 mt-2">Metode: <strong>QRIS</strong></p>
           <p class="text-xs text-ink/60">Kurir: <strong>${esc(order.courier)}</strong></p>
         </div>
       </div>
@@ -2374,14 +2443,16 @@ function renderInvoice(id) {
         <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span>${formatRp(order.subtotal)}</span></div>
         <div class="flex justify-between"><span class="text-ink/60">Diskon${order.couponCode ? ' (' + esc(order.couponCode) + ')' : ''}</span><span class="text-emerald-600">${order.discount ? '-' + formatRp(order.discount) : 'Rp0'}</span></div>
         <div class="flex justify-between"><span class="text-ink/60">Ongkir (${esc(order.courier)})</span><span>${order.shipping === 0 ? 'Gratis' : formatRp(order.shipping)}</span></div>
+        <div class="flex justify-between"><span class="text-ink/60">Kode Unik (3 Digit)</span><span class="font-semibold text-maroon">+${order.uniqueCode || 0}</span></div>
         <div class="flex justify-between text-lg font-extrabold pt-3 border-t border-maroon/10">
-          <span>Total</span><span class="text-maroon">${formatRp(order.total)}</span>
+          <span>Total Bayar</span><span class="text-maroon">${formatRp(order.total)}</span>
         </div>
+        <p class="text-[11px] text-ink/50">Dasar sebelum kode unik: ${formatRp(baseAmount)}</p>
       </div>
 
       <div class="pt-6">
         ${paid
-          ? `<div class="bg-emerald-50 text-emerald-800 rounded-2xl p-4 text-sm font-semibold">✓ Pembayaran QRIS telah dikonfirmasi admin. Pesanan sedang diproses untuk pengiriman.</div>`
+          ? `<div class="bg-emerald-50 text-emerald-800 rounded-2xl p-4 text-sm font-semibold">✓ Pembayaran QRIS telah dikonfirmasi admin. Pesanan sedang diproses.</div>`
           : cancelled
             ? `<div class="bg-rose-50 text-rose-700 rounded-2xl p-4 text-sm font-semibold">✕ Pesanan ini telah dibatalkan.</div>`
             : paymentInstruction}
@@ -2398,9 +2469,6 @@ function renderInvoice(id) {
   </section>`;
 }
 
-/* ==========================================================
-   HALAMAN PANEL ADMIN (#/admin)
-   ========================================================== */
 function renderAdmin() {
   if (!isAdminAuthed()) {
     return `
@@ -2439,22 +2507,10 @@ function renderAdmin() {
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      <div class="card p-5">
-        <p class="text-xs font-semibold text-ink/60">Total Pesanan</p>
-        <p id="adm-cnt-all" class="text-2xl font-extrabold text-maroon mt-1">${allOrders.length}</p>
-      </div>
-      <div class="card p-5">
-        <p class="text-xs font-semibold text-ink/60">Menunggu Konfirmasi</p>
-        <p id="adm-cnt-pending" class="text-2xl font-extrabold text-amber-700 mt-1">${pendingCount}</p>
-      </div>
-      <div class="card p-5">
-        <p class="text-xs font-semibold text-ink/60">Lunas / Diproses</p>
-        <p id="adm-cnt-paid" class="text-2xl font-extrabold text-emerald-700 mt-1">${paidCount}</p>
-      </div>
-      <div class="card p-5">
-        <p class="text-xs font-semibold text-ink/60">Omzet Terverifikasi</p>
-        <p id="adm-omzet" class="text-xl font-extrabold text-maroon mt-1">${formatRp(paidRevenue)}</p>
-      </div>
+      <div class="card p-5"><p class="text-xs font-semibold text-ink/60">Total Pesanan</p><p id="adm-cnt-all" class="text-2xl font-extrabold text-maroon mt-1">${allOrders.length}</p></div>
+      <div class="card p-5"><p class="text-xs font-semibold text-ink/60">Menunggu Konfirmasi</p><p id="adm-cnt-pending" class="text-2xl font-extrabold text-amber-700 mt-1">${pendingCount}</p></div>
+      <div class="card p-5"><p class="text-xs font-semibold text-ink/60">Lunas / Diproses</p><p id="adm-cnt-paid" class="text-2xl font-extrabold text-emerald-700 mt-1">${paidCount}</p></div>
+      <div class="card p-5"><p class="text-xs font-semibold text-ink/60">Omzet Terverifikasi</p><p id="adm-omzet" class="text-xl font-extrabold text-maroon mt-1">${formatRp(paidRevenue)}</p></div>
     </div>
 
     <div class="card p-4 mb-5 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
@@ -2516,12 +2572,12 @@ function drawAdminOrders() {
           <div class="flex items-center gap-2.5 flex-wrap">
             <a href="#/invoice/${esc(o.id)}" class="font-display font-bold text-lg text-maroon hover:underline">#${esc(o.id)}</a>
             <span class="text-xs font-bold px-3 py-1 rounded-full ${orderStatusBadge(o.status)}">${esc(o.status)}</span>
-            <span class="text-xs font-semibold text-ink/50">· ${esc(o.payment || 'QRIS')}</span>
+            <span class="text-xs font-semibold text-ink/50">· QRIS (+${o.uniqueCode || 0})</span>
           </div>
           <p class="text-xs text-ink/50 mt-1">Dibuat: ${formatDate(o.createdAt)}</p>
         </div>
         <div class="text-right">
-          <p class="text-xs text-ink/50">Total Tagihan</p>
+          <p class="text-xs text-ink/50">Total Bayar</p>
           <p class="text-lg font-extrabold text-maroon">${formatRp(o.total)}</p>
         </div>
       </div>
@@ -2543,24 +2599,18 @@ function drawAdminOrders() {
       <div class="pt-3 border-t border-maroon/10 flex flex-wrap items-center justify-between gap-3">
         <a href="#/invoice/${esc(o.id)}" class="text-xs font-semibold text-brand hover:underline">Lihat Halaman Invoice →</a>
         <div class="flex flex-wrap gap-2">
-          ${!isPaid ? `
-            <button data-action="admin-approve" data-id="${esc(o.id)}" class="btn-success px-4 py-2 rounded-full text-xs font-semibold">✓ ACC / Verifikasi Lunas</button>
-          ` : `
-            <button data-action="admin-pending" data-id="${esc(o.id)}" class="btn-ghost px-4 py-2 rounded-full text-xs font-semibold">Kembalikan Menunggu Konfirmasi</button>
-          `}
+          ${!isPaid
+            ? `<button data-action="admin-approve" data-id="${esc(o.id)}" class="btn-success px-4 py-2 rounded-full text-xs font-semibold">✓ ACC / Verifikasi Lunas</button>`
+            : `<button data-action="admin-pending" data-id="${esc(o.id)}" class="btn-ghost px-4 py-2 rounded-full text-xs font-semibold">Kembalikan Menunggu Konfirmasi</button>`}
         </div>
       </div>
     </article>`;
   }).join('');
 }
 
-/* ==========================================================
-   HALAMAN AKUN
-   ========================================================== */
 function renderAccount() {
   const user = currentUser();
   if (!user) return renderAuth();
-
   const myOrders = getOrders().filter(o => o.user === user.username);
 
   return `
@@ -2597,7 +2647,7 @@ function renderAccount() {
                   <span class="font-bold text-maroon">#${esc(o.id)}</span>
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${orderStatusBadge(o.status)}">${esc(o.status)}</span>
                 </div>
-                <p class="text-xs text-ink/50 mt-1">${formatDate(o.createdAt)} · ${esc(o.payment || 'QRIS')} · ${esc(o.courier)}</p>
+                <p class="text-xs text-ink/50 mt-1">${formatDate(o.createdAt)} · QRIS (+${o.uniqueCode || 0}) · ${esc(o.courier)}</p>
                 <p class="text-xs text-ink/70 mt-1">${(o.items || []).map(i => `${esc(i.name)} ×${i.qty}`).join(', ')}</p>
               </div>
               <div class="sm:text-right">
@@ -2661,12 +2711,8 @@ function handleAuthSubmit(form) {
   if (authMode === 'register') {
     const name = String(fd.get('name') || '').trim();
     const email = String(fd.get('email') || '').trim();
-    if (!name || !email || !username || password.length < 4) {
-      return showToast('Lengkapi semua kolom (password minimal 4 karakter)');
-    }
-    if (users.some(u => u.username === username)) {
-      return showToast('Username sudah dipakai');
-    }
+    if (!name || !email || !username || password.length < 4) return showToast('Lengkapi semua kolom (password minimal 4 karakter)');
+    if (users.some(u => u.username === username)) return showToast('Username sudah dipakai');
     users.push({ name, email, username, password });
     setUsers(users);
     setSession(username, true);
@@ -2683,9 +2729,6 @@ function handleAuthSubmit(form) {
   }
 }
 
-/* ==========================================================
-   MODAL DETAIL PRODUK
-   ========================================================== */
 function openModal(id) {
   const p = getProduct(id);
   if (!p) return;
@@ -2726,9 +2769,6 @@ function closeModal() {
   if (lenis) lenis.start();
 }
 
-/* ==========================================================
-   HERO SLIDER
-   ========================================================== */
 function goHero(index) {
   heroIndex = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
   document.querySelectorAll('.hero-text').forEach((el, i) => el.classList.toggle('hidden', i !== heroIndex));
@@ -2743,11 +2783,7 @@ function goHero(index) {
   });
   document.querySelectorAll('.hero-dot').forEach((el, i) => el.classList.toggle('active', i === heroIndex));
   const bar = $('#hero-bar');
-  if (bar) {
-    bar.style.animation = 'none';
-    void bar.offsetWidth;
-    bar.style.animation = '';
-  }
+  if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
 }
 
 function startHeroTimer() {
@@ -2757,411 +2793,31 @@ function startHeroTimer() {
   }, 5000);
 }
 
-/* ==========================================================
-   SHOWCASE SCROLL
-   ========================================================== */
-function renderShowcase() {
-  return `
-  <section class="reveal mt-24">
-    <div class="sc-wrap" id="sc-wrap">
-      <div class="sc-stage" id="sc-stage">
-        <p class="sc-kicker">Koleksi Unggulan</p>
-        <div class="sc-track">
-          ${SHOWCASE.map((p, i) => `
-            <article class="sc-card" data-sc="${i}">
-              ${productMedia(p)}
-            </article>`).join('')}
-        </div>
-        <div class="sc-slash" id="sc-slash"></div>
-        <div class="sc-meta">
-          <span class="sc-num" id="sc-num">01</span>
-          <div>
-            <p class="sc-title" id="sc-title">${SHOWCASE[0].name}</p>
-            <p class="sc-artist" id="sc-artist">${SHOWCASE[0].artist}</p>
-          </div>
-        </div>
-        <div class="sc-progress"><span id="sc-bar"></span></div>
-      </div>
-    </div>
-  </section>`;
-}
-
-function initShowcase() {
-  const wrap = $('#sc-wrap');
-  if (!wrap) return;
-  const cards = [...wrap.querySelectorAll('.sc-card')];
-  const slash = $('#sc-slash');
-  const numEl = $('#sc-num');
-  const titleEl = $('#sc-title');
-  const artistEl = $('#sc-artist');
-  const barEl = $('#sc-bar');
-  const n = cards.length;
-  let lastIdx = -1;
-  let rafId = 0;
-
-  const paint = () => {
-    rafId = 0;
-    const rect = wrap.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const total = rect.height - vh;
-    const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-
-    if (barEl) barEl.style.transform = `scaleX(${p.toFixed(4)})`;
-
-    const span = 1 / n;
-    const active = Math.min(n - 1, Math.floor(p / span));
-    const local = (p - active * span) / span;
-
-    if (active !== lastIdx) {
-      lastIdx = active;
-      const item = SHOWCASE[active];
-      if (numEl) numEl.textContent = String(active + 1).padStart(2, '0');
-      if (titleEl) titleEl.textContent = item.name;
-      if (artistEl) artistEl.textContent = item.artist;
-    }
-
-    const mobile = window.innerWidth < 768;
-    const spread = mobile ? 115 : 220;
-
-    cards.forEach((c, i) => {
-      const d = i - active;
-      let x = d * spread, y = Math.abs(d) * 14, rot = d * 7, sc = 1 - Math.abs(d) * 0.14, op = 1, z = 10 - Math.abs(d);
-      if (d < -1) { op = 0; x = -spread * 1.8; }
-      else if (d > 1) { op = 0; x = spread * 1.8; }
-      if (i === active) {
-        const lift = Math.sin(Math.min(1, local * 1.3) * Math.PI);
-        y -= lift * 24;
-        rot += (local - 0.5) * 6;
-        sc = 1 + lift * 0.04;
-        z = 15;
-      }
-      c.style.transform = `translate3d(-50%,-50%,0) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      c.style.opacity = op;
-      c.style.zIndex = z;
-    });
-
-    if (slash) {
-      const sProg = Math.sin(local * Math.PI);
-      slash.style.opacity = (sProg * 0.65).toFixed(2);
-      slash.style.transform = `translate3d(-50%,-50%,0) rotate(-12deg) scaleX(${(0.3 + sProg * 0.7).toFixed(2)})`;
-    }
-  };
-
-  const onScroll = () => { if (!rafId) rafId = requestAnimationFrame(paint); };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  paint();
-
-  showcaseCleanup = () => {
-    cancelAnimationFrame(rafId);
-    window.removeEventListener('scroll', onScroll);
-    window.removeEventListener('resize', onScroll);
-  };
-}
-
-/* ==========================================================
-   GALERI & TESTIMONI PELANGGAN
-   ========================================================== */
-function ftRow(list, rev) {
-  const group = `<div class="ft-group">${list.map(p => `
-    <button type="button" class="ft-card" data-action="detail" data-id="${p.id}" aria-label="Lihat detail ${esc(p.name)}">
-      ${productMedia(p)}
-      <span class="ft-cap">${esc(p.artist)} · ${esc(p.name)}</span>
-    </button>`).join('')}</div>`;
-  return `<div class="ft-lane ${rev ? 'ft-lane--rev' : ''}">${group}${group}</div>`;
-}
-
-const TM_ITEMS = [
-  { init: 'NA', quote: 'Shaker CORTIS-nya detail banget, manik-maniknya pas dan tidak berisik berlebihan. Dipasang di tas kuliah langsung jadi pusat perhatian.', by: 'Nadia · Pembeli Cortis Keychain Shaker' },
-  { init: 'RK', quote: 'Pengiriman cepat dan packing aman pakai bubble wrap tebal. PC holder-nya muat sleeve standar tanpa bikin sudut photocard terlipat.', by: 'Raka · Pembeli ATEEZ PC Holder' },
-  { init: 'SY', quote: 'Konfirmasi pembayarannya jelas dan invoice-nya rapi. Suka banget karena desainnya berasa dibuat khusus buat penggemar, bukan asal cetak.', by: 'Syifa · Pembeli AESPA Keychain Shaker' },
-  { init: 'DM', quote: 'Pesan dua pin dan carabiner sekalian buat kado teman. Barangnya sesuai foto katalog dan status pre-order serta siap kirimnya transparan.', by: 'Dimas · Pembeli TXT Carabiner' },
-  { init: 'AL', quote: 'Sudah dua kali belanja di Funstuff. Koleksinya gampang dicari per grup dan harganya masuk akal untuk kualitas akrilik serta cetaknya.', by: 'Aulia · Pembeli SEVENTEEN Miniteen Keychain' }
-];
-let tmIndex = 0;
-
-function renderTestimonials() {
-  const stage = document.getElementById('tm-stage');
-  const track = document.getElementById('tm-track');
-  if (!stage || !track) return;
-  const n = TM_ITEMS.length;
-  const mobile = window.innerWidth < 640;
-  const cardW = mobile ? Math.min(window.innerWidth - 48, 340) : Math.min(window.innerWidth * 0.56, 540);
-  const stepX = mobile ? cardW * 0.92 : Math.min(cardW * 0.78, 410);
-  const shiftY = mobile ? 22 : 34;
-
-  track.innerHTML = TM_ITEMS.map((t, i) => {
-    let d = i - tmIndex;
-    if (d > n / 2) d -= n;
-    if (d < -n / 2) d += n;
-    const abs = Math.abs(d);
-    const center = d === 0;
-    const visible = abs <= 2;
-    const x = d * stepX;
-    const y = abs * shiftY;
-    const scale = center ? 1 : Math.max(0.78, 1 - abs * 0.11);
-    const opacity = !visible ? 0 : center ? 1 : Math.max(0.32, 0.72 - (abs - 1) * 0.25);
-    const z = 10 - abs;
-    return `<button type="button" class="tm-card${center ? ' is-center' : ''}" data-tm-go="${i}" aria-pressed="${center}" style="width:${cardW}px;transform:translate3d(-50%,-50%,0) translate3d(${x}px,${y}px,0) scale(${scale});opacity:${opacity};z-index:${z};pointer-events:${visible ? 'auto' : 'none'}"><span class="tm-diag" aria-hidden="true"></span><span class="tm-avatar" aria-hidden="true">${t.init}</span><span class="tm-quote">&ldquo;${esc(t.quote)}&rdquo;</span><span class="tm-by">${esc(t.by)}</span></button>`;
-  }).join('');
-
-  const active = track.querySelector('.tm-card.is-center');
-  if (active) stage.style.height = Math.max(mobile ? 460 : 480, active.offsetHeight + 130) + 'px';
-}
-
-function stepTestimonial(delta) {
-  const n = TM_ITEMS.length;
-  tmIndex = (tmIndex + delta + n) % n;
-  renderTestimonials();
-}
-
-document.addEventListener('click', e => {
-  const step = e.target.closest('[data-tm-step]');
-  if (step) { stepTestimonial(Number(step.dataset.tmStep)); return; }
-  const go = e.target.closest('[data-tm-go]');
-  if (go) { tmIndex = Number(go.dataset.tmGo); renderTestimonials(); }
-});
-window.addEventListener('resize', () => { if (document.getElementById('tm-stage')) renderTestimonials(); });
-
-/* ==========================================================
-   DOODLE BANNER INTERAKTIF
-   ========================================================== */
-function initDoodleBanner() {
-  const world = $('#dcb-world');
-  const svg = $('#dcb-svg');
-  const bubble = $('#dcb-bubble');
-  const doodlesLayer = $('#dcb-doodles');
-  if (!world || !svg || !bubble) return;
-
-  const NS = 'http://www.w3.org/2000/svg';
-  const el = (tag, attrs = {}, parent) => {
-    const node = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-    if (parent) parent.appendChild(node);
-    return node;
-  };
-  const hEl = (tag, attrs = {}, parent) => {
-    const node = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) node.style[k] = v;
-    if (parent) parent.appendChild(node);
-    return node;
-  };
-
-  const CHARS = [
-    { id: 'c-f', x: 118, y: 150, hop: 'dcb-hop', say: 'F buat Funstuff. Halo, udah masukin shaker ke keranjang belum?' },
-    { id: 'c-u', x: 256, y: 150, hop: 'dcb-hop', say: 'U itu kamu! Lagi ngincer bias siapa hari ini?' },
-    { id: 'c-n', x: 392, y: 150, hop: 'dcb-hop', say: 'N buat Nyampe cepet! Stok siap kirim langsung meluncur.' },
-    { id: 'c-s', x: 518, y: 150, hop: 'dcb-hop', say: 'S buat Shaker—kocok dikit, mood langsung naik!' },
-    { id: 'c-t', x: 642, y: 150, hop: 'dcb-hop', say: 'T buat Terpercaya. Barang dicek dulu sebelum dikemas.' },
-    { id: 'c-u2', x: 774, y: 150, hop: 'dcb-hop', say: 'Ada kupon COERFUN10 lho, jangan lupa dipakai pas checkout!' },
-    { id: 'c-f2', x: 902, y: 150, hop: 'dcb-hop', say: 'F terakhir buat Fangirl & Fanboy sejati. Cheers!' },
-    { id: 'c-pin', x: 456, y: 214, hop: '', say: 'Aku pin. Nempel di totebag bikin makin kece!' },
-    { id: 'c-key', x: 708, y: 102, hop: '', say: 'Aku gantungan kunci! Gak bakal ilang lagi deh kuncinya.' },
-    { id: 'c-heart', x: 842, y: 212, hop: '', say: 'Lagi jatuh cinta sama merch lucu? Sama dong!' }
-  ];
-
-  const DOODLES = [
-    { x: 0.04, y: 0.16, s: 0.9, r: -14, d: 0.4, svg: '<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="none" stroke="#b5121b" stroke-width="2" stroke-linejoin="round"/>' },
-    { x: 0.93, y: 0.18, s: 1.0, r: 16, d: 0.7, svg: '<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#e7a24a" opacity="0.85"/>' },
-    { x: 0.17, y: 0.82, s: 0.75, r: 10, d: 1.1, svg: '<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="none" stroke="#7a1014" stroke-width="1.8" stroke-linejoin="round"/>' },
-    { x: 0.85, y: 0.80, s: 0.8, r: -12, d: 1.4, svg: '<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#b5121b" opacity="0.75"/>' },
-    { x: 0.48, y: 0.08, s: 0.65, r: 8, d: 0.9, svg: '<circle cx="10" cy="10" r="6" fill="none" stroke="#e7a24a" stroke-width="2.2"/>' },
-    { x: 0.62, y: 0.86, s: 0.7, r: -6, d: 1.6, svg: '<path d="M2 10 Q 7 3, 12 10 T 22 10" fill="none" stroke="#7a1014" stroke-width="2" stroke-linecap="round"/>' }
-  ];
-
-  const face = (g, cx, cy, opt = {}) => {
-    const s = opt.s || 1, spread = opt.spread || 15;
-    el('circle', { cx: cx - spread, cy, r: 3.4 * s, class: 'k' }, g);
-    el('circle', { cx: cx + spread, cy, r: 3.4 * s, class: 'k' }, g);
-    el('circle', { cx: cx - spread - 1.1 * s, cy: cy - 1.2 * s, r: 1.2 * s, class: 'gl' }, g);
-    el('circle', { cx: cx + spread - 1.1 * s, cy: cy - 1.2 * s, r: 1.2 * s, class: 'gl' }, g);
-    if (opt.blush) {
-      el('ellipse', { cx: cx - spread - 4 * s, cy: cy + 6 * s, rx: 4.5 * s, ry: 2.3 * s, class: 'a', opacity: '.35' }, g);
-      el('ellipse', { cx: cx + spread + 4 * s, cy: cy + 6 * s, rx: 4.5 * s, ry: 2.3 * s, class: 'a', opacity: '.35' }, g);
-    }
-    const my = cy + 6.5 * s;
-    if (opt.mouth === 'o') {
-      el('ellipse', { cx, cy: my + 1 * s, rx: 4.2 * s, ry: 5 * s, class: 'k' }, g);
-    } else if (opt.mouth === 'smirk') {
-      el('path', { d: `M ${cx - 5 * s} ${my + 1 * s} Q ${cx + 2 * s} ${my + 5 * s} ${cx + 7 * s} ${my - 1 * s}`, class: 'n' }, g);
-    } else {
-      el('path', { d: `M ${cx - 6.5 * s} ${my} Q ${cx} ${my + 7 * s} ${cx + 6.5 * s} ${my}`, class: 'n' }, g);
-    }
-  };
-
-  const drawF = (g, x, y, flip) => {
-    const m = flip ? `translate(${x * 2},0) scale(-1,1)` : '';
-    const b = el('g', { class: 'dcb-letter', style: '--d:80ms', transform: m }, g);
-    el('path', { d: `M ${x - 36} ${y - 54} L ${x + 34} ${y - 54} L ${x + 34} ${y - 31} L ${x - 10} ${y - 31} L ${x - 10} ${y - 11} L ${x + 26} ${y - 11} L ${x + 26} ${y + 11} L ${x - 10} ${y + 11} L ${x - 10} ${y + 52} L ${x - 36} ${y + 52} Z`, class: 'dcb-ink' }, b);
-    const h = el('g', { class: 'dcb-hop' }, b);
-    face(h, x + 2, y - 16, { spread: 12, blush: true });
-    el('path', { d: `M ${x - 24} ${y + 30} q -11 5 -8 13`, class: 'n' }, h);
-    el('path', { d: `M ${x + 14} ${y - 6} q 13 -4 14 7`, class: 'n' }, h);
-  };
-
-  const drawU = (g, x, y, opts = {}) => {
-    const b = el('g', { class: 'dcb-letter', style: `--d:${opts.delay || 160}ms` }, g);
-    el('path', { d: `M ${x - 36} ${y - 54} L ${x - 10} ${y - 54} L ${x - 10} ${y + 14} Q ${x - 10} ${y + 30} ${x} ${y + 30} Q ${x + 10} ${y + 30} ${x + 10} ${y + 14} L ${x + 10} ${y - 54} L ${x + 36} ${y - 54} L ${x + 36} ${y + 16} Q ${x + 36} ${y + 54} ${x} ${y + 54} Q ${x - 36} ${y + 54} ${x - 36} ${y + 16} Z`, class: 'dcb-ink' }, b);
-    const h = el('g', { class: 'dcb-hop' }, b);
-    face(h, x, y + 4, { spread: 13, mouth: opts.mouth || 'smile', blush: true });
-    if (opts.wave) {
-      el('path', { d: `M ${x + 36} ${y - 24} q 14 -14 8 -26`, class: 'n' }, h);
-      el('circle', { cx: x + 46, cy: y - 54, r: 3, class: 'o' }, h);
-    }
-  };
-
-  const drawN = (g, x, y) => {
-    const b = el('g', { class: 'dcb-letter', style: '--d:240ms' }, g);
-    el('path', { d: `M ${x - 35} ${y + 52} L ${x - 35} ${y - 54} L ${x - 11} ${y - 54} L ${x + 12} ${y + 4} L ${x + 12} ${y - 54} L ${x + 35} ${y - 54} L ${x + 35} ${y + 52} L ${x + 12} ${y + 52} L ${x - 12} ${y - 8} L ${x - 12} ${y + 52} Z`, class: 'dcb-ink' }, b);
-    const h = el('g', { class: 'dcb-hop' }, b);
-    face(h, x, y - 4, { spread: 11, blush: true });
-  };
-
-  const drawS = (g, x, y) => {
-    const b = el('g', { class: 'dcb-letter', style: '--d:320ms' }, g);
-    el('path', { d: `M ${x + 28} ${y - 34} Q ${x + 26} ${y - 55} ${x + 2} ${y - 55} Q ${x - 26} ${y - 55} ${x - 26} ${y - 31} Q ${x - 26} ${y - 11} ${x + 2} ${y - 6} Q ${x + 32} ${y - 1} ${x + 32} ${y + 24} Q ${x + 32} ${y + 54} ${x - 2} ${y + 54} Q ${x - 32} ${y + 54} ${x - 34} ${y + 28} L ${x - 10} ${y + 25} Q ${x - 9} ${y + 34} ${x} ${y + 34} Q ${x + 10} ${y + 34} ${x + 10} ${y + 23} Q ${x + 10} ${y + 11} ${x - 12} ${y + 7} Q ${x - 32} ${y + 3} ${x - 32} ${y - 31} Q ${x - 32} ${y - 55} ${x + 2} ${y - 55}`, class: 'dcb-ink' }, b);
-    const h = el('g', { class: 'dcb-hop' }, b);
-    face(h, x + 1, y - 24, { spread: 11, mouth: 'o', blush: true });
-  };
-
-  const drawT = (g, x, y) => {
-    const b = el('g', { class: 'dcb-letter', style: '--d:400ms' }, g);
-    el('path', { d: `M ${x - 34} ${y - 54} L ${x + 34} ${y - 54} L ${x + 34} ${y - 30} L ${x + 13} ${y - 30} L ${x + 13} ${y + 52} L ${x - 13} ${y + 52} L ${x - 13} ${y - 30} L ${x - 34} ${y - 30} Z`, class: 'dcb-ink' }, b);
-    const h = el('g', { class: 'dcb-hop' }, b);
-    face(h, x, y - 8, { spread: 12, blush: true });
-    el('path', { d: `M ${x - 13} ${y + 16} q -13 6 -8 14`, class: 'n' }, h);
-    el('path', { d: `M ${x + 13} ${y + 16} q 13 6 8 14`, class: 'n' }, h);
-  };
-
-  const drawPin = (g, x, y) => {
-    const p = el('g', { class: 'dcb-art dcb-arrive', style: '--d:520ms' }, g);
-    el('circle', { cx: x, cy: y, r: 22, class: 'a' }, p);
-    el('circle', { cx: x, cy: y, r: 17, class: 'gl' }, p);
-    face(p, x, y - 2, { s: 0.72, spread: 7.5 });
-    el('path', { d: `M ${x + 15} ${y + 14} l 9 9`, class: 'thick' }, p);
-  };
-
-  const drawKey = (g, x, y) => {
-    const k = el('g', { class: 'dcb-art dcb-arrive', style: '--d:600ms' }, g);
-    el('circle', { cx: x - 18, cy: y, r: 12, class: 'o' }, k);
-    el('circle', { cx: x - 18, cy: y, r: 5, class: 'gl' }, k);
-    el('path', { d: `M ${x - 6} ${y} h 28 v 8 h -5 v -4 h -4 v 4 h -5 v -4 h -14 z`, class: 'o' }, k);
-  };
-
-  const drawHeart = (g, x, y) => {
-    const h = el('g', { class: 'dcb-art dcb-arrive', style: '--d:680ms' }, g);
-    el('path', { d: `M ${x} ${y + 18} C ${x - 24} ${y + 2}, ${x - 24} ${y - 18}, ${x - 10} ${y - 18} C ${x - 3} ${y - 18}, ${x} ${y - 12}, ${x} ${y - 12} C ${x} ${y - 12}, ${x + 3} ${y - 18}, ${x + 10} ${y - 18} C ${x + 24} ${y - 18}, ${x + 24} ${y + 2}, ${x} ${y + 18} Z`, class: 'r' }, h);
-    face(h, x, y - 4, { s: 0.65, spread: 7, blush: true });
-  };
-
-  const build = () => {
-    const rect = world.getBoundingClientRect();
-    const w = Math.max(320, rect.width);
-    const h = Math.max(200, rect.height);
-    svg.setAttribute('viewBox', `0 0 1020 260`);
-    svg.innerHTML = '';
-
-    if (doodlesLayer) {
-      doodlesLayer.innerHTML = '';
-      DOODLES.forEach(d => {
-        const node = hEl('div', {
-          class: 'dcb-doodle',
-          left: (d.x * w) + 'px',
-          top: (d.y * h) + 'px',
-          transform: `translate(-50%,-50%) scale(${d.s}) rotate(${d.r}deg)`
-        }, doodlesLayer);
-        node.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24">${d.svg}</svg>`;
-      });
-    }
-
-    const g = el('g', {}, svg);
-    drawF(g, 118, 150, false);
-    drawU(g, 256, 150, { delay: 160, wave: true });
-    drawN(g, 392, 150);
-    drawS(g, 518, 150);
-    drawT(g, 642, 150);
-    drawU(g, 774, 150, { delay: 480, mouth: 'smirk' });
-    drawF(g, 902, 150, true);
-    drawPin(g, 456, 214);
-    drawKey(g, 708, 102);
-    drawHeart(g, 842, 212);
-
-    CHARS.forEach(c => {
-      const hit = el('circle', { cx: c.x, cy: c.y, r: 34, class: 'dcb-hit', tabindex: '0', role: 'button', 'aria-label': c.say }, svg);
-      const trigger = () => {
-        const target = c.hop ? svg.querySelector(`#${c.id} .${c.hop}`) || g.querySelector(`.${c.hop}`) : null;
-        if (target) {
-          target.classList.remove('is-hop');
-          void target.offsetWidth;
-          target.classList.add('is-hop');
-        }
-        const pt = svg.createSVGPoint();
-        pt.x = c.x; pt.y = c.y - 36;
-        const ctm = svg.getScreenCTM();
-        const wRect = world.getBoundingClientRect();
-        if (ctm) {
-          const sp = pt.matrixTransform(ctm);
-          bubble.style.left = Math.min(wRect.width - 110, Math.max(110, sp.x - wRect.left)) + 'px';
-          bubble.style.top = Math.max(44, sp.y - wRect.top) + 'px';
-        }
-        bubble.textContent = c.say;
-        bubble.classList.add('on');
-        clearTimeout(trigger._t);
-        trigger._t = setTimeout(() => bubble.classList.remove('on'), 2800);
-      };
-      hit.addEventListener('click', trigger);
-      hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); } });
-    });
-  };
-
-  build();
-  const onResize = () => build();
-  window.addEventListener('resize', onResize);
-}
-
-/* ==========================================================
-   REVEAL & SCROLL
-   ========================================================== */
 function initReveal() {
   if (revealIO) revealIO.disconnect();
   const els = [...document.querySelectorAll('.reveal')];
   if (!els.length) return;
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(el => el.classList.add('is-in'));
-    return;
-  }
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('is-in')); return; }
   revealIO = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-in');
-        revealIO.unobserve(entry.target);
-      }
+      if (entry.isIntersecting) { entry.target.classList.add('is-in'); revealIO.unobserve(entry.target); }
     });
   }, { threshold: 0.08 });
   els.forEach(el => revealIO.observe(el));
 }
 
 function initLenis() {
-  if (lenis) return;
-  if (typeof Lenis === 'undefined') return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (lenis || typeof Lenis === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
   const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 }
 
-/* ==========================================================
-   RENDER ROUTER & EVENT DELEGATION
-   ========================================================== */
 function render() {
-  if (showcaseCleanup) { showcaseCleanup(); showcaseCleanup = null; }
   teardownSlitTypeFaq();
-
   const { page, param } = parseRoute();
 
-  document.querySelectorAll('[data-nav]').forEach(a => {
-    a.classList.toggle('active', a.dataset.nav === page);
-  });
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === page));
   $('#mobile-menu')?.classList.add('hidden');
   updateBadge();
   updateAccountLink();
@@ -3203,8 +2859,7 @@ function render() {
       });
     }
   } else if (page === 'invoice' && param) {
-    const localOrd = getOrders().find(o => o.id === param);
-    if (!localOrd) {
+    if (!getOrders().find(o => o.id === param)) {
       sbFetchOrderById(param).then(() => {
         if (parseRoute().page === 'invoice' && parseRoute().param === param) render();
       }).catch(() => {});
@@ -3286,8 +2941,7 @@ document.addEventListener('click', async e => {
       await sbUpdateOrderStatus(orderId, STATUS_PAID);
       const updatedList = getOrders().map(o => o.id === orderId ? { ...o, status: STATUS_PAID, paidAt: new Date().toISOString() } : o);
       setOrders(updatedList);
-      const updatedOrder = updatedList.find(o => o.id === orderId);
-      firePurchaseEvent(updatedOrder);
+      firePurchaseEvent(updatedList.find(o => o.id === orderId));
       showToast(`Order #${orderId} diubah menjadi ${STATUS_PAID}`);
       drawAdminOrders();
     } catch (err) {
@@ -3314,11 +2968,21 @@ document.addEventListener('click', async e => {
   }
 });
 
-$('#modal').addEventListener('click', e => {
-  if (e.target === $('#modal')) closeModal();
+$('#modal').addEventListener('click', e => { if (e.target === $('#modal')) closeModal(); });
+$('#qris-modal').addEventListener('click', e => {
+  if (e.target === $('#qris-modal')) {
+    $('#qris-modal').classList.add('hidden');
+    $('#qris-modal').classList.remove('flex');
+    if (lenis) lenis.start();
+  }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Escape') {
+    closeModal();
+    $('#qris-modal')?.classList.add('hidden');
+    $('#qris-modal')?.classList.remove('flex');
+    if (lenis) lenis.start();
+  }
 });
 
 document.addEventListener('input', e => {
@@ -3350,9 +3014,7 @@ document.addEventListener('submit', async e => {
   } else if (e.target.id === 'admin-login-form') {
     e.preventDefault();
     const pin = String($('#admin-pin')?.value || '').trim();
-    if (pin !== ADMIN_PIN) {
-      return showToast('PIN admin salah');
-    }
+    if (pin !== ADMIN_PIN) return showToast('PIN admin salah');
     setAdminAuthed(true);
     showToast('Berhasil masuk Panel Admin');
     render();
