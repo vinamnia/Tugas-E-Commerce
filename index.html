@@ -1919,6 +1919,7 @@ function renderCart() {
 function renderCheckout() {
   const { items } = cartSummary();
   if (!items.length) return emptyCartView();
+  if (!currentUser()) return loginRequiredView();
 
   const user = currentUser();
   const prefillName = user ? esc(user.name) : '';
@@ -2065,7 +2066,7 @@ const fromRow = r => ({
   customer: { name: r.customer_name, phone: r.customer_phone, address: r.address, province: r.province },
   courier: r.courier, payment: 'QRIS (Kode Unik 3 Digit)', items: r.items || [],
   subtotal: r.subtotal || 0, discount: r.discount || 0, couponCode: r.coupon_code,
-  shipping: r.shipping || 0, uniqueCode: r.unique_code || 0, total: r.total || 0, status: r.status
+  shipping: r.shipping || 0, uniqueCode: r.unique_code || 0, total: r.total || 0, status: r.status, paymentProof: r.payment_proof || null
 });
 
 /* cache data sederhana: muat sekali, render ulang saat selesai */
@@ -2095,6 +2096,7 @@ function errorBox(msg) {
 let CHECKOUT_BUSY = false;
 async function handleCheckoutSubmit(form) {
   if (CHECKOUT_BUSY) return;
+  if (!currentUser()) return showToast('Silakan login dulu untuk checkout');
   const fd = new FormData(form);
   const name = String(fd.get('name') || '').trim();
   const phone = String(fd.get('phone') || '').replace(/[\s-]/g, '');
@@ -2149,6 +2151,23 @@ async function handleCheckoutSubmit(form) {
   openQrisModal(fromRow(saved));
 }
 
+function loginRequiredView() {
+  return `
+  <section class="fade-in max-w-md mx-auto card p-8 text-center">
+    <div class="text-4xl">🔐</div>
+    <h1 class="t-h1 mt-3">Login Dulu</h1>
+    <p class="text-sm text-ink/60 mt-2">Silakan login atau daftar untuk checkout. Riwayat pesanan dan invoice kamu akan tersimpan di akun.</p>
+    <a href="#/akun" onclick="sessionStorage.setItem('funstuff_return','1')" class="btn-primary inline-block mt-6 px-7 py-3 rounded-full text-sm font-semibold">Login / Daftar</a>
+  </section>`;
+}
+
+function returnAfterLogin() {
+  if (sessionStorage.getItem('funstuff_return')) {
+    sessionStorage.removeItem('funstuff_return');
+    location.hash = '#/checkout';
+  }
+}
+
 function openQrisModal(o) {
   $('#modal-content').innerHTML = `
     <p class="text-[11px] font-bold text-brand uppercase tracking-widest">Pembayaran QRIS</p>
@@ -2167,11 +2186,57 @@ function openQrisModal(o) {
     <div class="mt-5 w-56 mx-auto bg-white border border-maroon/15 rounded-2xl p-4 shadow-sm">
       <img src="assets/qris.png" alt="QRIS Funstuff" class="w-full h-auto object-contain" onerror="this.onerror=null;this.src='assets/qris-bayar.png'" />
     </div>
-    <p class="text-sm text-ink/80 mt-5">Scan QRIS di atas dengan aplikasi e-wallet atau m-banking, lalu bayar persis <strong>${formatRp(o.total)}</strong> termasuk kode unik ${o.uniqueCode}.</p>
-    <a href="#/invoice/${esc(o.id)}" data-action="close-modal" class="btn-primary block text-center w-full mt-6 py-3 rounded-full font-semibold text-sm">Saya Sudah Transfer QRIS</a>`;
+    <p class="text-sm text-ink/80 mt-5">Scan QRIS di atas, bayar persis <strong>${formatRp(o.total)}</strong> termasuk kode unik ${o.uniqueCode}, lalu screenshot bukti transfer.</p>
+    <div class="mt-5 bg-sand rounded-2xl p-4">
+      <label class="${labelCls}" for="qris-proof">Bukti Transfer (screenshot) <span class="text-brand">*wajib</span></label>
+      <input id="qris-proof" type="file" accept="image/*" class="block w-full text-sm" />
+      <p id="qris-proof-note" class="text-xs text-ink/60 mt-2">Belum ada file dipilih. Maksimal 5 MB.</p>
+    </div>
+    <button id="qris-done" type="button" disabled class="btn-primary block w-full mt-4 py-3 rounded-full font-semibold text-sm">Saya Sudah Transfer QRIS</button>`;
+
   const modal = $('#modal');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+
+  const input = $('#qris-proof');
+  const btn = $('#qris-done');
+  input.addEventListener('change', () => {
+    const f = input.files[0];
+    const note = $('#qris-proof-note');
+    if (f && !f.type.startsWith('image/')) { input.value = ''; btn.disabled = true; return showToast('File harus berupa gambar'); }
+    if (f && f.size > 5 * 1024 * 1024) { input.value = ''; btn.disabled = true; return showToast('Ukuran file maksimal 5 MB'); }
+    btn.disabled = !f;
+    note.textContent = f ? 'Dipilih: ' + f.name : 'Belum ada file dipilih. Maksimal 5 MB.';
+  });
+  btn.addEventListener('click', () => submitProof(o, input, btn));
+}
+
+async function submitProof(o, input, btn) {
+  const f = input.files[0];
+  if (!f) return showToast('Upload bukti transfer dulu');
+  btn.disabled = true;
+  btn.textContent = 'Mengunggah bukti…';
+  try {
+    const ext = ((f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '')) || 'jpg';
+    const path = o.id + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    const up = await fetch(SUPABASE_URL + '/storage/v1/object/bukti-transfer/' + path, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': f.type || 'image/jpeg' },
+      body: f
+    });
+    if (!up.ok) throw new Error(await up.text());
+    const url = SUPABASE_URL + '/storage/v1/object/public/bukti-transfer/' + path;
+    await SB.patch(o.id, { payment_proof: url });
+    delete DATA['inv:' + o.id];
+    closeModal();
+    showToast('Bukti transfer terkirim, menunggu verifikasi admin');
+    location.hash = '#/invoice/' + o.id;
+  } catch (e) {
+    console.error(e);
+    btn.disabled = false;
+    btn.textContent = 'Saya Sudah Transfer QRIS';
+    showToast('Gagal upload bukti, coba lagi');
+  }
 }
 
 function renderInvoice(id) {
@@ -2229,6 +2294,12 @@ function renderInvoice(id) {
           <a href="#/akun" class="btn-ghost flex-1 text-center py-3 rounded-full font-semibold text-sm">Riwayat Pesanan</a>
           <a href="#/katalog" class="btn-ghost flex-1 text-center py-3 rounded-full font-semibold text-sm">Belanja Lagi</a>
         </div>`;
+
+  const proofBlock = order.paymentProof ? `
+        <div class="bg-white rounded-2xl p-6 border border-maroon/10 no-print">
+          <p class="font-bold text-maroon mb-3">Bukti Transfer dari Pelanggan</p>
+          <a href="${esc(order.paymentProof)}" target="_blank" rel="noopener"><img src="${esc(order.paymentProof)}" alt="Bukti transfer" class="max-h-72 rounded-xl border border-maroon/10 mx-auto" /></a>
+        </div>` : '';
 
   return `
   <section class="fade-in max-w-3xl mx-auto">
@@ -2290,6 +2361,7 @@ function renderInvoice(id) {
         </div>
 
         ${payBlock}
+        ${proofBlock}
         ${actions}
       </div>
     </div>
@@ -2435,6 +2507,7 @@ function adminRow(o) {
         ${paid
           ? `<button data-action="admin-revert" data-id="${esc(o.id)}" class="btn-ghost px-4 py-2 rounded-full text-xs font-semibold">Kembalikan ke Menunggu</button>`
           : `<button data-action="admin-verify" data-id="${esc(o.id)}" class="btn-success px-4 py-2 rounded-full text-xs font-semibold">ACC / Verifikasi Lunas</button>`}
+        ${o.paymentProof ? `<a href="${esc(o.paymentProof)}" target="_blank" rel="noopener" class="btn-ghost px-4 py-2 rounded-full text-xs font-semibold">Lihat Bukti</a>` : ''}
         <a href="#/invoice/${esc(o.id)}" class="btn-ghost px-4 py-2 rounded-full text-xs font-semibold">Invoice</a>
       </div>
     </div>
@@ -2583,6 +2656,7 @@ function handleLogin(fd) {
   if (!user) return showToast('Username/e-mail atau kata sandi salah');
 
   setSession(user.username, fd.get('remember') === 'on');
+  returnAfterLogin();
   updateAccountLink();
   showToast(`Selamat datang kembali, ${user.name}!`);
   render();
@@ -2608,6 +2682,7 @@ function handleRegister(fd) {
   users.push({ name, username, email, password, createdAt: new Date().toISOString() });
   setUsers(users);
   setSession(username, true);
+  returnAfterLogin();
   updateAccountLink();
   showToast(`Akun berhasil dibuat. Selamat datang, ${name}!`);
   render();
