@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FUNSTUFF | Merch & Album K-Pop Resmi</title>
-  <meta name="description" content="Funstuff adalah toko merch dan album resmi untuk penggemar K-Pop di Indonesia dengan stok siap kirim. Keychain, PC holder, shaker, dan lainnya dari AESPA, ATEEZ, CORTIS, ENHYPEN, ILLIT, LNGSHOT, NCT WISH, NEWJEANS, SEVENTEEN, dan TXT." />
+  <meta name="description" content="Funstuff adalah toko merch dan album resmi untuk penggemar K-Pop di Indonesia dengan stok siap kirim. Keychain, PC holder, shaker, dan lainnya dari CORTIS." />
 
   <!-- ============================================================
        GOOGLE ANALYTICS 4 (GA4) - PLACEHOLDER
@@ -1421,53 +1421,6 @@ function renderHome() {
     </div>
   </section>
 
-  <!-- GALERI KOLEKSI (dua baris bergerak berlawanan arah) -->
-  <section class="reveal mt-24">
-    <div class="rv-head">
-      <div>
-        <p class="rv-eyebrow">Galeri koleksi</p>
-        <h2 class="rv-h2">Mau bawa koleksi yang mana hari ini?</h2>
-      </div>
-      <a href="#/katalog" class="rv-link">Cek katalog lengkapnya</a>
-    </div>
-  </section>
-  <div class="ft-marquee">
-    ${ftRow(PRODUCTS.filter((_, i) => i % 2 === 0), false)}
-    ${ftRow(PRODUCTS.filter((_, i) => i % 2 === 1), true)}
-  </div>
-  <p class="rv-note ft-marquee-note">Arahkan kursor ke kartu untuk berhenti dan lihat detailnya.</p>
-
-  <!-- EDITORIAL: ruang untuk ide -->
-  <section class="reveal mt-24">
-    <div class="ft-ed">
-      <div class="ft-ed-stage">
-        <button type="button" class="ft-ed-main" data-action="detail" data-id="${PRODUCTS[0].id}" aria-label="Lihat detail ${esc(PRODUCTS[0].name)}">
-          <span class="ft-ed-tag">${PRODUCTS[0].status}</span>
-          ${productMedia(PRODUCTS[0])}
-        </button>
-        <button type="button" class="ft-ed-side" data-action="detail" data-id="${PRODUCTS[1].id}" aria-label="Lihat detail ${esc(PRODUCTS[1].name)}">
-          <span class="ft-ed-side-img">${productMedia(PRODUCTS[1])}</span>
-          <strong>${PRODUCTS[1].name}</strong>
-          <small>${PRODUCTS[1].status} · ${formatRp(PRODUCTS[1].price)}</small>
-        </button>
-      </div>
-      <div class="ft-ed-copy">
-        <p class="rv-eyebrow">Ruang untuk gayamu</p>
-        <h2 class="rv-h2">Dari tas harian sampai meja belajar</h2>
-        <p class="ft-ed-lead">Setiap produk punya detail kecil yang layak dipamerkan. Pilih yang paling sesuai dengan ritme fandom kamu, lalu lanjut belanja kapan saja.</p>
-        <div class="ft-ed-actions">
-          <a href="#/katalog" class="ft-btn ft-btn-solid">Jelajahi katalog</a>
-          <a href="${WA_URL}" target="_blank" rel="noopener" class="ft-btn ft-btn-line">Chat CS sekarang</a>
-        </div>
-        <ul class="ft-trust">
-          <li><span>01</span>Desain orisinal, bukan salinan</li>
-          <li><span>02</span>Status pesanan selalu terlihat</li>
-          <li><span>03</span>Invoice digital di setiap pesanan</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- KENAPA FUNSTUFF -->
   <section class="reveal rv-band mt-24">
     <div class="rv-band-in">
@@ -1670,15 +1623,11 @@ function renderAbout() {
       <div>
         <p class="ab-manifesto">Bagi penggemar, merchandise adalah <em>penanda momen</em>.</p>
         <p class="ab-body">Ia menyimpan lagu yang menemani perjalanan pulang, era comeback yang ditunggu berbulan-bulan, atau identitas kecil yang terpasang di sudut tas harian. Funstuff hadir sebagai teman fandom K-Pop untuk menjaga makna itu tetap utuh.</p>
-        <p class="ab-body">Kami tidak mengisi katalog dengan gambar instan hasil AI maupun desain jiplakan dari seniman lain. Setiap produk dirancang dari awal oleh tim kami, untuk fanmade merch berkarakter bagi AESPA, ATEEZ, CORTIS, ENHYPEN, ILLIT, LNGSHOT, NCT WISH, NEWJEANS, SEVENTEEN, dan TXT.</p>
+        <p class="ab-body">Kami tidak mengisi katalog dengan gambar instan hasil AI maupun desain jiplakan dari seniman lain. Setiap produk dirancang dari awal oleh tim kami, untuk fanmade merch berkarakter bagi CORTIS.</p>
       </div>
     </div>
 
     <div class="ab-stats reveal">
-      <div class="ab-stat">
-        <span class="ab-num"><span data-count="${ARTISTS.length}">${ARTISTS.length}</span></span>
-        <span class="ab-stat-l">Artis dalam koleksi</span>
-      </div>
       <div class="ab-stat">
         <span class="ab-num"><span data-count="${PRODUCTS.length}">${PRODUCTS.length}</span>+</span>
         <span class="ab-stat-l">Produk di katalog</span>
@@ -1694,34 +1643,13 @@ function renderAbout() {
     </div>
   </section>
 
-  <section class="fade-in ab">
-    <div class="ab-sec-head reveal">
-      <p class="ab-label">(02) Artis</p>
-      <h2 class="ab-h2">Pilih artis favoritmu</h2>
-    </div>
-    <div class="ab-work">
-      ${ARTISTS.map((a, i) => `
-        <article class="ab-w ${spans[i]} reveal" style="--d:${(i % 3) * 110}ms">
-          <button data-action="artist" data-name="${a.name}" class="ab-w-btn" aria-label="Lihat koleksi ${esc(a.name)}">
-            <span class="ab-w-no">${String(i + 1).padStart(2, '0')}</span>
-            <span class="ab-w-code" aria-hidden="true">${a.short}</span>
-            <span class="ab-w-name">${a.name}</span>
-            <span class="ab-w-foot">
-              <span>${countOf(a.name)} produk</span>
-              <span class="ab-w-go" aria-hidden="true">Lihat koleksi</span>
-            </span>
-          </button>
-        </article>`).join('')}
-    </div>
-  </section>
-
   <div class="ab-band" aria-hidden="true">
     <div class="ab-band-track">${bandGroup}${bandGroup}</div>
   </div>
 
   <section class="fade-in ab">
     <div class="ab-sec-head reveal">
-      <p class="ab-label">(03) Prinsip</p>
+      <p class="ab-label">(02) Prinsip</p>
       <h2 class="ab-h2">Tiga prinsip di balik setiap koleksi</h2>
     </div>
     <div class="ab-svcs">
@@ -3424,14 +3352,14 @@ function initAboutCounters() {
    Isi testimoni di TM_DATA adalah contoh. Ganti dengan testimoni asli.
    ========================================================== */
 const TM_DATA = [
-  { initials: 'RA', name: 'Rina A.', role: 'Penggemar SEVENTEEN, Bandung', text: 'Packing rapi dan keychain shaker-nya sampai dalam kondisi utuh. Desainnya berbeda dari merch yang biasa saya temui.' },
-  { initials: 'DP', name: 'Dimas P.', role: 'Penggemar NCT WISH, Surabaya', text: 'Proses checkout jelas dan status pesanan di akun selalu terbaca. Tidak perlu bertanya berulang kali.' },
-  { initials: 'SM', name: 'Salsa M.', role: 'Penggemar ATEEZ, Yogyakarta', text: 'PC holder untuk kartu favorit saya pas ukurannya dan kokoh. Kualitas cetaknya juga bagus.' },
-  { initials: 'BR', name: 'Bagas R.', role: 'Penggemar CORTIS, Medan', text: 'Pre-order sampai sesuai estimasi yang tertera di keranjang. Informasinya jujur dan mudah dipahami.' },
-  { initials: 'NF', name: 'Nadia F.', role: 'Penggemar TXT, Jakarta', text: 'Kode kupon memudahkan pembelian kedua saya. Carabiner-nya juga tahan dipakai setiap hari.' },
-  { initials: 'KS', name: 'Kevin S.', role: 'Penggemar LNGSHOT, Makassar', text: 'Tim CS ramah dan cepat menjawab pertanyaan soal ongkir ke luar DKI. Saya pasti belanja lagi.' },
-  { initials: 'PL', name: 'Putri L.', role: 'Penggemar ILLIT, Semarang', text: 'Pin dan hair clip-nya lucu dan rapi. Teman-teman sampai ikut bertanya di mana saya membelinya.' },
-  { initials: 'AH', name: 'Arif H.', role: 'Penggemar AESPA, Yogyakarta', text: 'Invoice-nya rapi dan bisa dicetak. Membantu sekali ketika saya perlu bukti pembelian.' }
+  { initials: 'RA', name: 'Rina A.', role: 'Penggemar CORTIS, Bandung', text: 'Keychain Shaker ACAI sampai dalam kondisi utuh. Packing-nya rapi dan aman.' },
+  { initials: 'DP', name: 'Dimas P.', role: 'Penggemar CORTIS, Surabaya', text: 'Status Pre-Order 14 hari jelas tertera di keranjang, jadi saya tahu kapan barangnya datang.' },
+  { initials: 'SM', name: 'Salsa M.', role: 'Penggemar CORTIS, Yogyakarta', text: 'Stiker COTL-nya lucu dan cetakannya bagus. Ukurannya pas untuk ditempel di laptop.' },
+  { initials: 'BR', name: 'Bagas R.', role: 'Penggemar CORTIS, Medan', text: 'Pembayaran QRIS dengan kode unik 3 digit itu mudah dipahami. Nominal transfernya jelas.' },
+  { initials: 'NF', name: 'Nadia F.', role: 'Penggemar CORTIS, Jakarta', text: 'Invoice dan status pesanan di akun selalu terbaca. Tidak perlu bertanya berulang kali.' },
+  { initials: 'PL', name: 'Putri L.', role: 'Penggemar CORTIS, Semarang', text: 'Stiker TNT-nya bagus. Saya beli dua sekaligus untuk teman yang juga penggemar CORTIS.' },
+  { initials: 'AH', name: 'Arif H.', role: 'Penggemar CORTIS, Yogyakarta', text: 'Bukti pembayaran bisa diunggah langsung di website. Prosesnya cepat dan jelas.' },
+  { initials: 'KS', name: 'Kevin S.', role: 'Penggemar CORTIS, Makassar', text: 'Link Shopee untuk pengiriman dikirim ke email setelah pembayaran dikonfirmasi. Mudah diikuti.' }
 ];
 
 let tmList = [];
