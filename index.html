@@ -2513,6 +2513,18 @@ function renderAuthForms() {
   </section>`;
 }
 
+/* Setelah login / daftar berhasil: beri notifikasi lalu langsung pindah ke halaman tujuan
+   (checkout jika sebelumnya mau checkout, kalau tidak ke profil akun) */
+function finishAuth(message) {
+  updateAccountLink();
+  showToast(message);
+  const toCheckout = !!sessionStorage.getItem('funstuff_return');
+  sessionStorage.removeItem('funstuff_return');
+  const target = toCheckout ? '#/checkout' : '#/akun';
+  if (location.hash === target) render();
+  else location.hash = target; // hashchange akan merender halaman tujuan
+}
+
 function handleLogin(fd) {
   const identity = String(fd.get('identity') || '').trim().toLowerCase();
   const password = String(fd.get('password') || '');
@@ -2522,10 +2534,7 @@ function handleLogin(fd) {
   if (!user) return showToast('Username/e-mail atau kata sandi salah');
 
   setSession(user.username, fd.get('remember') === 'on');
-  returnAfterLogin();
-  updateAccountLink();
-  showToast(`Selamat datang kembali, ${user.name}!`);
-  render();
+  finishAuth(`Selamat datang kembali, ${user.name}!`);
 }
 
 function handleRegister(fd) {
@@ -2548,10 +2557,7 @@ function handleRegister(fd) {
   users.push({ name, username, email, password, createdAt: new Date().toISOString() });
   setUsers(users);
   setSession(username, true);
-  returnAfterLogin();
-  updateAccountLink();
-  showToast(`Akun berhasil dibuat. Selamat datang, ${name}!`);
-  render();
+  finishAuth(`Akun berhasil dibuat. Selamat datang, ${name}!`);
 }
 
 function renderNotFound() {
