@@ -3457,13 +3457,22 @@ function ftRow(items, rev) {
 /* ==========================================================
    ROUTER (SPA feel, hash-based)
    ========================================================== */
+/* Halaman checkout wajib login: tamu diberi notifikasi lalu diarahkan ke Login / Daftar */
+function guardCheckout() {
+  if (currentUser()) return renderCheckout();
+  sessionStorage.setItem('funstuff_return', '1'); // setelah login, kembali ke checkout
+  showToast('Silakan login atau daftar dulu untuk checkout');
+  location.hash = '#/akun';
+  return renderAccount();
+}
+
 const routes = {
   beranda:   () => renderHome(),
   tentang:   () => renderAbout(),
   bantuan:   () => renderHelp(),
   katalog:   () => renderCatalog(),
   keranjang: () => renderCart(),
-  checkout:  () => renderCheckout(),
+  checkout:  () => guardCheckout(),
   invoice:   id => renderInvoice(id),
   akun:      () => renderAccount(),
   admin:     () => renderAdmin()
