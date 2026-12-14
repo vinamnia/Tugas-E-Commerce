@@ -799,16 +799,7 @@ const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)
    DATA ARTIS
    ========================================================== */
 const ARTISTS = [
-  { name: 'AESPA',     short: 'AE' },
-  { name: 'ATEEZ',     short: 'AT' },
-  { name: 'CORTIS',    short: 'CRT' },
-  { name: 'ENHYPEN',   short: 'EN' },
-  { name: 'ILLIT',     short: 'IL' },
-  { name: 'LNGSHOT',   short: 'LS' },
-  { name: 'NCT WISH',  short: 'NW' },
-  { name: 'NEWJEANS',  short: 'NJ' },
-  { name: 'SEVENTEEN', short: 'SV' },
-  { name: 'TXT',       short: 'TX' }
+  { name: 'CORTIS', short: 'CRT' }
 ];
 
 /* ==========================================================
@@ -816,47 +807,19 @@ const ARTISTS = [
    Format: [artis, nama file (tanpa .png), nama tampilan, harga, status]
    ========================================================== */
 const RAW_PRODUCTS = [
-  ['AESPA',     'AESPA BAG CHARM',                  'AESPA Bag Charm',                    75000, 'Siap Kirim'],
-  ['AESPA',     'AESPA KEYCHAIN LEMONADE',          'AESPA Keychain Lemonade',            55000, 'Siap Kirim'],
-  ['AESPA',     'AESPA KEYCHAIN SHAKER',            'AESPA Keychain Shaker',              80000, 'Siap Kirim'],
-  ['ATEEZ',     'ATEEZ LINKED KEYCHAIN',            'ATEEZ Linked Keychain',              55000, 'Siap Kirim'],
-  ['ATEEZ',     'ATEEZ PC HOLDER',                  'ATEEZ PC Holder',                    65000, 'Siap Kirim'],
-  ['ATEEZ',     'ATEEZ SAFETY BROOCHES',            'ATEEZ Safety Brooches',              40000, 'Siap Kirim'],
-  ['CORTIS',    'CORTIS BUTTON PIN',                'Cortis Button Pin',                  35000, 'Siap Kirim'],
-  ['CORTIS',    'CORTIS HAIR CLIP',                 'Cortis Hair Clip',                   45000, 'Siap Kirim'],
-  ['CORTIS',    'CORTIS KEYCHAIN SHAKER ACAI',      'Cortis Keychain Shaker (ACAI Ver)',  80000, 'Siap Kirim'],
-  ['CORTIS',    'CORTIS KEYCHAIN SHAKER COTL',      'Cortis Keychain Shaker (COTL Ver)',  80000, 'Siap Kirim'],
-  ['CORTIS',    'CORTIS KEYCHAIN SHAKER REDRED',    'Cortis Keychain Shaker (REDRED Ver)',80000, 'Pre-Order'],
-  ['CORTIS',    'CORTIS KEYCHAIN SHAKER TNT',       'Cortis Keychain Shaker (TNT Ver)',   80000, 'Siap Kirim'],
-  ['CORTIS',    'CORTIS KEYCHAIN',                  'Cortis Keychain',                    55000, 'Siap Kirim'],
-  ['CORTIS',    'CORTIS PC HOLDER',                 'Cortis PC Holder',                   65000, 'Siap Kirim'],
-  ['CORTIS',    'CORTIS POP SOCKET',                'Cortis Pop Socket',                  50000, 'Siap Kirim'],
-  ['ENHYPEN',   'ENHYPEN PC HOLDER',                'ENHYPEN PC Holder',                  65000, 'Siap Kirim'],
-  ['ILLIT',     'ILLIT KEYCHAIN ALBUM',             'ILLIT Keychain Album',               60000, 'Siap Kirim'],
-  ['ILLIT',     'ILLIT KEYCHAIN CHARM',             'ILLIT Keychain Charm',               45000, 'Siap Kirim'],
-  ['LNGSHOT',   'LNGSHOT CLICKER KEYCHAIN',         'LNGSHOT Clicker Keychain',           50000, 'Siap Kirim'],
-  ['LNGSHOT',   'LNGSHOT KEYCHAIN',                 'LNGSHOT Keychain',                   55000, 'Siap Kirim'],
-  ['LNGSHOT',   'LNGSHOT PC HOLDER',                'LNGSHOT PC Holder',                  65000, 'Siap Kirim'],
-  ['NCT WISH',  'NCT WISH KEYCHAIN SHAKER',         'NCT WISH Keychain Shaker',           80000, 'Siap Kirim'],
-  ['NEWJEANS',  'NEWJEANS PC HOLDER',               'NewJeans PC Holder',                 65000, 'Siap Kirim'],
-  ['SEVENTEEN', 'SEVENTEEN KEYCHAIN SHAKER HOLIDAY','SEVENTEEN Keychain Shaker Holiday',  85000, 'Siap Kirim'],
-  ['SEVENTEEN', 'SEVENTEEN KEYCHAIN SHAKER',        'SEVENTEEN Keychain Shaker',          80000, 'Siap Kirim'],
-  ['SEVENTEEN', 'SEVENTEEN LINKED KEYCHAIN',        'SEVENTEEN Linked Keychain',          55000, 'Siap Kirim'],
-  ['SEVENTEEN', 'SEVENTEEN MINITEEN KEYCHAIN',      'SEVENTEEN Miniteen Keychain',        40000, 'Siap Kirim'],
-  ['TXT',       'TXT CARABINER',                    'TXT Carabiner',                      60000, 'Siap Kirim'],
-  ['TXT',       'TXT CLICKER KEYCHAIN',             'TXT Clicker Keychain',               50000, 'Siap Kirim'],
-  ['TXT',       'TXT KEYCHAIN SHAKER',              'TXT Keychain Shaker',                80000, 'Siap Kirim']
+  ['CORTIS', 'shaker_acai',    'Shaker ACAI',    80000, 'Pre-Order (14 Hari)'],
+  ['CORTIS', 'shaker_cotl',    'Shaker COTL',    80000, 'Pre-Order (14 Hari)'],
+  ['CORTIS', 'shaker_redred',  'Shaker REDRED',  80000, 'Pre-Order (14 Hari)'],
+  ['CORTIS', 'shaker_tnt',     'Shaker TNT',     80000, 'Pre-Order (14 Hari)'],
+  ['CORTIS', 'sticker_acai',   'Sticker ACAI',    5000, 'Pre-Order (14 Hari)'],
+  ['CORTIS', 'sticker_cotl',   'Sticker COTL',    5000, 'Pre-Order (14 Hari)'],
+  ['CORTIS', 'sticker_redred', 'Sticker REDRED',  5000, 'Pre-Order (14 Hari)'],
+  ['CORTIS', 'sticker_tnt',    'Sticker TNT',     5000, 'Pre-Order (14 Hari)']
 ];
 
 function productKind(file) {
-  if (/SHAKER/.test(file))      return { kind: 'Keychain Shaker', emoji: '🔑' };
-  if (/KEYCHAIN/.test(file))    return { kind: 'Keychain',       emoji: '🔑' };
-  if (/PC HOLDER/.test(file))   return { kind: 'PC Holder',      emoji: '💳' };
-  if (/HAIR CLIP/.test(file))   return { kind: 'Hair Clip',      emoji: '🎀' };
-  if (/PIN|BROOCH/.test(file))  return { kind: 'Pin / Brooch',   emoji: '📌' };
-  if (/CARABINER/.test(file))   return { kind: 'Carabiner',      emoji: '🪝' };
-  if (/POP SOCKET/.test(file))  return { kind: 'Pop Socket',     emoji: '⚪' };
-  if (/CHARM/.test(file))       return { kind: 'Bag Charm',      emoji: '🧸' };
+  if (/shaker/.test(file))  return { kind: 'Keychain Shaker', emoji: '🔑' };
+  if (/sticker/.test(file)) return { kind: 'Sticker', emoji: '🏷️' };
   return { kind: 'Merchandise', emoji: '🎁' };
 }
 
@@ -870,35 +833,31 @@ const PRODUCTS = RAW_PRODUCTS.map(([artist, file, name, price, status], idx) => 
     status,
     image: `assets/${file}.png`,
     emoji,
-    short: `${kind} ${artist} original, siap kirim dari Indonesia.`,
+    short: `${kind} ${artist} original, Pre-Order 14 hari.`,
     desc: `${name} dari ${artist}. Setiap produk melalui kontrol kualitas sebelum dikemas agar sampai ke tanganmu dalam kondisi terbaik.`,
     specs: [
-      `Kategori: ${kind}`,
-      `Grup: ${artist}`,
+      `Jenis: ${kind}`,
+      `Artis: ${artist}`,
       'Kondisi: Baru & original',
-      status === 'Pre-Order' ? 'Status: Pre-Order (estimasi kirim tertera di keranjang)' : 'Pengiriman dari Indonesia'
+      'Status: Pre-Order 14 hari, pengiriman via Shopee'
     ]
   };
 });
 
 const HERO_SLIDES = [
-  { tag: 'Keychain Shaker', title: 'COTL VER', sub: 'Cortis Keychain Shaker 6 x 6 cm', detail: 'Tema resmi Coer · Siap kirim ke seluruh Indonesia', pid: 'p10' },
-  { tag: 'Keychain Shaker', title: 'AESPA',    sub: 'AESPA Keychain Shaker',            detail: 'Koleksi penggemar AESPA · Siap kirim',             pid: 'p3'  },
-  { tag: 'Holiday Edition', title: 'HOLIDAY',  sub: 'SEVENTEEN Keychain Shaker Holiday', detail: 'Edisi terbatas · Stok siap kirim',                pid: 'p24' }
+  { tag: 'Keychain Shaker', title: 'ACAI VER', sub: 'Shaker ACAI · CORTIS', detail: 'Pre-Order 14 hari · Dikirim via Shopee', pid: 'p1' },
+  { tag: 'Keychain Shaker', title: 'TNT VER',  sub: 'Shaker TNT · CORTIS',  detail: 'Pre-Order 14 hari · Dikirim via Shopee', pid: 'p4' },
+  { tag: 'Sticker',         title: 'REDRED',   sub: 'Sticker REDRED · CORTIS', detail: 'Pre-Order 14 hari · Dikirim via Shopee', pid: 'p7' }
 ];
 
-const SHOWCASE = ['p10', 'p3', 'p24', 'p22', 'p30'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+const SHOWCASE = ['p1', 'p2', 'p3', 'p4', 'p5'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
 
 const COUPONS = {
   COERFUN10:   { type: 'percent', value: 10,    label: 'Diskon 10%' },
   FUNSTUFF15K: { type: 'fixed',   value: 15000, label: 'Potongan Rp15.000' }
 };
 
-const COURIERS = {
-  JNE:     { fee: 18000, eta: '2–3 hari kerja' },
-  'J&T':   { fee: 16000, eta: '2–3 hari kerja' },
-  SiCepat: { fee: 15000, eta: '1–3 hari kerja' }
-};
+const SHIPPING = { method: 'Shopee', note: 'Pre-Order 14 hari, dikirim via Shopee' };
 
 const PAYMENTS = {
   qris: { label: 'QRIS (Kode Unik 3 Digit)', type: 'qris' }
@@ -915,16 +874,16 @@ const STATUS_PAID   = 'LUNAS / DIPROSES';
 
 const FAQ_CATEGORIES = ['Produk & Stok', 'Pengiriman', 'Pembayaran & Promo', 'Pesanan'];
 const FAQ_ITEMS = [
-  { id: 'stok-ready-po', category: 'Produk & Stok', question: 'Produknya ready atau pre-order?', answer: 'Setiap produk diberi label status yang jelas: Siap Kirim (stok tersedia dan dikirim dalam 1–2 hari kerja) atau Pre-Order (sedang diproduksi, estimasi pengiriman tertera di keranjang).' },
+  { id: 'stok-ready-po', category: 'Produk & Stok', question: 'Produknya ready atau pre-order?', answer: 'Semua produk Funstuff saat ini berstatus Pre-Order 14 hari, dihitung sejak pembayaran dikonfirmasi admin.' },
   { id: 'kualitas-in-house', category: 'Produk & Stok', question: 'Apakah produknya melewati kontrol kualitas dulu?', answer: 'Ya! Desain kami dikembangkan secara in-house dan setiap item (keychain shaker, pc holder, pin, hair clip, hingga carabiner) dicek sebelum dikemas agar tiba dalam kondisi rapi.' },
-  { id: 'ongkir-kurir', category: 'Pengiriman', question: 'Berapa ongkir dan kurir apa saja yang tersedia?', answer: 'Gratis ongkir untuk pengiriman ke DKI Jakarta. Untuk luar DKI Jakarta tersedia JNE (Rp18.000), J&T (Rp16.000), dan SiCepat (Rp15.000) yang bisa dipilih saat checkout.' },
+  { id: 'ongkir-kurir', category: 'Pengiriman', question: 'Bagaimana proses pengiriman pesanan?', answer: 'Tidak ada pilihan kurir atau ongkir di website. Semua pesanan dikirim melalui Shopee. Link Shopee akan dikirim ke emailmu setelah pembayaran dikonfirmasi admin.' },
   { id: 'barang-kurang-salah', category: 'Pengiriman', question: 'Bagaimana kalau barang kurang atau salah?', answer: 'Segera hubungi CS WhatsApp kami maksimal 2x24 jam setelah paket diterima dengan melampirkan foto produk serta kemasan agar tim kami bisa bantu proses pengecekan.' },
   { id: 'kode-kupon', category: 'Pembayaran & Promo', question: 'Bagaimana cara pakai kode kupon diskon?', answer: 'Di halaman Keranjang, masukkan kode kupon seperti COERFUN10 (diskon 10%) atau FUNSTUFF15K (potongan Rp15.000), lalu klik Terapkan Kupon sebelum lanjut ke Checkout.' },
   { id: 'metode-konfirmasi-bayar', category: 'Pembayaran & Promo', question: 'Metode pembayaran apa saja & cara konfirmasinya?', answer: 'Kami hanya menerima pembayaran QRIS. Total tagihan sudah termasuk kode unik 3 digit, jadi transfer tepat sesuai nominal yang tertera. Admin akan memverifikasi pembayaranmu dan status berubah menjadi LUNAS / DIPROSES.' },
   { id: 'cek-status-pesanan', category: 'Pesanan', question: 'Bagaimana cara cek status pesanan saya?', answer: 'Masuk ke menu Akun setelah login. Di bagian Riwayat Pesanan Saya kamu bisa memantau status setiap pesanan (Menunggu Konfirmasi Admin atau LUNAS / DIPROSES) beserta detail invoicenya.' },
   { id: 'batal-pesanan', category: 'Pesanan', question: 'Apakah pesanan bisa dibatalkan?', answer: 'Pesanan bisa dibatalkan hanya sebelum nomor resi keluar. Hubungi CS WhatsApp dan sertakan nomor pesanan (contoh: FS-2026XXXX) agar dibantu.' }
 ];
-const FAQ_TICKER = ['KUPON COERFUN10 DISKON 10%', 'FUNSTUFF15K POTONGAN RP15.000', 'GRATIS ONGKIR DKI JAKARTA', 'STOK SIAP KIRIM DARI INDONESIA', '100% IN-HOUSE IP FANMERCH'];
+const FAQ_TICKER = ['KUPON COERFUN10 DISKON 10%', 'FUNSTUFF15K POTONGAN RP15.000', 'PRE-ORDER 14 HARI', 'PENGIRIMAN VIA SHOPEE', '100% IN-HOUSE IP FANMERCH'];
 
 /* ==========================================================
    STORAGE (localStorage)
@@ -1034,9 +993,8 @@ function calcDiscount(subtotal) {
   return Math.min(coupon.value, subtotal);
 }
 
-function calcShipping(province, courierKey) {
-  if (province === 'DKI Jakarta') return 0;
-  return (COURIERS[courierKey] || COURIERS.JNE).fee;
+function calcShipping() {
+  return 0; // pengiriman via Shopee, tidak ada ongkir di web
 }
 
 function saveCart() {
@@ -1124,6 +1082,7 @@ function removeItem(id) {
 function productStatusBadge(status) {
   const map = {
     'Siap Kirim': 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+    'Pre-Order (14 Hari)': 'bg-violet-50 text-violet-700 border border-violet-200',
     'Pre-Order': 'bg-violet-50 text-violet-700 border border-violet-200',
     'Stok Habis': 'bg-brand text-white'
   };
@@ -1238,11 +1197,11 @@ function renderSlitTypeFaq() {
         <button type="button" class="stf-ticker-toggle" data-stf="ticker">${STF.tickerPaused ? '▶' : '❚❚'}</button>
       </div>
       <div class="stf-meta">
-        <p class="stf-intro">Info cepat seputar stok ready vs pre-order, ongkir, kode kupon, konfirmasi pembayaran invoice, dan pesanan Funstuff.</p>
+        <p class="stf-intro">Info cepat seputar pre-order 14 hari, pengiriman via Shopee, kode kupon, konfirmasi pembayaran invoice, dan pesanan Funstuff.</p>
         <div class="stf-search">
           <label for="stf-q">Cari jawaban</label>
           <div class="stf-field">
-            <input id="stf-q" type="search" autocomplete="off" value="${esc(STF.query)}" placeholder="Coba &ldquo;kupon&rdquo; atau &ldquo;ongkir&rdquo;" />
+            <input id="stf-q" type="search" autocomplete="off" value="${esc(STF.query)}" placeholder="Coba &ldquo;kupon&rdquo; atau &ldquo;shopee&rdquo;" />
             ${STF.query ? '<button type="button" class="stf-clear" data-stf="clear-q">Hapus</button>' : ''}
           </div>
           <div id="stf-count" class="stf-count"></div>
@@ -1423,7 +1382,7 @@ function renderHome() {
           </div>`;
         }).join('')}
         <div class="hero-sticker absolute -bottom-4 -left-4 bg-maroon text-white text-xs font-bold px-4 py-2 rounded-2xl shadow-lg z-20">
-          Siap Kirim 🇮🇩
+          Pre-Order 14 Hari 🇮🇩
         </div>
       </div>
     </div>
@@ -1571,11 +1530,7 @@ function renderCatalog() {
       <input id="search-input" type="text" value="${esc(searchQuery)}" placeholder="Cari artis atau produk..." class="${inputCls}" />
     </div>
 
-    <div class="flex flex-wrap gap-2 mt-5">
-      <button data-action="artist" data-name="ALL" class="chip rounded-full border border-maroon/20 px-4 py-1.5 text-xs font-semibold text-maroon bg-white">Semua</button>
-      ${ARTISTS.map(a => `<button data-action="artist" data-name="${a.name}" class="chip rounded-full border border-maroon/20 px-4 py-1.5 text-xs font-semibold text-maroon bg-white">${a.name}</button>`).join('')}
-    </div>
-
+    
     <p id="catalog-count" class="text-xs text-ink/50 mt-5"></p>
     <div id="catalog-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-4"></div>
   </section>`;
@@ -1586,13 +1541,9 @@ function drawCatalogGrid() {
   if (!grid) return;
   const q = searchQuery.trim().toLowerCase();
   const list = PRODUCTS.filter(p =>
-    (artistFilter === 'ALL' || p.artist === artistFilter) &&
     (!q || p.name.toLowerCase().includes(q) || p.artist.toLowerCase().includes(q))
   );
 
-  document.querySelectorAll('.chip').forEach(c => {
-    c.classList.toggle('active', c.dataset.name === artistFilter);
-  });
 
   const count = $('#catalog-count');
   if (count) count.textContent = `Menampilkan ${list.length} produk`;
@@ -1657,9 +1608,9 @@ function initAboutMotion() {
 }
 
 function renderAbout() {
-  const bandItems = ['Desain orisinal', 'Siap kirim dari Indonesia', 'Koleksi terbatas', 'Invoice yang jelas'];
+  const bandItems = ['Desain orisinal', 'Pre-Order 14 hari', 'Koleksi terbatas', 'Invoice yang jelas'];
   const bandGroup = `<div class="ab-band-group">${bandItems.map(t => `<span>${t}</span>`).join('')}</div>`;
-  const helixWords = ['Cerita fandom', 'Desain orisinal', 'Koleksi terbatas', 'Siap kirim dari Indonesia', 'Fanmade merch'];
+  const helixWords = ['Cerita fandom', 'Desain orisinal', 'Koleksi terbatas', 'Pre-Order 14 hari', 'Fanmade merch'];
   const spans = ['ab-w--7', 'ab-w--5', 'ab-w--4', 'ab-w--4', 'ab-w--4', 'ab-w--8', 'ab-w--4', 'ab-w--6', 'ab-w--6', 'ab-w--12'];
   const countOf = name => PRODUCTS.filter(p => p.artist === name).length;
 
@@ -1689,7 +1640,7 @@ function renderAbout() {
 
   const kinds = {};
   PRODUCTS.forEach(p => {
-    const k = p.specs[0].replace('Kategori: ', '');
+    const k = p.specs[0].replace('Jenis: ', '');
     kinds[k] = (kinds[k] || 0) + 1;
   });
   const kindRows = Object.entries(kinds).sort((a, b) => b[1] - a[1]);
@@ -1745,7 +1696,7 @@ function renderAbout() {
 
   <section class="fade-in ab">
     <div class="ab-sec-head reveal">
-      <p class="ab-label">(02) Kategori artis</p>
+      <p class="ab-label">(02) Artis</p>
       <h2 class="ab-h2">Pilih artis favoritmu</h2>
     </div>
     <div class="ab-work">
@@ -1902,7 +1853,7 @@ function renderCart() {
         <div class="p-6 space-y-4 text-sm">
           <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span>${formatRp(subtotal)}</span></div>
           <div class="flex justify-between"><span class="text-ink/60">Diskon</span><span class="text-emerald-600">${discount ? '-' + formatRp(discount) : 'Rp0'}</span></div>
-          <div class="flex justify-between"><span class="text-ink/60">Ongkir</span><span class="text-ink/60 text-xs text-right">Dihitung di halaman checkout<br/>(gratis untuk DKI Jakarta)</span></div>
+          <div class="flex justify-between"><span class="text-ink/60">Pengiriman</span><span class="text-ink/60 text-xs text-right">Via Shopee<br/>(Pre-Order 14 hari)</span></div>
           <div class="flex justify-between text-base font-extrabold pt-4 border-t border-maroon/10">
             <span>Estimasi Total</span><span class="text-maroon">${formatRp(estTotal)}</span>
           </div>
@@ -1927,7 +1878,7 @@ function renderCheckout() {
   return `
   <section class="fade-in">
     <h1 class="t-h1">Checkout</h1>
-    <p class="text-ink/60 mt-2 mb-8">Lengkapi data pengiriman, pilih kurir, lalu pilih metode pembayaran.</p>
+    <p class="text-ink/60 mt-2 mb-8">Semua produk Pre-Order 14 hari. Pengiriman via Shopee. Lengkapi data, lalu bayar dengan QRIS.</p>
 
     <form id="checkout-form" class="grid lg:grid-cols-3 gap-8" novalidate>
       <div class="lg:col-span-2 space-y-6">
@@ -1944,6 +1895,10 @@ function renderCheckout() {
               <input id="ck-phone" name="phone" type="tel" required placeholder="081234567890" class="${inputCls}" />
             </div>
             <div>
+              <label class="${labelCls}" for="ck-email">E-mail (notifikasi pesanan)</label>
+              <input id="ck-email" name="email" type="email" required value="${user ? esc(user.email) : ''}" placeholder="nama@email.com" class="${inputCls}" />
+            </div>
+            <div>
               <label class="${labelCls}" for="ck-province">Provinsi</label>
               <select id="ck-province" name="province" class="${inputCls}">
                 ${PROVINCES.map(p => `<option ${p === 'DKI Jakarta' ? 'selected' : ''}>${p}</option>`).join('')}
@@ -1957,18 +1912,8 @@ function renderCheckout() {
         </div>
 
         <div class="card p-6">
-          <h2 class="t-h3 mb-5">2. Pilihan Kurir</h2>
-          <div class="grid sm:grid-cols-3 gap-4">
-            ${Object.entries(COURIERS).map(([key, c], i) => `
-            <label class="cursor-pointer">
-              <input type="radio" name="courier" value="${esc(key)}" class="peer sr-only" ${i === 0 ? 'checked' : ''} />
-              <div class="rounded-2xl border-2 border-maroon/10 p-4 transition-colors peer-checked:border-maroon peer-checked:bg-sand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
-                <p class="font-bold text-maroon">${esc(key)}</p>
-                <p class="text-xs text-ink/60 mt-1">Estimasi ${c.eta}</p>
-                <p class="text-xs mt-2 font-semibold">Luar DKI: ${formatRp(c.fee)}</p>
-              </div>
-            </label>`).join('')}
-          </div>
+          <h2 class="t-h3 mb-3">2. Pengiriman</h2>
+          <p class="text-sm text-ink/80">Semua produk berstatus <strong>Pre-Order 14 hari</strong>. Pengiriman dilakukan melalui <strong>Shopee</strong>, jadi tidak ada pilihan kurir atau ongkir di website ini. Link Shopee akan dikirim ke emailmu setelah pembayaran dikonfirmasi admin.</p>
         </div>
 
         <div class="card p-6">
@@ -2011,20 +1956,15 @@ function renderCheckout() {
 }
 
 function drawCheckoutTotals() {
-  const form = $('#checkout-form');
   const box = $('#checkout-totals');
-  if (!form || !box) return;
-  const fd = new FormData(form);
+  if (!box) return;
   const { subtotal } = cartSummary();
   const discount = calcDiscount(subtotal);
-  const courier = fd.get('courier') || 'JNE';
-  const shipping = calcShipping(fd.get('province'), courier);
-  const total = Math.max(0, subtotal - discount) + shipping;
-
+  const total = Math.max(0, subtotal - discount);
   box.innerHTML = `
     <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span>${formatRp(subtotal)}</span></div>
     <div class="flex justify-between"><span class="text-ink/60">Diskon${coupon ? ' (' + esc(coupon.code) + ')' : ''}</span><span class="text-emerald-600">${discount ? '-' + formatRp(discount) : 'Rp0'}</span></div>
-    <div class="flex justify-between"><span class="text-ink/60">Ongkir (${esc(courier)})</span><span>${shipping === 0 ? '<span class="text-emerald-600 font-semibold">Gratis</span>' : formatRp(shipping)}</span></div>
+    <div class="flex justify-between"><span class="text-ink/60">Pengiriman</span><span class="text-xs text-right text-ink/60">Via Shopee<br/>(Pre-Order 14 hari)</span></div>
     <div class="flex justify-between"><span class="text-ink/60">Kode unik</span><span class="text-xs text-ink/60">3 digit, otomatis</span></div>
     <div class="flex justify-between text-base font-extrabold pt-3 border-t border-maroon/10"><span>Estimasi Total</span><span class="text-maroon">${formatRp(total)}</span></div>
     <p class="text-[11px] text-ink/50">Nominal final dengan kode unik akan tampil setelah pesanan dibuat.</p>`;
@@ -2056,14 +1996,14 @@ const SB = {
 const toRow = o => ({
   id: o.id, created_at: o.createdAt, paid_at: null, user_username: o.user,
   customer_name: o.customer.name, customer_phone: o.customer.phone, province: o.customer.province,
-  address: o.customer.address, courier: o.courier, payment_method: 'QRIS',
+  address: o.customer.address, courier: o.courier, payment_method: 'QRIS', customer_email: o.customer.email,
   items: o.items, subtotal: o.subtotal, discount: o.discount, coupon_code: o.couponCode,
   shipping: o.shipping, unique_code: o.uniqueCode, total: o.total, status: STATUS_UNPAID
 });
 
 const fromRow = r => ({
   id: r.id, createdAt: r.created_at, paidAt: r.paid_at, user: r.user_username,
-  customer: { name: r.customer_name, phone: r.customer_phone, address: r.address, province: r.province },
+  customer: { name: r.customer_name, phone: r.customer_phone, email: r.customer_email, address: r.address, province: r.province },
   courier: r.courier, payment: 'QRIS (Kode Unik 3 Digit)', items: r.items || [],
   subtotal: r.subtotal || 0, discount: r.discount || 0, couponCode: r.coupon_code,
   shipping: r.shipping || 0, uniqueCode: r.unique_code || 0, total: r.total || 0, status: r.status, paymentProof: r.payment_proof || null
@@ -2094,35 +2034,47 @@ function errorBox(msg) {
 }
 
 let CHECKOUT_BUSY = false;
+/* kirim email lewat endpoint serverless; gagal email tidak menghentikan checkout */
+function sendOrderEmail(type, orderId) {
+  return fetch('/api/send-email', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type, orderId })
+  })
+    .then(r => r.json().catch(() => ({})))
+    .then(d => { if (d && d.skipped) console.info('Email dilewati:', d.reason); return d; })
+    .catch(e => console.error('Email gagal dikirim:', e));
+}
+
 async function handleCheckoutSubmit(form) {
   if (CHECKOUT_BUSY) return;
-  if (!currentUser()) return showToast('Silakan login dulu untuk checkout');
+  const user = currentUser();
+  if (!user) return showToast('Silakan login dulu untuk checkout');
   const fd = new FormData(form);
   const name = String(fd.get('name') || '').trim();
   const phone = String(fd.get('phone') || '').replace(/[\s-]/g, '');
+  const email = String(fd.get('email') || '').trim().toLowerCase();
   const address = String(fd.get('address') || '').trim();
   const province = fd.get('province');
-  const courier = fd.get('courier');
 
   if (!name) return showToast('Nama penerima wajib diisi');
   if (!/^(\+?62|0)8\d{7,11}$/.test(phone)) return showToast('Nomor WhatsApp tidak valid, contoh: 081234567890');
+  if (!/^\S+@\S+\.\S+$/.test(email)) return showToast('Format e-mail tidak valid');
   if (address.length < 10) return showToast('Alamat lengkap wajib diisi (minimal 10 karakter)');
-  if (!COURIERS[courier]) return showToast('Pilih kurir terlebih dahulu');
 
   const { items, subtotal } = cartSummary();
   if (!items.length) return showToast('Keranjang kosong');
 
   const discount = calcDiscount(subtotal);
-  const shipping = calcShipping(province, courier);
+  const shipping = calcShipping();
   const uniqueCode = 100 + Math.floor(Math.random() * 899); // 100 s.d. 998
   const total = Math.max(0, subtotal - discount) + shipping + uniqueCode;
-  const user = currentUser();
 
   const base = {
     createdAt: new Date().toISOString(),
-    user: user ? user.username : null,
-    customer: { name, phone, address, province },
-    courier,
+    user: user.username,
+    customer: { name, phone, email, address, province },
+    courier: SHIPPING.method,
     items: items.map(i => ({
       id: i.id, name: i.product.name, artist: i.product.artist,
       price: i.product.price, qty: i.qty, emoji: i.product.emoji
@@ -2148,24 +2100,8 @@ async function handleCheckoutSubmit(form) {
   cart = [];
   coupon = null;
   saveCart();
+  sendOrderEmail('order_received', saved.id); // Email 1 (tanpa link Shopee)
   openQrisModal(fromRow(saved));
-}
-
-function loginRequiredView() {
-  return `
-  <section class="fade-in max-w-md mx-auto card p-8 text-center">
-    <div class="text-4xl">🔐</div>
-    <h1 class="t-h1 mt-3">Login Dulu</h1>
-    <p class="text-sm text-ink/60 mt-2">Silakan login atau daftar untuk checkout. Riwayat pesanan dan invoice kamu akan tersimpan di akun.</p>
-    <a href="#/akun" onclick="sessionStorage.setItem('funstuff_return','1')" class="btn-primary inline-block mt-6 px-7 py-3 rounded-full text-sm font-semibold">Login / Daftar</a>
-  </section>`;
-}
-
-function returnAfterLogin() {
-  if (sessionStorage.getItem('funstuff_return')) {
-    sessionStorage.removeItem('funstuff_return');
-    location.hash = '#/checkout';
-  }
 }
 
 function openQrisModal(o) {
@@ -2180,7 +2116,7 @@ function openQrisModal(o) {
     <div class="mt-4 text-sm space-y-2 border-t border-maroon/10 pt-4">
       <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span>${formatRp(o.subtotal)}</span></div>
       ${o.discount ? `<div class="flex justify-between"><span class="text-ink/60">Diskon</span><span class="text-emerald-600">-${formatRp(o.discount)}</span></div>` : ''}
-      <div class="flex justify-between"><span class="text-ink/60">Ongkir</span><span>${o.shipping ? formatRp(o.shipping) : 'Gratis'}</span></div>
+      
       <div class="flex justify-between font-semibold"><span>Kode unik</span><span>+${o.uniqueCode}</span></div>
     </div>
     <div class="mt-5 w-56 mx-auto bg-white border border-maroon/15 rounded-2xl p-4 shadow-sm">
@@ -2312,11 +2248,12 @@ function renderInvoice(id) {
             <p class="font-bold text-maroon mb-1">Data Penerima</p>
             <p class="font-semibold">${esc(order.customer.name)}</p>
             <p>${esc(order.customer.phone)}</p>
+            <p>${esc(order.customer.email || '-')}</p>
             <p class="text-ink/70 mt-1">${esc(order.customer.address)}, ${esc(order.customer.province)}</p>
           </div>
           <div>
             <p class="font-bold text-maroon mb-1">Pengiriman & Pembayaran</p>
-            <p>Kurir: <strong>${esc(order.courier)}</strong></p>
+            <p>Pengiriman: <strong>Via Shopee (Pre-Order 14 hari)</strong></p>
             <p>Metode: <strong>${esc(order.payment)}</strong></p>
             <p>Status: ${paid
               ? '<strong class="text-emerald-600">LUNAS (Terverifikasi Admin)</strong>'
@@ -2352,7 +2289,7 @@ function renderInvoice(id) {
         <div class="ml-auto w-full md:w-80 space-y-2 text-sm">
           <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span>${formatRp(order.subtotal)}</span></div>
           <div class="flex justify-between"><span class="text-ink/60">Diskon${order.couponCode ? ' (' + esc(order.couponCode) + ')' : ''}</span><span class="text-emerald-600">${order.discount ? '-' + formatRp(order.discount) : 'Rp0'}</span></div>
-          <div class="flex justify-between"><span class="text-ink/60">Ongkos Kirim</span><span>${order.shipping === 0 ? '<span class="text-emerald-600 font-semibold">Gratis</span>' : formatRp(order.shipping)}</span></div>
+          <div class="flex justify-between"><span class="text-ink/60">Pengiriman</span><span>Via Shopee</span></div>
           <div class="flex justify-between"><span class="text-ink/60">Kode unik</span><span>+${order.uniqueCode}</span></div>
           <div class="flex justify-between text-base font-extrabold pt-3 border-t border-maroon/10">
             <span>${paid ? 'Total Dibayar' : 'Total Tagihan'}</span>
@@ -2496,7 +2433,7 @@ function adminRow(o) {
       <div>
         <p class="font-display font-bold text-maroon">#${esc(o.id)} <span class="text-xs font-sans text-ink/50 ml-1">${formatDate(o.createdAt)}</span></p>
         <p class="text-sm font-semibold mt-1">${esc(o.customer.name)} · ${esc(o.customer.phone)}</p>
-        <p class="text-xs text-ink/60">${esc(o.customer.address)}, ${esc(o.customer.province)} · ${esc(o.courier)}</p>
+        <p class="text-xs text-ink/60">${esc(o.customer.address)}, ${esc(o.customer.province)} · ${esc(o.customer.email || '-')}</p>
         <p class="text-xs text-ink/60 mt-1">${o.items.map(i => esc(i.name) + ' ×' + i.qty).join(', ')}</p>
       </div>
       <span class="text-xs font-bold px-3 py-1.5 rounded-full self-start whitespace-nowrap ${orderStatusBadge(o.status)}">${esc(o.status)}</span>
@@ -2553,6 +2490,7 @@ async function adminSetStatus(id, paid) {
     const updated = fromRow(row);
     DATA.admin.data = DATA.admin.data.map(o => o.id === id ? updated : o);
     delete DATA['inv:' + id];
+    if (paid) sendOrderEmail('po_confirmed', id); // Email 2 (dengan link Shopee)
     if (paid) trackEvent('purchase', {
       transaction_id: id, value: updated.total, currency: 'IDR', shipping: updated.shipping,
       coupon: updated.couponCode || '',
