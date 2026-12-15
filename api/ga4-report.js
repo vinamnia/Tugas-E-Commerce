@@ -106,13 +106,13 @@ module.exports = async function handler(req, res) {
     return res.status(401).json({ error: 'PIN admin tidak valid' });
   }
 
-  const propertyId = (process.env.GA4_PROPERTY_ID || '').trim();
+  const propertyId = (process.env.GA4_PROPERTY_ID || '564226128').trim();
   const sa = parseServiceAccount(process.env.GA4_SERVICE_ACCOUNT_JSON);
 
   if (!propertyId || !sa || !sa.client_email || !sa.private_key) {
     return res.status(200).json({
       configured: false,
-      reason: 'GA4_PROPERTY_ID atau GA4_SERVICE_ACCOUNT_JSON belum dikonfigurasi di Environment Variables Vercel.'
+      reason: 'GA4_SERVICE_ACCOUNT_JSON belum dikonfigurasi di Environment Variables Vercel (Property ID: 564226128).'
     });
   }
 

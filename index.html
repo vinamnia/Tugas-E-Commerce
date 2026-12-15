@@ -1942,9 +1942,6 @@ const fromRow = r => ({
    UTM: catat parameter dari URL saat pengunjung datang, lalu simpan ke pesanan
    ========================================================== */
 const UTM_KEYS = ['source', 'medium', 'campaign', 'content', 'term'];
-const UTM_SOURCES = ['instagram', 'tiktok', 'whatsapp', 'x', 'email', 'iklan'];
-const UTM_MEDIUMS = ['story', 'reels', 'bio', 'status', 'cpc'];
-const UTM_HISTORY_KEY = 'funstuff_utm_history';
 
 function captureUtm() {
   const p = new URLSearchParams(location.search);
@@ -2373,60 +2370,23 @@ function renderAdmin() {
     </div>
     <div id="adm-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
     <div id="adm-analytics" class="card p-6 space-y-4"></div>
-    <div class="grid lg:grid-cols-2 gap-6">
-      <div class="card p-6 space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <h2 class="t-h3">Analitik GA4</h2>
-          <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="btn-ghost px-4 py-2 rounded-full text-xs font-semibold">Buka GA4</a>
-        </div>
-        <p class="text-xs text-ink/60">Measurement ID: G-8VKQNHLM92. Tarik ringkasan trafik langsung lewat Google Analytics Data API atau tempel link embed Looker Studio di bawah.</p>
-        <div class="rounded-xl bg-sand/50 border border-maroon/10 p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-action="ga4-days" data-days="7" class="btn-primary px-3 py-1.5 rounded-full text-xs font-semibold">7 Hari</button>
-              <button type="button" data-action="ga4-days" data-days="30" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold">30 Hari</button>
-            </div>
-            <button type="button" data-action="ga4-fetch" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">Tarik Data GA4</button>
-          </div>
-          <div id="ga4-api-box"></div>
-        </div>
+    <div class="card p-6 space-y-4">
+      <div class="flex items-center justify-between gap-3">
         <div>
-          <label class="${labelCls}" for="looker-url">Link embed Looker Studio</label>
-          <input id="looker-url" type="url" value="${esc(localStorage.getItem('funstuff_looker_url') || '')}" placeholder="https://lookerstudio.google.com/embed/reporting/..." class="${inputCls}" />
+          <h2 class="t-h3">Analitik GA4</h2>
+          <p class="text-xs text-ink/60">Measurement ID: G-8VKQNHLM92 · Property ID: 564226128</p>
         </div>
-        <div id="looker-box"></div>
+        <a href="https://analytics.google.com/analytics/web/#/a416239772p564226128/reports/reportinghub" target="_blank" rel="noopener" class="btn-ghost px-4 py-2 rounded-full text-xs font-semibold">Buka GA4</a>
       </div>
-      <div class="card p-6 space-y-4">
-        <h2 class="t-h3">Generator Link UTM</h2>
-        <p class="text-xs text-ink/60">Pakai link ini di bio Instagram, status WhatsApp, atau iklan agar pesanan bisa dilacak asalnya.</p>
-        <div class="space-y-3">
-          <div>
-            <p class="text-xs font-semibold text-maroon mb-1.5">Preset Source</p>
-            <div class="flex flex-wrap gap-1.5">
-              ${UTM_SOURCES.map(s => `<button type="button" data-action="utm-preset-source" data-value="${s}" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold">${s}</button>`).join('')}
-            </div>
+      <div class="rounded-xl bg-sand/50 border border-maroon/10 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-action="ga4-days" data-days="7" class="btn-primary px-3 py-1.5 rounded-full text-xs font-semibold">7 Hari</button>
+            <button type="button" data-action="ga4-days" data-days="30" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold">30 Hari</button>
           </div>
-          <div>
-            <p class="text-xs font-semibold text-maroon mb-1.5">Preset Medium</p>
-            <div class="flex flex-wrap gap-1.5">
-              ${UTM_MEDIUMS.map(m => `<button type="button" data-action="utm-preset-medium" data-value="${m}" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold">${m}</button>`).join('')}
-            </div>
-          </div>
+          <button type="button" data-action="ga4-fetch" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">Tarik Data GA4</button>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div class="col-span-2"><label class="${labelCls}" for="utm-base">URL website</label><input id="utm-base" value="https://funstuff-topaz.vercel.app/" class="${inputCls}" /></div>
-          <div><label class="${labelCls}" for="utm-source">Source *</label><input id="utm-source" placeholder="instagram" class="${inputCls}" /></div>
-          <div><label class="${labelCls}" for="utm-medium">Medium *</label><input id="utm-medium" placeholder="story" class="${inputCls}" /></div>
-          <div class="col-span-2">
-            <label class="${labelCls}" for="utm-campaign">Campaign * <span class="font-normal text-xs text-ink/60">(huruf kecil, angka, underscore)</span></label>
-            <input id="utm-campaign" placeholder="po_shaker_cotl" class="${inputCls}" />
-          </div>
-          <div><label class="${labelCls}" for="utm-content">Content</label><input id="utm-content" placeholder="opsional" class="${inputCls}" /></div>
-          <div><label class="${labelCls}" for="utm-term">Term</label><input id="utm-term" placeholder="opsional" class="${inputCls}" /></div>
-        </div>
-        <div id="utm-out"></div>
-        <button type="button" data-action="utm-copy" class="btn-primary w-full py-3 rounded-full font-semibold text-sm">Salin & Simpan Link UTM</button>
-        <div id="utm-history" class="pt-3 border-t border-maroon/10"></div>
+        <div id="ga4-api-box"></div>
       </div>
     </div>
     <div class="card p-6 space-y-4">
@@ -2486,9 +2446,6 @@ function adminRow(o) {
 function drawAdmin() {
   const box = $('#adm-list');
   if (!box) return;
-  drawUtmOut();
-  drawUtmHistory();
-  drawLooker();
   drawGa4ApiBox();
   const c = DATA.admin || {};
   if (!c.data && !c.error) {
@@ -2543,119 +2500,10 @@ async function adminSetStatus(id, paid) {
 
 document.addEventListener('input', e => {
   if (e.target.id === 'adm-q') { ADM.q = e.target.value; drawAdmin(); }
-  if (e.target.id === 'looker-url') { localStorage.setItem('funstuff_looker_url', e.target.value.trim()); drawLooker(); }
-  if (e.target.id && e.target.id.startsWith('utm-')) drawUtmOut();
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'adm-filter') { ADM.filter = e.target.value; drawAdmin(); }
 });
-
-function getUtmHistory() {
-  const list = LS.get(UTM_HISTORY_KEY, []);
-  return Array.isArray(list) ? list : [];
-}
-
-function saveUtmHistory(entry) {
-  const list = getUtmHistory().filter(item => item.url !== entry.url);
-  list.unshift({
-    id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
-    url: entry.url,
-    source: entry.source,
-    medium: entry.medium,
-    campaign: entry.campaign,
-    createdAt: new Date().toISOString()
-  });
-  LS.set(UTM_HISTORY_KEY, list.slice(0, 20));
-}
-
-function deleteUtmHistory(id) {
-  LS.set(UTM_HISTORY_KEY, getUtmHistory().filter(item => item.id !== id));
-  drawUtmHistory();
-}
-
-function clearUtmHistory() {
-  LS.set(UTM_HISTORY_KEY, []);
-  drawUtmHistory();
-  showToast('Riwayat link UTM dihapus');
-}
-
-function syncUtmPresetButtons() {
-  const srcVal = (($('#utm-source') || {}).value || '').trim().toLowerCase();
-  const medVal = (($('#utm-medium') || {}).value || '').trim().toLowerCase();
-  document.querySelectorAll('[data-action="utm-preset-source"]').forEach(btn => {
-    const active = btn.dataset.value === srcVal;
-    btn.className = `${active ? 'btn-primary' : 'btn-ghost'} px-3 py-1.5 rounded-full text-xs font-semibold`;
-  });
-  document.querySelectorAll('[data-action="utm-preset-medium"]').forEach(btn => {
-    const active = btn.dataset.value === medVal;
-    btn.className = `${active ? 'btn-primary' : 'btn-ghost'} px-3 py-1.5 rounded-full text-xs font-semibold`;
-  });
-}
-
-function buildUtmUrl() {
-  const val = id => (($('#' + id) || {}).value || '').trim();
-  const clean = x => x.toLowerCase().replace(/\s+/g, '_');
-  const base = val('utm-base') || 'https://funstuff-topaz.vercel.app/';
-  const source = clean(val('utm-source'));
-  const medium = clean(val('utm-medium'));
-  const rawCampaign = val('utm-campaign');
-  if (!source || !medium || !rawCampaign) {
-    return { error: 'utm_source, utm_medium, dan utm_campaign wajib diisi' };
-  }
-  if (!/^[a-z0-9_]+$/.test(rawCampaign)) {
-    return { error: 'Nama campaign hanya boleh huruf kecil, angka, dan underscore (_), contoh: po_shaker_cotl' };
-  }
-  let u;
-  try { u = new URL(base); } catch (e) { return { error: 'URL website tidak valid (harus diawali https://)' }; }
-  const params = new URLSearchParams(u.search);
-  params.set('utm_source', source);
-  params.set('utm_medium', medium);
-  params.set('utm_campaign', rawCampaign);
-  const content = clean(val('utm-content'));
-  const term = clean(val('utm-term'));
-  if (content) params.set('utm_content', content); else params.delete('utm_content');
-  if (term) params.set('utm_term', term); else params.delete('utm_term');
-  u.search = params.toString();
-  return { url: u.toString(), source, medium, campaign: rawCampaign };
-}
-
-function drawUtmOut() {
-  const out = $('#utm-out');
-  if (!out) return;
-  syncUtmPresetButtons();
-  const r = buildUtmUrl();
-  out.innerHTML = r.error
-    ? `<p class="text-sm text-red-600">${esc(r.error)}</p>`
-    : `<p class="text-xs text-ink/60 mb-2">Link siap dipakai:</p><div class="bg-sand rounded-xl p-3 text-xs break-all font-mono">${esc(r.url)}</div>`;
-}
-
-function drawUtmHistory() {
-  const box = $('#utm-history');
-  if (!box) return;
-  const list = getUtmHistory();
-  if (!list.length) {
-    box.innerHTML = '<p class="text-xs text-ink/50">Belum ada riwayat link UTM. Klik "Salin & Simpan Link UTM" untuk menyimpan (maksimal 20).</p>';
-    return;
-  }
-  box.innerHTML = `
-    <div class="flex items-center justify-between gap-2 mb-2">
-      <p class="text-xs font-semibold text-maroon">Riwayat Link (${list.length}/20)</p>
-      <button type="button" data-action="utm-hist-clear" class="text-xs font-semibold text-brand hover:underline">Hapus Semua</button>
-    </div>
-    <ul class="space-y-2 max-h-60 overflow-y-auto pr-1">
-      ${list.map(item => `
-        <li class="rounded-xl bg-sand/70 border border-maroon/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-xs font-semibold text-maroon">${esc(item.source)} / ${esc(item.medium)} · <span class="font-mono">${esc(item.campaign)}</span></p>
-            <p class="text-[11px] font-mono text-ink/70 truncate">${esc(item.url)}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-action="utm-hist-copy" data-id="${esc(item.id)}" class="btn-ghost px-3 py-1 rounded-full text-[11px] font-semibold">Salin</button>
-            <button type="button" data-action="utm-hist-del" data-id="${esc(item.id)}" class="btn-ghost px-3 py-1 rounded-full text-[11px] font-semibold text-brand">Hapus</button>
-          </div>
-        </li>`).join('')}
-    </ul>`;
-}
 
 function toLocalDayKey(d) {
   const dt = new Date(d);
@@ -2840,23 +2688,6 @@ function drawGa4ApiBox() {
       <thead><tr class="bg-sand text-left text-[11px] uppercase text-maroon"><th class="px-3 py-2">Source</th><th class="px-3 py-2">Medium</th><th class="px-3 py-2 text-right">Sesi</th><th class="px-3 py-2 text-right">User</th></tr></thead>
       <tbody class="divide-y divide-maroon/10">${srcs.map(r => `<tr><td class="px-3 py-2">${esc(r.source)}</td><td class="px-3 py-2">${esc(r.medium)}</td><td class="px-3 py-2 text-right font-semibold">${r.sessions}</td><td class="px-3 py-2 text-right">${r.activeUsers}</td></tr>`).join('')}</tbody>
     </table></div>` : ''}`;
-}
-
-function drawLooker() {
-  const box = $('#looker-box');
-  if (!box) return;
-  const url = (localStorage.getItem('funstuff_looker_url') || '').trim();
-  if (box.dataset.url === url) return;
-  box.dataset.url = url;
-  if (!url) {
-    box.innerHTML = '<p class="text-sm text-ink/60">Belum ada link. Di Looker Studio pilih Share → Embed report, lalu tempel linknya di atas.</p>';
-    return;
-  }
-  if (!url.startsWith('https://lookerstudio.google.com/')) {
-    box.innerHTML = '<p class="text-sm text-red-600">Link harus diawali https://lookerstudio.google.com/</p>';
-    return;
-  }
-  box.innerHTML = `<iframe src="${esc(url)}" class="w-full h-[480px] rounded-xl border border-maroon/10" loading="lazy" allowfullscreen></iframe>`;
 }
 
 function drawSources(all) {
@@ -4086,38 +3917,6 @@ document.addEventListener('click', (e) => {
       break;
     case 'ga4-fetch':
       fetchGa4Report();
-      break;
-    case 'utm-preset-source': {
-      const inp = $('#utm-source');
-      if (inp) { inp.value = d.value || ''; drawUtmOut(); }
-      break;
-    }
-    case 'utm-preset-medium': {
-      const inp = $('#utm-medium');
-      if (inp) { inp.value = d.value || ''; drawUtmOut(); }
-      break;
-    }
-    case 'utm-copy': {
-      const r = buildUtmUrl();
-      if (r.url) {
-        saveUtmHistory(r);
-        drawUtmHistory();
-        copyText(r.url);
-      } else {
-        showToast(r.error);
-      }
-      break;
-    }
-    case 'utm-hist-copy': {
-      const item = getUtmHistory().find(x => x.id === d.id);
-      if (item) copyText(item.url);
-      break;
-    }
-    case 'utm-hist-del':
-      deleteUtmHistory(d.id);
-      break;
-    case 'utm-hist-clear':
-      clearUtmHistory();
       break;
     case 'admin-verify': adminSetStatus(d.id, true); break;
     case 'admin-revert': adminSetStatus(d.id, false); break;
