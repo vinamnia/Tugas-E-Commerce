@@ -2391,6 +2391,15 @@ function renderAdmin() {
     </div>
     <div class="card p-6 space-y-4">
       <div>
+        <h2 class="t-h3">Dasbor Looker Studio</h2>
+        <p class="text-xs text-ink/60">Buat laporan di Looker Studio dengan sumber data GA4, lalu pilih Share → Embed report dan tempel linknya di sini.</p>
+      </div>
+      <label class="${labelCls}" for="looker-url">Link embed Looker Studio</label>
+      <input id="looker-url" type="url" value="${esc(localStorage.getItem('funstuff_looker_url') || '')}" placeholder="https://lookerstudio.google.com/embed/reporting/..." class="${inputCls}" />
+      <div id="looker-box"></div>
+    </div>
+    <div class="card p-6 space-y-4">
+      <div>
         <h2 class="t-h3">Sumber Trafik dari Pesanan</h2>
         <p class="text-xs text-ink/60">Dihitung dari pesanan yang masuk lewat link berparameter UTM.</p>
       </div>
@@ -2447,6 +2456,7 @@ function drawAdmin() {
   const box = $('#adm-list');
   if (!box) return;
   drawGa4ApiBox();
+  drawLooker();
   const c = DATA.admin || {};
   if (!c.data && !c.error) {
     box.innerHTML = loadingBox('Memuat pesanan…');
@@ -2500,6 +2510,9 @@ async function adminSetStatus(id, paid) {
 
 document.addEventListener('input', e => {
   if (e.target.id === 'adm-q') { ADM.q = e.target.value; drawAdmin(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'looker-url') { localStorage.setItem('funstuff_looker_url', e.target.value.trim()); drawLooker(); }
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'adm-filter') { ADM.filter = e.target.value; drawAdmin(); }
@@ -2688,6 +2701,23 @@ function drawGa4ApiBox() {
       <thead><tr class="bg-sand text-left text-[11px] uppercase text-maroon"><th class="px-3 py-2">Source</th><th class="px-3 py-2">Medium</th><th class="px-3 py-2 text-right">Sesi</th><th class="px-3 py-2 text-right">User</th></tr></thead>
       <tbody class="divide-y divide-maroon/10">${srcs.map(r => `<tr><td class="px-3 py-2">${esc(r.source)}</td><td class="px-3 py-2">${esc(r.medium)}</td><td class="px-3 py-2 text-right font-semibold">${r.sessions}</td><td class="px-3 py-2 text-right">${r.activeUsers}</td></tr>`).join('')}</tbody>
     </table></div>` : ''}`;
+}
+
+function drawLooker() {
+  const box = $('#looker-box');
+  if (!box) return;
+  const url = (localStorage.getItem('funstuff_looker_url') || '').trim();
+  if (box.dataset.url === url) return; // jangan muat ulang iframe jika link tidak berubah
+  box.dataset.url = url;
+  if (!url) {
+    box.innerHTML = '<p class="text-sm text-ink/60">Belum ada link. Tempel link embed Looker Studio di atas untuk menampilkan dasbor.</p>';
+    return;
+  }
+  if (!url.startsWith('https://lookerstudio.google.com/')) {
+    box.innerHTML = '<p class="text-sm text-red-600">Link harus diawali https://lookerstudio.google.com/</p>';
+    return;
+  }
+  box.innerHTML = `<iframe src="${esc(url)}" class="w-full h-[480px] rounded-xl border border-maroon/10" loading="lazy" allowfullscreen></iframe>`;
 }
 
 function drawSources(all) {
