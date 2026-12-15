@@ -1924,7 +1924,7 @@ const SB = {
 const toRow = o => ({
   id: o.id, created_at: o.createdAt, paid_at: null, user_username: o.user,
   customer_name: o.customer.name, customer_phone: o.customer.phone, province: o.customer.province,
-  address: o.customer.address, courier: o.courier, payment_method: 'QRIS', customer_email: o.customer.email,
+  address: o.customer.address, courier: o.courier, payment_method: 'QRIS', customer_email: o.customer.email, ...utmCols(o.utm),
   items: o.items, subtotal: o.subtotal, discount: o.discount, coupon_code: o.couponCode,
   shipping: o.shipping, unique_code: o.uniqueCode, total: o.total, status: STATUS_UNPAID
 });
@@ -1934,14 +1934,53 @@ const fromRow = r => ({
   customer: { name: r.customer_name, phone: r.customer_phone, email: r.customer_email, address: r.address, province: r.province },
   courier: r.courier, payment: 'QRIS (Kode Unik 3 Digit)', items: r.items || [],
   subtotal: r.subtotal || 0, discount: r.discount || 0, couponCode: r.coupon_code,
-  shipping: r.shipping || 0, uniqueCode: r.unique_code || 0, total: r.total || 0, status: r.status, paymentProof: r.payment_proof || null
+  shipping: r.shipping || 0, uniqueCode: r.unique_code || 0, total: r.total || 0, status: r.status, paymentProof: r.payment_proof || null,
+  utmSource: r.utm_source || null, utmMedium: r.utm_medium || null, utmCampaign: r.utm_campaign || null
 });
+
+/* ==========================================================
+   UTM: catat parameter dari URL saat pengunjung datang, lalu simpan ke pesanan
+   ========================================================== */
+const UTM_KEYS = ['source', 'medium', 'campaign', 'content', 'term'];
+const UTM_SOURCES = ['instagram', 'tiktok', 'whatsapp', 'x', 'email', 'iklan'];
+const UTM_MEDIUMS = ['story', 'reels', 'bio', 'status', 'cpc'];
+const UTM_HISTORY_KEY = 'funstuff_utm_history';
+
+function captureUtm() {
+  const p = new URLSearchParams(location.search);
+  const found = {};
+  UTM_KEYS.forEach(k => { const v = p.get('utm_' + k); if (v) found[k] = v.slice(0, 100); });
+  if (Object.keys(found).length) sessionStorage.setItem('funstuff_utm', JSON.stringify(found));
+}
+
+function getUtm() {
+  try { return JSON.parse(sessionStorage.getItem('funstuff_utm') || 'null') || {}; }
+  catch (e) { return {}; }
+}
+
+function utmCols(u) {
+  if (!u || !Object.keys(u).length) return {}; // kolom UTM hanya dikirim jika ada UTM
+  return {
+    utm_source: u.source || null, utm_medium: u.medium || null, utm_campaign: u.campaign || null,
+    utm_content: u.content || null, utm_term: u.term || null
+  };
+}
+
+captureUtm();
 
 /* cache data sederhana: muat sekali, render ulang saat selesai */
 const DATA = {};
 let INV_TIMER = null;
 const ADMIN_KEY = 'funstuff_admin';
-let ADM = { filter: 'ALL', q: '' };
+let ADM = {
+  filter: 'ALL',
+  q: '',
+  period: '7d',
+  ga4Days: 7,
+  ga4: null,
+  ga4Loading: false,
+  ga4Error: null
+};
 
 function useData(key, loader, onDone = render, maxAge = 15000) {
   const c = DATA[key] || {};
@@ -2003,6 +2042,7 @@ async function handleCheckoutSubmit(form) {
     user: user.username,
     customer: { name, phone, email, address, province },
     courier: SHIPPING.method,
+    utm: getUtm(),
     items: items.map(i => ({
       id: i.id, name: i.product.name, artist: i.product.artist,
       price: i.product.price, qty: i.qty, emoji: i.product.emoji
@@ -2332,6 +2372,70 @@ function renderAdmin() {
       </div>
     </div>
     <div id="adm-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    <div id="adm-analytics" class="card p-6 space-y-4"></div>
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="card p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="t-h3">Analitik GA4</h2>
+          <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="btn-ghost px-4 py-2 rounded-full text-xs font-semibold">Buka GA4</a>
+        </div>
+        <p class="text-xs text-ink/60">Measurement ID: G-8VKQNHLM92. Tarik ringkasan trafik langsung lewat Google Analytics Data API atau tempel link embed Looker Studio di bawah.</p>
+        <div class="rounded-xl bg-sand/50 border border-maroon/10 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="ga4-days" data-days="7" class="btn-primary px-3 py-1.5 rounded-full text-xs font-semibold">7 Hari</button>
+              <button type="button" data-action="ga4-days" data-days="30" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold">30 Hari</button>
+            </div>
+            <button type="button" data-action="ga4-fetch" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">Tarik Data GA4</button>
+          </div>
+          <div id="ga4-api-box"></div>
+        </div>
+        <div>
+          <label class="${labelCls}" for="looker-url">Link embed Looker Studio</label>
+          <input id="looker-url" type="url" value="${esc(localStorage.getItem('funstuff_looker_url') || '')}" placeholder="https://lookerstudio.google.com/embed/reporting/..." class="${inputCls}" />
+        </div>
+        <div id="looker-box"></div>
+      </div>
+      <div class="card p-6 space-y-4">
+        <h2 class="t-h3">Generator Link UTM</h2>
+        <p class="text-xs text-ink/60">Pakai link ini di bio Instagram, status WhatsApp, atau iklan agar pesanan bisa dilacak asalnya.</p>
+        <div class="space-y-3">
+          <div>
+            <p class="text-xs font-semibold text-maroon mb-1.5">Preset Source</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${UTM_SOURCES.map(s => `<button type="button" data-action="utm-preset-source" data-value="${s}" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold">${s}</button>`).join('')}
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-maroon mb-1.5">Preset Medium</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${UTM_MEDIUMS.map(m => `<button type="button" data-action="utm-preset-medium" data-value="${m}" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold">${m}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="col-span-2"><label class="${labelCls}" for="utm-base">URL website</label><input id="utm-base" value="https://funstuff-topaz.vercel.app/" class="${inputCls}" /></div>
+          <div><label class="${labelCls}" for="utm-source">Source *</label><input id="utm-source" placeholder="instagram" class="${inputCls}" /></div>
+          <div><label class="${labelCls}" for="utm-medium">Medium *</label><input id="utm-medium" placeholder="story" class="${inputCls}" /></div>
+          <div class="col-span-2">
+            <label class="${labelCls}" for="utm-campaign">Campaign * <span class="font-normal text-xs text-ink/60">(huruf kecil, angka, underscore)</span></label>
+            <input id="utm-campaign" placeholder="po_shaker_cotl" class="${inputCls}" />
+          </div>
+          <div><label class="${labelCls}" for="utm-content">Content</label><input id="utm-content" placeholder="opsional" class="${inputCls}" /></div>
+          <div><label class="${labelCls}" for="utm-term">Term</label><input id="utm-term" placeholder="opsional" class="${inputCls}" /></div>
+        </div>
+        <div id="utm-out"></div>
+        <button type="button" data-action="utm-copy" class="btn-primary w-full py-3 rounded-full font-semibold text-sm">Salin & Simpan Link UTM</button>
+        <div id="utm-history" class="pt-3 border-t border-maroon/10"></div>
+      </div>
+    </div>
+    <div class="card p-6 space-y-4">
+      <div>
+        <h2 class="t-h3">Sumber Trafik dari Pesanan</h2>
+        <p class="text-xs text-ink/60">Dihitung dari pesanan yang masuk lewat link berparameter UTM.</p>
+      </div>
+      <div id="adm-sources"></div>
+    </div>
     <div class="card p-4 flex flex-col md:flex-row gap-3">
       <input id="adm-q" type="search" value="${esc(ADM.q)}" placeholder="Cari ID order, nama, atau nomor WA" class="${inputCls} md:flex-1" />
       <select id="adm-filter" class="${inputCls} md:w-72">
@@ -2382,6 +2486,10 @@ function adminRow(o) {
 function drawAdmin() {
   const box = $('#adm-list');
   if (!box) return;
+  drawUtmOut();
+  drawUtmHistory();
+  drawLooker();
+  drawGa4ApiBox();
   const c = DATA.admin || {};
   if (!c.data && !c.error) {
     box.innerHTML = loadingBox('Memuat pesanan…');
@@ -2389,6 +2497,8 @@ function drawAdmin() {
     return;
   }
   const all = c.data || [];
+  drawAnalytics(all);
+  drawSources(all);
   const cnt = s => all.filter(o => o.status === s).length;
   const omzet = all.filter(o => o.status === STATUS_PAID).reduce((s, o) => s + o.total, 0);
   const stats = $('#adm-stats');
@@ -2433,10 +2543,345 @@ async function adminSetStatus(id, paid) {
 
 document.addEventListener('input', e => {
   if (e.target.id === 'adm-q') { ADM.q = e.target.value; drawAdmin(); }
+  if (e.target.id === 'looker-url') { localStorage.setItem('funstuff_looker_url', e.target.value.trim()); drawLooker(); }
+  if (e.target.id && e.target.id.startsWith('utm-')) drawUtmOut();
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'adm-filter') { ADM.filter = e.target.value; drawAdmin(); }
 });
+
+function getUtmHistory() {
+  const list = LS.get(UTM_HISTORY_KEY, []);
+  return Array.isArray(list) ? list : [];
+}
+
+function saveUtmHistory(entry) {
+  const list = getUtmHistory().filter(item => item.url !== entry.url);
+  list.unshift({
+    id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+    url: entry.url,
+    source: entry.source,
+    medium: entry.medium,
+    campaign: entry.campaign,
+    createdAt: new Date().toISOString()
+  });
+  LS.set(UTM_HISTORY_KEY, list.slice(0, 20));
+}
+
+function deleteUtmHistory(id) {
+  LS.set(UTM_HISTORY_KEY, getUtmHistory().filter(item => item.id !== id));
+  drawUtmHistory();
+}
+
+function clearUtmHistory() {
+  LS.set(UTM_HISTORY_KEY, []);
+  drawUtmHistory();
+  showToast('Riwayat link UTM dihapus');
+}
+
+function syncUtmPresetButtons() {
+  const srcVal = (($('#utm-source') || {}).value || '').trim().toLowerCase();
+  const medVal = (($('#utm-medium') || {}).value || '').trim().toLowerCase();
+  document.querySelectorAll('[data-action="utm-preset-source"]').forEach(btn => {
+    const active = btn.dataset.value === srcVal;
+    btn.className = `${active ? 'btn-primary' : 'btn-ghost'} px-3 py-1.5 rounded-full text-xs font-semibold`;
+  });
+  document.querySelectorAll('[data-action="utm-preset-medium"]').forEach(btn => {
+    const active = btn.dataset.value === medVal;
+    btn.className = `${active ? 'btn-primary' : 'btn-ghost'} px-3 py-1.5 rounded-full text-xs font-semibold`;
+  });
+}
+
+function buildUtmUrl() {
+  const val = id => (($('#' + id) || {}).value || '').trim();
+  const clean = x => x.toLowerCase().replace(/\s+/g, '_');
+  const base = val('utm-base') || 'https://funstuff-topaz.vercel.app/';
+  const source = clean(val('utm-source'));
+  const medium = clean(val('utm-medium'));
+  const rawCampaign = val('utm-campaign');
+  if (!source || !medium || !rawCampaign) {
+    return { error: 'utm_source, utm_medium, dan utm_campaign wajib diisi' };
+  }
+  if (!/^[a-z0-9_]+$/.test(rawCampaign)) {
+    return { error: 'Nama campaign hanya boleh huruf kecil, angka, dan underscore (_), contoh: po_shaker_cotl' };
+  }
+  let u;
+  try { u = new URL(base); } catch (e) { return { error: 'URL website tidak valid (harus diawali https://)' }; }
+  const params = new URLSearchParams(u.search);
+  params.set('utm_source', source);
+  params.set('utm_medium', medium);
+  params.set('utm_campaign', rawCampaign);
+  const content = clean(val('utm-content'));
+  const term = clean(val('utm-term'));
+  if (content) params.set('utm_content', content); else params.delete('utm_content');
+  if (term) params.set('utm_term', term); else params.delete('utm_term');
+  u.search = params.toString();
+  return { url: u.toString(), source, medium, campaign: rawCampaign };
+}
+
+function drawUtmOut() {
+  const out = $('#utm-out');
+  if (!out) return;
+  syncUtmPresetButtons();
+  const r = buildUtmUrl();
+  out.innerHTML = r.error
+    ? `<p class="text-sm text-red-600">${esc(r.error)}</p>`
+    : `<p class="text-xs text-ink/60 mb-2">Link siap dipakai:</p><div class="bg-sand rounded-xl p-3 text-xs break-all font-mono">${esc(r.url)}</div>`;
+}
+
+function drawUtmHistory() {
+  const box = $('#utm-history');
+  if (!box) return;
+  const list = getUtmHistory();
+  if (!list.length) {
+    box.innerHTML = '<p class="text-xs text-ink/50">Belum ada riwayat link UTM. Klik "Salin & Simpan Link UTM" untuk menyimpan (maksimal 20).</p>';
+    return;
+  }
+  box.innerHTML = `
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <p class="text-xs font-semibold text-maroon">Riwayat Link (${list.length}/20)</p>
+      <button type="button" data-action="utm-hist-clear" class="text-xs font-semibold text-brand hover:underline">Hapus Semua</button>
+    </div>
+    <ul class="space-y-2 max-h-60 overflow-y-auto pr-1">
+      ${list.map(item => `
+        <li class="rounded-xl bg-sand/70 border border-maroon/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-maroon">${esc(item.source)} / ${esc(item.medium)} · <span class="font-mono">${esc(item.campaign)}</span></p>
+            <p class="text-[11px] font-mono text-ink/70 truncate">${esc(item.url)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="utm-hist-copy" data-id="${esc(item.id)}" class="btn-ghost px-3 py-1 rounded-full text-[11px] font-semibold">Salin</button>
+            <button type="button" data-action="utm-hist-del" data-id="${esc(item.id)}" class="btn-ghost px-3 py-1 rounded-full text-[11px] font-semibold text-brand">Hapus</button>
+          </div>
+        </li>`).join('')}
+    </ul>`;
+}
+
+function toLocalDayKey(d) {
+  const dt = new Date(d);
+  if (isNaN(dt.getTime())) return null;
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const day = String(dt.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function drawOrderChart(orders, period) {
+  const counts = {};
+  orders.forEach(o => {
+    const k = toLocalDayKey(o.createdAt);
+    if (!k) return;
+    const row = counts[k] || (counts[k] = { total: 0, paid: 0, omzet: 0 });
+    row.total += 1;
+    if (o.status === STATUS_PAID) {
+      row.paid += 1;
+      row.omzet += o.total;
+    }
+  });
+
+  let days = [];
+  if (period === '7d' || period === '30d') {
+    const n = period === '7d' ? 7 : 30;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    for (let i = n - 1; i >= 0; i--) {
+      const dt = new Date(today);
+      dt.setDate(today.getDate() - i);
+      const k = toLocalDayKey(dt);
+      days.push({ key: k, label: `${dt.getDate()}/${dt.getMonth() + 1}`, ...(counts[k] || { total: 0, paid: 0, omzet: 0 }) });
+    }
+  } else {
+    days = Object.keys(counts).sort().slice(-30).map(k => {
+      const [, m, d] = k.split('-');
+      return { key: k, label: `${Number(d)}/${Number(m)}`, ...counts[k] };
+    });
+  }
+
+  const maxVal = Math.max(0, ...days.map(d => d.total));
+  if (!days.length || maxVal === 0) {
+    return '<p class="text-sm text-ink/60 py-8 text-center bg-sand/50 rounded-xl">Belum ada pesanan pada periode ini.</p>';
+  }
+
+  const W = 640, H = 180, padL = 32, padR = 12, padT = 14, padB = 28;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const step = plotW / days.length;
+  const barW = Math.max(4, Math.min(28, step * 0.62));
+  const labelEvery = days.length <= 10 ? 1 : Math.ceil(days.length / 8);
+
+  const bars = days.map((d, i) => {
+    const x = padL + i * step + (step - barW) / 2;
+    const hTotal = (d.total / maxVal) * plotH;
+    const hPaid = (d.paid / maxVal) * plotH;
+    const yTotal = padT + plotH - hTotal;
+    const yPaid = padT + plotH - hPaid;
+    const showLabel = i === 0 || i === days.length - 1 || i % labelEvery === 0;
+    const tip = `${d.key}: ${d.total} pesanan (${d.paid} lunas, ${formatRp(d.omzet)})`;
+    return `<g>
+      <title>${esc(tip)}</title>
+      ${d.total > 0 ? `<rect x="${x.toFixed(1)}" y="${yTotal.toFixed(1)}" width="${barW.toFixed(1)}" height="${hTotal.toFixed(1)}" rx="3" fill="#e7d3cc"/>` : ''}
+      ${d.paid > 0 ? `<rect x="${x.toFixed(1)}" y="${yPaid.toFixed(1)}" width="${barW.toFixed(1)}" height="${hPaid.toFixed(1)}" rx="3" fill="#7a1014"/>` : ''}
+      ${showLabel ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#2b1719" opacity="0.65">${esc(d.label)}</text>` : ''}
+    </g>`;
+  }).join('');
+
+  return `
+    <div class="space-y-2">
+      <svg viewBox="0 0 ${W} ${H}" class="w-full h-48 overflow-visible" role="img" aria-label="Grafik batang pesanan per hari">
+        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#efe2da" stroke-dasharray="3 3"/>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#d9c1b8"/>
+        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="10" fill="#2b1719" opacity="0.65">${maxVal}</text>
+        <text x="${padL - 6}" y="${padT + plotH + 3}" text-anchor="end" font-size="10" fill="#2b1719" opacity="0.65">0</text>
+        ${bars}
+      </svg>
+      <div class="flex items-center gap-4 text-xs text-ink/70">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#e7d3cc]"></span>Total Pesanan</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-maroon"></span>Lunas</span>
+      </div>
+    </div>`;
+}
+
+function drawAnalytics(all) {
+  const box = $('#adm-analytics');
+  if (!box) return;
+  const period = ADM.period || '7d';
+  let filtered = all;
+  if (period === '7d' || period === '30d') {
+    const n = period === '7d' ? 7 : 30;
+    const cutoff = new Date();
+    cutoff.setHours(0, 0, 0, 0);
+    cutoff.setDate(cutoff.getDate() - (n - 1));
+    filtered = all.filter(o => new Date(o.createdAt) >= cutoff);
+  }
+  const total = filtered.length;
+  const paidOrders = filtered.filter(o => o.status === STATUS_PAID);
+  const paid = paidOrders.length;
+  const omzet = paidOrders.reduce((s, o) => s + o.total, 0);
+  const conv = total ? ((paid / total) * 100).toFixed(1) + '%' : '0%';
+  const pBtn = (p, label) => `<button type="button" data-action="adm-period" data-period="${p}" class="${period === p ? 'btn-primary' : 'btn-ghost'} px-4 py-2 rounded-full text-xs font-semibold">${label}</button>`;
+
+  box.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h2 class="t-h3">Ringkasan Periode & Grafik Pesanan</h2>
+        <p class="text-xs text-ink/60">Statistik pesanan per hari berdasarkan data Supabase.</p>
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        ${pBtn('7d', '7 Hari')}
+        ${pBtn('30d', '30 Hari')}
+        ${pBtn('all', 'Semua')}
+      </div>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="rounded-xl bg-sand/70 p-4"><p class="text-xl font-black text-maroon">${total}</p><p class="text-xs text-ink/70 font-semibold mt-0.5">Jumlah Pesanan</p></div>
+      <div class="rounded-xl bg-sand/70 p-4"><p class="text-xl font-black text-emerald-700">${paid}</p><p class="text-xs text-ink/70 font-semibold mt-0.5">Lunas</p></div>
+      <div class="rounded-xl bg-sand/70 p-4"><p class="text-xl font-black text-maroon">${formatRp(omzet)}</p><p class="text-xs text-ink/70 font-semibold mt-0.5">Omzet Lunas</p></div>
+      <div class="rounded-xl bg-sand/70 p-4"><p class="text-xl font-black text-brand">${conv}</p><p class="text-xs text-ink/70 font-semibold mt-0.5">Konversi (Lunas/Total)</p></div>
+    </div>
+    ${drawOrderChart(filtered, period)}`;
+}
+
+async function fetchGa4Report() {
+  if (ADM.ga4Loading) return;
+  ADM.ga4Loading = true;
+  ADM.ga4Error = null;
+  drawGa4ApiBox();
+  try {
+    const res = await fetch(`/api/ga4-report?days=${ADM.ga4Days}`, {
+      headers: { 'x-admin-pin': ADMIN_PIN }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    ADM.ga4 = data;
+  } catch (e) {
+    ADM.ga4Error = String(e.message || e);
+  } finally {
+    ADM.ga4Loading = false;
+    drawGa4ApiBox();
+  }
+}
+
+function drawGa4ApiBox() {
+  const box = $('#ga4-api-box');
+  if (!box) return;
+  document.querySelectorAll('[data-action="ga4-days"]').forEach(btn => {
+    const active = Number(btn.dataset.days) === ADM.ga4Days;
+    btn.className = `${active ? 'btn-primary' : 'btn-ghost'} px-3 py-1.5 rounded-full text-xs font-semibold`;
+  });
+  if (ADM.ga4Loading) {
+    box.innerHTML = '<p class="text-xs text-ink/60 py-3">Menarik data dari Google Analytics Data API…</p>';
+    return;
+  }
+  if (ADM.ga4Error) {
+    box.innerHTML = `<p class="text-xs text-red-600 bg-red-50 rounded-xl p-3">Gagal menarik data GA4: ${esc(ADM.ga4Error)}</p>`;
+    return;
+  }
+  if (!ADM.ga4) {
+    box.innerHTML = '<p class="text-xs text-ink/60">Klik "Tarik Data GA4" untuk mengambil ringkasan trafik langsung dari Google Analytics Data API.</p>';
+    return;
+  }
+  if (!ADM.ga4.configured) {
+    box.innerHTML = `<div class="rounded-xl bg-sand p-3 text-xs text-ink/80 space-y-1">
+      <p class="font-semibold text-maroon">GA4 Data API belum dikonfigurasi</p>
+      <p>${esc(ADM.ga4.reason)}</p>
+    </div>`;
+    return;
+  }
+  const s = ADM.ga4.summary || {};
+  const srcs = ADM.ga4.sources || [];
+  box.innerHTML = `
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div class="rounded-xl bg-sand/70 p-3"><p class="text-lg font-black text-maroon">${Number(s.activeUsers || 0).toLocaleString('id-ID')}</p><p class="text-[11px] text-ink/70">Pengguna (${ADM.ga4.days}h)</p></div>
+      <div class="rounded-xl bg-sand/70 p-3"><p class="text-lg font-black text-maroon">${Number(s.sessions || 0).toLocaleString('id-ID')}</p><p class="text-[11px] text-ink/70">Sesi</p></div>
+      <div class="rounded-xl bg-sand/70 p-3"><p class="text-lg font-black text-maroon">${Number(s.pageViews || 0).toLocaleString('id-ID')}</p><p class="text-[11px] text-ink/70">Page Views</p></div>
+      <div class="rounded-xl bg-sand/70 p-3"><p class="text-lg font-black text-emerald-700">${Number(s.purchases || 0).toLocaleString('id-ID')}</p><p class="text-[11px] text-ink/70">Purchase</p></div>
+    </div>
+    ${srcs.length ? `<div class="overflow-x-auto mt-2"><table class="w-full text-xs">
+      <thead><tr class="bg-sand text-left text-[11px] uppercase text-maroon"><th class="px-3 py-2">Source</th><th class="px-3 py-2">Medium</th><th class="px-3 py-2 text-right">Sesi</th><th class="px-3 py-2 text-right">User</th></tr></thead>
+      <tbody class="divide-y divide-maroon/10">${srcs.map(r => `<tr><td class="px-3 py-2">${esc(r.source)}</td><td class="px-3 py-2">${esc(r.medium)}</td><td class="px-3 py-2 text-right font-semibold">${r.sessions}</td><td class="px-3 py-2 text-right">${r.activeUsers}</td></tr>`).join('')}</tbody>
+    </table></div>` : ''}`;
+}
+
+function drawLooker() {
+  const box = $('#looker-box');
+  if (!box) return;
+  const url = (localStorage.getItem('funstuff_looker_url') || '').trim();
+  if (box.dataset.url === url) return;
+  box.dataset.url = url;
+  if (!url) {
+    box.innerHTML = '<p class="text-sm text-ink/60">Belum ada link. Di Looker Studio pilih Share → Embed report, lalu tempel linknya di atas.</p>';
+    return;
+  }
+  if (!url.startsWith('https://lookerstudio.google.com/')) {
+    box.innerHTML = '<p class="text-sm text-red-600">Link harus diawali https://lookerstudio.google.com/</p>';
+    return;
+  }
+  box.innerHTML = `<iframe src="${esc(url)}" class="w-full h-[480px] rounded-xl border border-maroon/10" loading="lazy" allowfullscreen></iframe>`;
+}
+
+function drawSources(all) {
+  const box = $('#adm-sources');
+  if (!box) return;
+  const map = {};
+  all.forEach(o => {
+    const k = o.utmSource ? [o.utmSource, o.utmMedium || '-', o.utmCampaign || '-'].join('|') : '(langsung)|-|-';
+    const r = map[k] || (map[k] = { n: 0, paid: 0, omzet: 0 });
+    r.n++;
+    if (o.status === STATUS_PAID) { r.paid++; r.omzet += o.total; }
+  });
+  const rows = Object.entries(map).sort((a, b) => b[1].n - a[1].n);
+  if (!rows.length) { box.innerHTML = '<p class="text-sm text-ink/60">Belum ada pesanan.</p>'; return; }
+  box.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-sm">
+    <thead><tr class="bg-sand text-left text-xs uppercase tracking-wide text-maroon">
+      <th class="px-4 py-3">Source</th><th class="px-4 py-3">Medium</th><th class="px-4 py-3">Campaign</th>
+      <th class="px-4 py-3 text-right">Pesanan</th><th class="px-4 py-3 text-right">Lunas</th><th class="px-4 py-3 text-right">Omzet Lunas</th>
+    </tr></thead>
+    <tbody class="divide-y divide-maroon/10">${rows.map(([k, r]) => {
+      const [src, med, camp] = k.split('|');
+      return `<tr><td class="px-4 py-3">${esc(src)}</td><td class="px-4 py-3">${esc(med)}</td><td class="px-4 py-3">${esc(camp)}</td>
+        <td class="px-4 py-3 text-right">${r.n}</td><td class="px-4 py-3 text-right">${r.paid}</td><td class="px-4 py-3 text-right font-semibold">${formatRp(r.omzet)}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+}
 
 function copyText(text) {
   if (!navigator.clipboard) return showToast('Salin nomor secara manual');
@@ -3630,6 +4075,49 @@ document.addEventListener('click', (e) => {
       updateAccountLink();
       render();
       showToast('Kamu sudah logout');
+      break;
+    case 'adm-period':
+      ADM.period = d.period || '7d';
+      drawAdmin();
+      break;
+    case 'ga4-days':
+      ADM.ga4Days = Number(d.days) === 30 ? 30 : 7;
+      drawGa4ApiBox();
+      break;
+    case 'ga4-fetch':
+      fetchGa4Report();
+      break;
+    case 'utm-preset-source': {
+      const inp = $('#utm-source');
+      if (inp) { inp.value = d.value || ''; drawUtmOut(); }
+      break;
+    }
+    case 'utm-preset-medium': {
+      const inp = $('#utm-medium');
+      if (inp) { inp.value = d.value || ''; drawUtmOut(); }
+      break;
+    }
+    case 'utm-copy': {
+      const r = buildUtmUrl();
+      if (r.url) {
+        saveUtmHistory(r);
+        drawUtmHistory();
+        copyText(r.url);
+      } else {
+        showToast(r.error);
+      }
+      break;
+    }
+    case 'utm-hist-copy': {
+      const item = getUtmHistory().find(x => x.id === d.id);
+      if (item) copyText(item.url);
+      break;
+    }
+    case 'utm-hist-del':
+      deleteUtmHistory(d.id);
+      break;
+    case 'utm-hist-clear':
+      clearUtmHistory();
       break;
     case 'admin-verify': adminSetStatus(d.id, true); break;
     case 'admin-revert': adminSetStatus(d.id, false); break;
