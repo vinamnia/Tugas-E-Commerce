@@ -865,7 +865,7 @@ const PAYMENTS = {
 
 const SUPABASE_URL = 'https://erefqopwvqsmjemhcqko.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ktc7tmkX4TDs1MN72R6fkg_tMPZJNnj';
-const ADMIN_PIN = 'funstuff2026';
+const ADMIN_SESSION_KEY = 'funstuff_admin_session';
 
 const PROVINCES = ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Jawa Timur', 'DI Yogyakarta', 'Bali', 'Sumatera Utara', 'Sulawesi Selatan'];
 
@@ -1903,7 +1903,7 @@ function drawCheckoutTotals() {
    ========================================================== */
 const SB = {
   h(extra = {}) {
-    return { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', ...extra };
+    return { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + (adminToken() || SUPABASE_KEY), 'Content-Type': 'application/json', ...extra };
   },
   async req(method, query = '', body) {
     const res = await fetch(SUPABASE_URL + '/rest/v1/orders' + query, {
@@ -2303,21 +2303,64 @@ function renderProfile(user) {
 /* ==========================================================
    HALAMAN ADMIN (#/admin, dilindungi PIN)
    ========================================================== */
-function adminPinForm() {
+function adminSession() {
+  try {
+    const sess = JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+    return sess && sess.expires_at > Date.now() ? sess : null;
+  } catch (e) { return null; }
+}
+
+function adminToken() {
+  const sess = adminSession();
+  return sess ? sess.access_token : null;
+}
+
+async function adminLogin(email, password) {
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(d.error_description || d.msg || 'Email atau password salah');
+
+  // akun harus terdaftar di tabel admin_users (diperiksa dengan token akun itu sendiri)
+  const chk = await fetch(`${SUPABASE_URL}/rest/v1/admin_users?select=user_id&user_id=eq.${d.user.id}`, {
+    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + d.access_token }
+  });
+  const rows = await chk.json().catch(() => []);
+  if (!chk.ok || !Array.isArray(rows) || !rows.length) throw new Error('Akun ini tidak terdaftar sebagai admin');
+
+  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({
+    access_token: d.access_token,
+    user_id: d.user.id,
+    email: d.user.email,
+    expires_at: Date.now() + (d.expires_in || 3600) * 1000 - 60000
+  }));
+}
+
+function adminLogout() {
+  sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  delete DATA.admin;
+  render();
+}
+
+function adminLoginForm() {
   return `
   <section class="fade-in max-w-md mx-auto card p-8 text-center">
     <div class="text-4xl">🔐</div>
     <h1 class="t-h1 mt-3">Admin Funstuff</h1>
-    <p class="text-sm text-ink/60 mt-1">Masukkan PIN admin untuk melanjutkan.</p>
-    <form id="admin-pin-form" class="mt-6 space-y-4" novalidate>
-      <input name="pin" type="password" required autocomplete="off" placeholder="PIN admin" class="${inputCls} text-center tracking-widest" />
-      <button type="submit" class="btn-primary w-full py-3 rounded-full font-semibold text-sm">Masuk Admin</button>
+    <p class="text-sm text-ink/60 mt-1">Masuk dengan akun admin yang terdaftar.</p>
+    <form id="admin-login-form" class="mt-6 space-y-4" novalidate>
+      <input name="email" type="email" required autocomplete="username" placeholder="Email admin" class="${inputCls}" />
+      <input name="password" type="password" required autocomplete="current-password" placeholder="Password" class="${inputCls}" />
+      <button type="submit" class="btn-primary w-full py-3 rounded-full font-semibold text-sm">Masuk</button>
     </form>
   </section>`;
 }
 
 function renderAdmin() {
-  if (sessionStorage.getItem(ADMIN_KEY) !== '1') return adminPinForm();
+  if (!adminSession()) return adminLoginForm();
   const sel = v => (ADM.filter === v ? 'selected' : '');
   return `
   <section class="fade-in space-y-6">
@@ -3634,7 +3677,7 @@ document.addEventListener('click', (e) => {
     case 'admin-verify': adminSetStatus(d.id, true); break;
     case 'admin-revert': adminSetStatus(d.id, false); break;
     case 'admin-refresh': loadAdmin(); break;
-    case 'admin-logout': sessionStorage.removeItem(ADMIN_KEY); delete DATA.admin; render(); break;
+    case 'admin-logout': adminLogout(); break;
     case 'print':
       window.print();
       break;
@@ -3697,9 +3740,14 @@ document.addEventListener('submit', (e) => {
     return;
   }
 
-  if (form.id === 'admin-pin-form') {
-    if (String(new FormData(form).get('pin')) === ADMIN_PIN) { sessionStorage.setItem(ADMIN_KEY, '1'); render(); }
-    else showToast('PIN admin salah');
+  if (form.id === 'admin-login-form') {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    adminLogin(String(fd.get('email') || '').trim(), String(fd.get('password') || ''))
+      .then(() => render())
+      .catch(err => showToast(String(err.message || err).slice(0, 120)))
+      .finally(() => { if (btn) btn.disabled = false; });
     return;
   }
   if (form.id === 'checkout-form') {
