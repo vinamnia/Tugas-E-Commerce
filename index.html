@@ -428,7 +428,7 @@
     .ab-helix-group { display: inline-flex; align-items: center; flex: none; }
     .ab-helix-group span { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2.2rem, 6vw, 4.4rem); text-transform: uppercase; letter-spacing: -.01em; color: #2b1719; padding: 0 26px; }
     .ab-helix-group span.ab-o { color: #b5121b; font-style: italic; }
-    .ab-helix-group span::after { content: "âœ³"; display: inline-block; color: #b5121b; font-size: .42em; margin-left: 28px; vertical-align: middle; font-style: normal; -webkit-text-stroke: 0; }
+    .ab-helix-group span::after { content: "✳"; display: inline-block; color: #b5121b; font-size: .42em; margin-left: 28px; vertical-align: middle; font-style: normal; -webkit-text-stroke: 0; }
     .ab-helix--big { margin-top: 0; border-top: 0; }
     .ab-helix--big .ab-helix-group span { font-size: clamp(3rem, 9vw, 7rem); }
     @keyframes abLoopL { to { transform: translate3d(-50%,0,0); } }
@@ -565,7 +565,7 @@
     .ab-band:hover .ab-band-track { animation-play-state: paused; }
     .ab-band-group { display: inline-flex; align-items: center; flex: none; }
     .ab-band-group span { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-style: italic; font-size: clamp(1.4rem, 3.4vw, 2.4rem); padding: 0 26px; }
-    .ab-band-group span::after { content: "âœ³"; color: #e7a24a; font-style: normal; font-size: .7em; margin-left: 28px; vertical-align: middle; }
+    .ab-band-group span::after { content: "✳"; color: #e7a24a; font-style: normal; font-size: .7em; margin-left: 28px; vertical-align: middle; }
 
     /* Layanan */
     .ab-svcs { margin-top: 0; }
@@ -769,14 +769,14 @@
   <!-- ================= FLOATING WHATSAPP ================= -->
   <a href="https://wa.me/6288210343432?text=Halo%20Funstuff%2C%20saya%20ingin%20bertanya%20mengenai%20produk%20merchandise%20k-pop." target="_blank" rel="noopener" aria-label="Contact Us via WhatsApp"
      class="lift fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-white shadow-lg border border-maroon/10 rounded-full pl-2 pr-4 py-2 text-xs font-semibold text-ink no-print">
-    <span class="w-7 h-7 rounded-full bg-green-500 text-white flex items-center justify-center text-sm">ðŸ’¬</span>
+    <span class="w-7 h-7 rounded-full bg-green-500 text-white flex items-center justify-center text-sm">💬</span>
     Contact Us
   </a>
 
   <!-- ================= MODAL DETAIL PRODUK ================= -->
   <div id="modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-ink/40 p-4">
     <div data-lenis-prevent class="fade-in bg-white rounded-3xl max-w-lg w-full p-6 relative max-h-[90vh] overflow-y-auto shadow-2xl">
-      <button data-action="close-modal" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sand hover:bg-blush text-maroon z-10">âœ•</button>
+      <button data-action="close-modal" aria-label="Tutup" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sand hover:bg-blush text-maroon z-10">✕</button>
       <div id="modal-content"></div>
     </div>
   </div>
@@ -818,9 +818,9 @@ const RAW_PRODUCTS = [
 ];
 
 function productKind(file) {
-  if (/shaker/.test(file))  return { kind: 'Keychain Shaker', emoji: 'ðŸ”‘' };
-  if (/sticker/.test(file)) return { kind: 'Sticker', emoji: 'ðŸ·ï¸' };
-  return { kind: 'Merchandise', emoji: 'ðŸŽ' };
+  if (/shaker/.test(file))  return { kind: 'Keychain Shaker', emoji: '🔑' };
+  if (/sticker/.test(file)) return { kind: 'Sticker', emoji: '🏷️' };
+  return { kind: 'Merchandise', emoji: '🎁' };
 }
 
 const PRODUCTS = RAW_PRODUCTS.map(([artist, file, name, price, status], idx) => {
@@ -845,9 +845,9 @@ const PRODUCTS = RAW_PRODUCTS.map(([artist, file, name, price, status], idx) => 
 });
 
 const HERO_SLIDES = [
-  { tag: 'Keychain Shaker', title: 'ACAI VER', sub: 'Shaker ACAI Â· CORTIS', detail: 'Pre-Order 14 hari Â· Dikirim via Shopee', pid: 'p1' },
-  { tag: 'Keychain Shaker', title: 'TNT VER',  sub: 'Shaker TNT Â· CORTIS',  detail: 'Pre-Order 14 hari Â· Dikirim via Shopee', pid: 'p4' },
-  { tag: 'Sticker',         title: 'REDRED',   sub: 'Sticker REDRED Â· CORTIS', detail: 'Pre-Order 14 hari Â· Dikirim via Shopee', pid: 'p7' }
+  { tag: 'Keychain Shaker', title: 'ACAI VER', sub: 'Shaker ACAI · CORTIS', detail: 'Pre-Order 14 hari · Dikirim via Shopee', pid: 'p1' },
+  { tag: 'Keychain Shaker', title: 'TNT VER',  sub: 'Shaker TNT · CORTIS',  detail: 'Pre-Order 14 hari · Dikirim via Shopee', pid: 'p4' },
+  { tag: 'Sticker',         title: 'REDRED',   sub: 'Sticker REDRED · CORTIS', detail: 'Pre-Order 14 hari · Dikirim via Shopee', pid: 'p7' }
 ];
 
 const SHOWCASE = ['p1', 'p2', 'p3', 'p4', 'p5'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
@@ -955,7 +955,7 @@ const mediaBg = 'bg-[#f5ece6]';
 function imgFail(el) {
   const span = document.createElement('span');
   span.className = 'w-full h-full flex items-center justify-center text-5xl';
-  span.textContent = el.dataset.emoji || 'ðŸŽ';
+  span.textContent = el.dataset.emoji || '🎁';
   el.replaceWith(span);
 }
 
@@ -1117,7 +1117,7 @@ function productCard(p) {
 function emptyCartView() {
   return `
   <section class="fade-in text-center py-20">
-    <div class="text-5xl">ðŸ›’</div>
+    <div class="text-5xl">🛒</div>
     <h1 class="t-h1 mt-4">Keranjangmu masih kosong</h1>
     <p class="text-ink/60 mt-2">Yuk, cari merch K-Pop favoritmu!</p>
     <a href="#/katalog" class="btn-primary inline-block mt-6 px-7 py-3 rounded-full text-sm font-semibold">Lihat Katalog</a>
@@ -1137,7 +1137,7 @@ function renderDoodleBanner() {
       <div id="dcb-bubble" class="dcb-bubble" aria-live="polite"></div>
     </div>
     <div class="dcb-foot">
-      <p class="dcb-tag">Merch K-Pop yang bikin hari kamu makin fun âœ¨<small>Klik karakternya, pasti ada yang nyapa ðŸ‘€</small></p>
+      <p class="dcb-tag">Merch K-Pop yang bikin hari kamu makin fun ✨<small>Klik karakternya, pasti ada yang nyapa 👀</small></p>
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[11px] font-semibold text-maroon bg-white border border-maroon/15 rounded-full px-3 py-2">Kupon: COERFUN10</span>
         <a href="#/katalog" class="btn-primary px-5 py-2.5 rounded-full text-xs font-semibold">Belanja Sekarang</a>
@@ -1194,7 +1194,7 @@ function renderSlitTypeFaq() {
             ${[0, 1].map(() => `<div class="stf-ticker-run">${[...FAQ_TICKER, ...FAQ_TICKER].map(t => `<span>${esc(t)}</span>`).join('')}</div>`).join('')}
           </div>
         </div>
-        <button type="button" class="stf-ticker-toggle" data-stf="ticker">${STF.tickerPaused ? 'â–¶' : 'âšâš'}</button>
+        <button type="button" class="stf-ticker-toggle" data-stf="ticker">${STF.tickerPaused ? '▶' : '❚❚'}</button>
       </div>
       <div class="stf-meta">
         <p class="stf-intro">Info cepat seputar pre-order 14 hari, pengiriman via Shopee, kode kupon, konfirmasi pembayaran invoice, dan pesanan Funstuff.</p>
@@ -1290,7 +1290,7 @@ document.addEventListener('click', e => {
   } else if (act === 'ticker') {
     STF.tickerPaused = !STF.tickerPaused;
     const tk = $('.stf-ticker'); if (tk) tk.setAttribute('data-paused', STF.tickerPaused ? 'true' : 'false');
-    t.textContent = STF.tickerPaused ? 'â–¶' : 'âšâš';
+    t.textContent = STF.tickerPaused ? '▶' : '❚❚';
   }
 });
 
@@ -1325,7 +1325,7 @@ function renderShowcase() {
 }
 
 function renderHome() {
-  const marqueeText = 'âœ¨ GUNAKAN KODE KUPON COERFUN10 UNTUK DISKON 10% ATAU FUNSTUFF15K UNTUK POTONGAN RP15.000! âœ¨ &nbsp;â€¢&nbsp; STOK SIAP KIRIM DARI INDONESIA &nbsp;â€¢&nbsp; 100% IN-HOUSE IP FANMERCH &nbsp;â€¢&nbsp; ';
+  const marqueeText = '✨ GUNAKAN KODE KUPON COERFUN10 UNTUK DISKON 10% ATAU FUNSTUFF15K UNTUK POTONGAN RP15.000! ✨ &nbsp;•&nbsp; STOK SIAP KIRIM DARI INDONESIA &nbsp;•&nbsp; 100% IN-HOUSE IP FANMERCH &nbsp;•&nbsp; ';
 
   return `
   <!-- DOODLE BANNER (paling atas, di atas running text) -->
@@ -1363,8 +1363,8 @@ function renderHome() {
           ${HERO_SLIDES.map((_, i) => `<button data-action="hero-go" data-index="${i}" aria-label="Slide ${i + 1}" class="hero-dot ${i === heroIndex ? 'active' : ''}"></button>`).join('')}
         </div>
         <div class="flex items-center gap-2 ml-auto">
-          <button data-action="hero-prev" aria-label="Sebelumnya" class="lift w-9 h-9 rounded-full border border-maroon/20 text-maroon hover:bg-sand">â€¹</button>
-          <button data-action="hero-next" aria-label="Berikutnya" class="lift w-9 h-9 rounded-full border border-maroon/20 text-maroon hover:bg-sand">â€º</button>
+          <button data-action="hero-prev" aria-label="Sebelumnya" class="lift w-9 h-9 rounded-full border border-maroon/20 text-maroon hover:bg-sand">‹</button>
+          <button data-action="hero-next" aria-label="Berikutnya" class="lift w-9 h-9 rounded-full border border-maroon/20 text-maroon hover:bg-sand">›</button>
         </div>
       </div>
       <div class="mt-4 h-[3px] w-full bg-sand rounded-full overflow-hidden">
@@ -1382,7 +1382,7 @@ function renderHome() {
           </div>`;
         }).join('')}
         <div class="hero-sticker absolute -bottom-4 -left-4 bg-maroon text-white text-xs font-bold px-4 py-2 rounded-2xl shadow-lg z-20">
-          Pre-Order 14 Hari ðŸ‡®ðŸ‡©
+          Pre-Order 14 Hari 🇮🇩
         </div>
       </div>
     </div>
@@ -1504,7 +1504,7 @@ function drawCatalogGrid() {
   if (!list.length) {
     grid.innerHTML = `
       <div class="col-span-full text-center py-16">
-        <div class="text-5xl">ðŸ«¥</div>
+        <div class="text-5xl">🫥</div>
         <p class="font-semibold mt-3">Produk belum tersedia</p>
         <p class="text-sm text-ink/60">Coba kata kunci lain atau pilih artis lain.</p>
       </div>`;
@@ -1601,7 +1601,7 @@ function renderAbout() {
   return `
   <section class="fade-in ab">
     <header class="ab-hero" id="ab-hero">
-      <p class="ab-kicker">Teman fandom K-Pop Â· Indonesia</p>
+      <p class="ab-kicker">Teman fandom K-Pop · Indonesia</p>
       <h1 class="ab-h1" aria-label="Cerita fandom dalam desain orisinal">
         <span class="ab-mask"><span class="ab-line" style="--d:0ms">${abSplit('CERITA FANDOM')}</span></span>
         <span class="ab-mask"><span class="ab-line ab-line--ind" style="--d:120ms">${abSplit('DALAM DESAIN')}</span></span>
@@ -1704,7 +1704,7 @@ function renderHelp() {
       <h1 class="rv-h1">Bantuan</h1>
     </div>
     <div class="rv-callout">
-      <p class="rv-callout-k">Kebijakan Â· Pembatalan Pesanan</p>
+      <p class="rv-callout-k">Kebijakan · Pembatalan Pesanan</p>
       <p>Pesanan bisa dibatalkan hanya sebelum nomor resi keluar. Hubungi CS WhatsApp dengan menyertakan nomor pesanan (contoh: FS-2026XXXX).</p>
     </div>
     ${renderSlitTypeFaq()}
@@ -1738,7 +1738,7 @@ function renderCart() {
             ${items.map(i => `
             <li class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center px-6 py-5">
               <div class="sm:col-span-6 flex items-center gap-4">
-                <button data-action="remove" data-id="${i.id}" aria-label="Hapus" class="text-maroon/50 hover:text-brand text-lg transition-colors">âœ•</button>
+                <button data-action="remove" data-id="${i.id}" aria-label="Hapus" class="text-maroon/50 hover:text-brand text-lg transition-colors">✕</button>
                 <div class="w-16 h-16 rounded-xl overflow-hidden ${mediaBg} shrink-0">
                   ${productMedia(i.product)}
                 </div>
@@ -1750,7 +1750,7 @@ function renderCart() {
               <div class="sm:col-span-2 sm:text-center text-sm">${formatRp(i.product.price)}</div>
               <div class="sm:col-span-2 flex sm:justify-center">
                 <div class="inline-flex items-center border border-maroon/20 rounded-full p-1">
-                  <button data-action="qty" data-id="${i.id}" data-delta="-1" class="w-8 h-8 rounded-full font-bold hover:bg-sand transition-colors">âˆ’</button>
+                  <button data-action="qty" data-id="${i.id}" data-delta="-1" class="w-8 h-8 rounded-full font-bold hover:bg-sand transition-colors">−</button>
                   <span class="w-10 text-center font-semibold">${i.qty}</span>
                   <button data-action="qty" data-id="${i.id}" data-delta="1" class="w-8 h-8 rounded-full font-bold hover:bg-sand transition-colors">+</button>
                 </div>
@@ -1763,7 +1763,7 @@ function renderCart() {
         <div class="mt-4 card p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           ${coupon ? `
             <div class="flex items-center justify-between w-full bg-emerald-50 rounded-xl px-4 py-3 text-sm">
-              <span><strong>${esc(coupon.code)}</strong> Â· ${coupon.label}</span>
+              <span><strong>${esc(coupon.code)}</strong> · ${coupon.label}</span>
               <button data-action="remove-coupon" class="text-brand text-xs font-semibold">Hapus</button>
             </div>` : `
             <form id="coupon-form" class="flex gap-2 w-full sm:w-auto">
@@ -1870,7 +1870,7 @@ function renderCheckout() {
                 <div class="w-10 h-10 rounded-lg overflow-hidden ${mediaBg} shrink-0">
                   ${productMedia(i.product)}
                 </div>
-                <span class="flex-1 text-ink/80 leading-snug">${esc(i.product.name)} <span class="text-ink/50">Ã— ${i.qty}</span></span>
+                <span class="flex-1 text-ink/80 leading-snug">${esc(i.product.name)} <span class="text-ink/50">× ${i.qty}</span></span>
                 <span class="shrink-0">${formatRp(i.product.price * i.qty)}</span>
               </li>`).join('')}
           </ul>
@@ -1955,10 +1955,10 @@ function useData(key, loader, onDone = render, maxAge = 15000) {
 }
 
 function loadingBox(msg) {
-  return `<section class="text-center py-20"><div class="text-4xl animate-pulse">â³</div><p class="mt-4 text-sm text-ink/60">${msg}</p></section>`;
+  return `<section class="text-center py-20"><div class="text-4xl animate-pulse">⏳</div><p class="mt-4 text-sm text-ink/60">${msg}</p></section>`;
 }
 function errorBox(msg) {
-  return `<section class="text-center py-20"><div class="text-4xl">âš ï¸</div><p class="mt-4 text-sm text-ink/70">Gagal memuat data: ${esc(msg).slice(0, 160)}</p><a href="#/beranda" class="btn-primary inline-block mt-6 px-7 py-3 rounded-full text-sm font-semibold">Kembali ke Beranda</a></section>`;
+  return `<section class="text-center py-20"><div class="text-4xl">⚠️</div><p class="mt-4 text-sm text-ink/70">Gagal memuat data: ${esc(msg).slice(0, 160)}</p><a href="#/beranda" class="btn-primary inline-block mt-6 px-7 py-3 rounded-full text-sm font-semibold">Kembali ke Beranda</a></section>`;
 }
 
 let CHECKOUT_BUSY = false;
@@ -2079,7 +2079,7 @@ async function submitProof(o, input, btn) {
   const f = input.files[0];
   if (!f) return showToast('Upload bukti transfer dulu');
   btn.disabled = true;
-  btn.textContent = 'Mengunggah buktiâ€¦';
+  btn.textContent = 'Mengunggah bukti…';
   try {
     const ext = ((f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '')) || 'jpg';
     const path = o.id + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
@@ -2108,7 +2108,7 @@ function renderInvoice(id) {
     const r = await SB.one(id);
     return r ? fromRow(r) : 'missing';
   });
-  if (c.data === undefined) return c.error ? errorBox(c.error) : loadingBox('Memuat invoiceâ€¦');
+  if (c.data === undefined) return c.error ? errorBox(c.error) : loadingBox('Memuat invoice…');
   if (c.data === 'missing') return renderNotFound();
 
   const order = c.data;
@@ -2150,7 +2150,7 @@ function renderInvoice(id) {
 
   const actions = paid ? `
         <div class="flex flex-col sm:flex-row gap-3 no-print">
-          <button data-action="print" class="btn-success flex-1 py-3 rounded-full font-semibold text-sm">ðŸ–¨ï¸ Cetak / Simpan Invoice</button>
+          <button data-action="print" class="btn-success flex-1 py-3 rounded-full font-semibold text-sm">🖨️ Cetak / Simpan Invoice</button>
           <a href="#/akun" class="btn-ghost flex-1 text-center py-3 rounded-full font-semibold text-sm">Riwayat Pesanan</a>
           <a href="#/katalog" class="btn-ghost flex-1 text-center py-3 rounded-full font-semibold text-sm">Belanja Lagi</a>
         </div>` : `
@@ -2249,11 +2249,11 @@ function renderProfile(user) {
   if (c.data === undefined) {
     list = c.error
       ? `<p class="text-sm text-red-600">Gagal memuat riwayat: ${esc(c.error).slice(0, 160)}</p>`
-      : `<p class="text-sm text-ink/60">Memuat riwayat pesananâ€¦</p>`;
+      : `<p class="text-sm text-ink/60">Memuat riwayat pesanan…</p>`;
   } else if (!orders.length) {
     list = `
         <div class="text-center py-12 card border-dashed">
-          <div class="text-5xl">ðŸ§¾</div>
+          <div class="text-5xl">🧾</div>
           <p class="font-semibold mt-3">Belum ada pesanan</p>
           <p class="text-sm text-ink/60 mt-1">Pesananmu akan muncul di sini setelah checkout.</p>
           <a href="#/katalog" class="btn-primary inline-block mt-5 px-6 py-2.5 rounded-full text-sm font-semibold">Mulai Belanja</a>
@@ -2263,7 +2263,7 @@ function renderProfile(user) {
             <div class="card p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
                 <p class="font-display font-bold text-maroon">#${esc(o.id)}</p>
-                <p class="text-xs text-ink/60">${formatDate(o.createdAt)} Â· ${o.items.reduce((s, i) => s + i.qty, 0)} item Â· ${esc(o.payment)}</p>
+                <p class="text-xs text-ink/60">${formatDate(o.createdAt)} · ${o.items.reduce((s, i) => s + i.qty, 0)} item · ${esc(o.payment)}</p>
                 <p class="text-sm mt-1 text-ink/80 line-clamp-1">${o.items.map(i => esc(i.name)).join(', ')}</p>
               </div>
               <div class="flex items-center gap-4 md:gap-6 flex-wrap">
@@ -2281,7 +2281,7 @@ function renderProfile(user) {
         <div class="w-16 h-16 rounded-full bg-maroon text-white text-2xl font-black flex items-center justify-center shrink-0">${esc(user.name.charAt(0).toUpperCase())}</div>
         <div>
           <p class="font-display text-2xl font-bold text-maroon">${esc(user.name)}</p>
-          <p class="text-sm text-ink/70">@${esc(user.username)} Â· ${esc(user.email)}</p>
+          <p class="text-sm text-ink/70">@${esc(user.username)} · ${esc(user.email)}</p>
         </div>
       </div>
       <button data-action="logout" class="btn-ghost px-6 py-2.5 rounded-full text-sm font-semibold self-start md:self-auto">Logout</button>
@@ -2306,7 +2306,7 @@ function renderProfile(user) {
 function adminPinForm() {
   return `
   <section class="fade-in max-w-md mx-auto card p-8 text-center">
-    <div class="text-4xl">ðŸ”</div>
+    <div class="text-4xl">🔐</div>
     <h1 class="t-h1 mt-3">Admin Funstuff</h1>
     <p class="text-sm text-ink/60 mt-1">Masukkan PIN admin untuk melanjutkan.</p>
     <form id="admin-pin-form" class="mt-6 space-y-4" novalidate>
@@ -2360,9 +2360,9 @@ function adminRow(o) {
     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
       <div>
         <p class="font-display font-bold text-maroon">#${esc(o.id)} <span class="text-xs font-sans text-ink/50 ml-1">${formatDate(o.createdAt)}</span></p>
-        <p class="text-sm font-semibold mt-1">${esc(o.customer.name)} Â· ${esc(o.customer.phone)}</p>
-        <p class="text-xs text-ink/60">${esc(o.customer.address)}, ${esc(o.customer.province)} Â· ${esc(o.customer.email || '-')}</p>
-        <p class="text-xs text-ink/60 mt-1">${o.items.map(i => esc(i.name) + ' Ã—' + i.qty).join(', ')}</p>
+        <p class="text-sm font-semibold mt-1">${esc(o.customer.name)} · ${esc(o.customer.phone)}</p>
+        <p class="text-xs text-ink/60">${esc(o.customer.address)}, ${esc(o.customer.province)} · ${esc(o.customer.email || '-')}</p>
+        <p class="text-xs text-ink/60 mt-1">${o.items.map(i => esc(i.name) + ' ×' + i.qty).join(', ')}</p>
       </div>
       <span class="text-xs font-bold px-3 py-1.5 rounded-full self-start whitespace-nowrap ${orderStatusBadge(o.status)}">${esc(o.status)}</span>
     </div>
@@ -2384,7 +2384,7 @@ function drawAdmin() {
   if (!box) return;
   const c = DATA.admin || {};
   if (!c.data && !c.error) {
-    box.innerHTML = loadingBox('Memuat pesananâ€¦');
+    box.innerHTML = loadingBox('Memuat pesanan…');
     if (!c.loading) loadAdmin();
     return;
   }
@@ -2493,7 +2493,7 @@ function renderAuthForms() {
         </div>
         <div>
           <label class="${labelCls}" for="r-username">Username</label>
-          <input id="r-username" name="username" type="text" required placeholder="3â€“20 karakter" class="${inputCls}" />
+          <input id="r-username" name="username" type="text" required placeholder="3–20 karakter" class="${inputCls}" />
         </div>
         <div>
           <label class="${labelCls}" for="r-email">E-mail</label>
@@ -2513,6 +2513,18 @@ function renderAuthForms() {
   </section>`;
 }
 
+/* Setelah login / daftar berhasil: beri notifikasi lalu langsung pindah ke halaman tujuan
+   (checkout jika sebelumnya mau checkout, kalau tidak ke profil akun) */
+function finishAuth(message) {
+  updateAccountLink();
+  showToast(message);
+  const toCheckout = !!sessionStorage.getItem('funstuff_return');
+  sessionStorage.removeItem('funstuff_return');
+  const target = toCheckout ? '#/checkout' : '#/akun';
+  if (location.hash === target) render();
+  else location.hash = target; // hashchange akan merender halaman tujuan
+}
+
 function handleLogin(fd) {
   const identity = String(fd.get('identity') || '').trim().toLowerCase();
   const password = String(fd.get('password') || '');
@@ -2522,10 +2534,7 @@ function handleLogin(fd) {
   if (!user) return showToast('Username/e-mail atau kata sandi salah');
 
   setSession(user.username, fd.get('remember') === 'on');
-  returnAfterLogin();
-  updateAccountLink();
-  showToast(`Selamat datang kembali, ${user.name}!`);
-  render();
+  finishAuth(`Selamat datang kembali, ${user.name}!`);
 }
 
 function handleRegister(fd) {
@@ -2536,7 +2545,7 @@ function handleRegister(fd) {
   const confirm = String(fd.get('confirm') || '');
 
   if (!name) return showToast('Nama lengkap wajib diisi');
-  if (!/^[a-zA-Z0-9_.]{3,20}$/.test(username)) return showToast('Username 3â€“20 karakter (huruf, angka, titik, garis bawah)');
+  if (!/^[a-zA-Z0-9_.]{3,20}$/.test(username)) return showToast('Username 3–20 karakter (huruf, angka, titik, garis bawah)');
   if (!/^\S+@\S+\.\S+$/.test(email)) return showToast('Format e-mail tidak valid');
   if (password.length < 6) return showToast('Kata sandi minimal 6 karakter');
   if (password !== confirm) return showToast('Konfirmasi kata sandi tidak cocok');
@@ -2548,16 +2557,13 @@ function handleRegister(fd) {
   users.push({ name, username, email, password, createdAt: new Date().toISOString() });
   setUsers(users);
   setSession(username, true);
-  returnAfterLogin();
-  updateAccountLink();
-  showToast(`Akun berhasil dibuat. Selamat datang, ${name}!`);
-  render();
+  finishAuth(`Akun berhasil dibuat. Selamat datang, ${name}!`);
 }
 
 function renderNotFound() {
   return `
   <section class="text-center py-20">
-    <div class="text-5xl">ðŸ« </div>
+    <div class="text-5xl">🫠</div>
     <h1 class="t-h1 mt-4">Halaman tidak ditemukan</h1>
     <a href="#/beranda" class="btn-primary inline-block mt-6 px-7 py-3 rounded-full text-sm font-semibold">Kembali ke Beranda</a>
   </section>`;
@@ -3449,7 +3455,7 @@ function ftRow(items, rev) {
   const group = copy => `<div class="ft-group"${copy ? ' aria-hidden="true"' : ''}>${items.map(p => `
     <button type="button" data-action="detail" data-id="${p.id}" class="ft-card"${copy ? ' tabindex="-1"' : ''} aria-label="Lihat detail ${esc(p.name)}">
       ${productMedia(p)}
-      <span class="ft-cap">${p.artist} Â· ${esc(p.name)}</span>
+      <span class="ft-cap">${p.artist} · ${esc(p.name)}</span>
     </button>`).join('')}</div>`;
   return `<div class="ft-lane${rev ? ' ft-lane--rev' : ''}">${group(false)}${group(true)}</div>`;
 }
@@ -3457,13 +3463,22 @@ function ftRow(items, rev) {
 /* ==========================================================
    ROUTER (SPA feel, hash-based)
    ========================================================== */
+/* Halaman checkout wajib login: tamu diberi notifikasi lalu diarahkan ke Login / Daftar */
+function guardCheckout() {
+  if (currentUser()) return renderCheckout();
+  sessionStorage.setItem('funstuff_return', '1'); // setelah login, kembali ke checkout
+  showToast('Silakan login atau daftar dulu untuk checkout');
+  location.hash = '#/akun';
+  return renderAccount();
+}
+
 const routes = {
   beranda:   () => renderHome(),
   tentang:   () => renderAbout(),
   bantuan:   () => renderHelp(),
   katalog:   () => renderCatalog(),
   keranjang: () => renderCart(),
-  checkout:  () => renderCheckout(),
+  checkout:  () => guardCheckout(),
   invoice:   id => renderInvoice(id),
   akun:      () => renderAccount(),
   admin:     () => renderAdmin()
@@ -3550,7 +3565,7 @@ function openModal(id) {
     <p class="text-lg font-bold text-maroon mt-1">${formatRp(p.price)}</p>
     <p class="text-sm text-ink/70 mt-4 leading-relaxed">${p.desc}</p>
     <ul class="mt-4 space-y-2 text-sm">
-      ${p.specs.map(s => `<li class="flex gap-2"><span class="text-brand">âœ¦</span>${s}</li>`).join('')}
+      ${p.specs.map(s => `<li class="flex gap-2"><span class="text-brand">✦</span>${s}</li>`).join('')}
     </ul>
     <button data-action="modal-add" data-id="${p.id}" ${habis ? 'disabled' : ''} class="btn-primary w-full mt-6 py-3 rounded-full font-semibold text-sm">
       ${habis ? 'Stok Habis' : '+ Tambah ke Keranjang'}
